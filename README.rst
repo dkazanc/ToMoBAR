@@ -39,7 +39,7 @@ Start with the `main documentation <https://dkazanc.github.io/ToMoBAR/>`_.
   and `requirements <https://dkazanc.github.io/ToMoBAR/getting_started/requirements.html>`_.
 * `Tutorial notebooks <https://dkazanc.github.io/ToMoBAR/tutorials/index.html>`_
   with saved results, and `standalone demos
-  <https://github.com/dkazanc/ToMoBAR/blob/master/demos/README.rst>`_.
+  <https://github.com/dkazanc/ToMoBAR/blob/master/demos/>`_.
 * `API reference <https://dkazanc.github.io/ToMoBAR/reference/api.html>`_
   and `method guides <https://dkazanc.github.io/ToMoBAR/howto/reconstruction.html>`_.
 * `Citation and bibliography
