@@ -33,8 +33,8 @@ def _registration_window(shape, xp):
     return xp.hanning(shape[0])[:, None] * xp.hanning(shape[1])[None, :]
 
 
-def _prepare_registration_image(image, *, view_index, window, xp):
-    """Centre and optionally taper a view, or skip a constant image.
+def _prepare_registration_image(image, *, view_index, window, xp, sigma=0.0):
+    """Optionally smooth, centre and taper a view, or skip a constant image.
 
     Test the range before subtracting the mean: float32 mean rounding can
     leave a nonzero residue even when every pixel has exactly the same value.
@@ -43,12 +43,28 @@ def _prepare_registration_image(image, *, view_index, window, xp):
         raise ValueError(f"nonfinite registration image for view {view_index}")
     if bool(xp.max(image) == xp.min(image)):
         return None
+    if sigma > 0:
+        if xp is np:
+            from scipy.ndimage import gaussian_filter
+        else:
+            from cupyx.scipy.ndimage import gaussian_filter
+        image = gaussian_filter(image, sigma=sigma, mode="reflect")
+        if bool(xp.max(image) == xp.min(image)):
+            return None
     centred = image - xp.mean(image)
     return centred if window is None else centred * window
 
 
 def _estimate_updates(
-    predicted, measured, *, register, xp, upsample_factor, normalization, window
+    predicted,
+    measured,
+    *,
+    register,
+    xp,
+    upsample_factor,
+    normalization,
+    window,
+    sigma=0.0,
 ):
     """Return geometry increments, converting registration (row, col) to (x,y).
 
@@ -66,10 +82,18 @@ def _estimate_updates(
     valid_views = np.zeros(view_count, dtype=bool)
     for view_index in range(view_count):
         reference = _prepare_registration_image(
-            predicted[:, view_index, :], view_index=view_index, window=window, xp=xp
+            predicted[:, view_index, :],
+            view_index=view_index,
+            window=window,
+            xp=xp,
+            sigma=sigma,
         )
         moving = _prepare_registration_image(
-            measured[:, view_index, :], view_index=view_index, window=window, xp=xp
+            measured[:, view_index, :],
+            view_index=view_index,
+            window=window,
+            xp=xp,
+            sigma=sigma,
         )
         if reference is None or moving is None:
             continue

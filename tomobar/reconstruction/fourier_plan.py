@@ -168,6 +168,9 @@ def build_fourier_plan(
         )
 
     workspace("input", shape, dtype)
+    # Shape-only estimation cannot determine whether axis conversion can reuse
+    # input storage. Reserve a separate contiguous float32 projection buffer.
+    workspace("prepared_input", shape, np.float32)
     workspace("even_input", (height, views, width), np.float32)
     workspace("filtered", (height, views, n), np.float32)
     workspace("complex_projections", (height // 2, views, n), np.complex64)

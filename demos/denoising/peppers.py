@@ -6,8 +6,9 @@ Requires a CUDA GPU, CuPy, Pillow, matplotlib and scikit-image. The default
 image path points to the bundled tests/test_data directory; change it below
 if your image lives elsewhere. CCPi itself is not imported.
 
-Run this script or its individual # %% cells. Settings are illustrative rather
-than tuned to maximise each method's PSNR. Iteration counts differ, so the
+Run this script or its individual # %% cells. Diffusion settings balance PSNR
+and SSIM for this image with noise sigma=0.15 and seed=42; they are not general
+defaults. TV/TGV settings are illustrative. Iteration counts differ, so the
 reported timings are not a controlled performance benchmark.
 """
 
@@ -115,12 +116,14 @@ denoisers = [
 
 # NDF: sigma/sqrt(2) is the effective threshold. sigma=0 gives linear diffusion.
 # Penalties 2--5 are nonconvex and need not reach a unique global optimum.
-for name, penalty, strength in (
-    ("NDF Huber", 1, 2),
-    ("NDF Perona-Malik", 2, 2.0),
-    ("NDF Tukey", 3, 4.0),
-    ("NDF truncated quadratic", 4, 1.0),
-    ("NDF truncated Huber", 5, 0.3),
+# Settings match the tuned HTTomolibGPU pepper notebook. Early stopping is
+# intentional: more iterations need not improve either image-quality metric.
+for name, penalty, strength, sigma, iterations, time_step in (
+    ("NDF Huber", 1, 0.24, 0.018, 64, 0.1),
+    ("NDF Perona-Malik", 2, 8.0, 0.1, 40, 0.1),
+    ("NDF Tukey", 3, 24.0, 0.9, 8, 0.1),
+    ("NDF truncated quadratic", 4, 7.2, 0.84, 12, 0.025),
+    ("NDF truncated Huber", 5, 2.016, 0.34, 9, 0.025),
 ):
     denoisers.append(
         (
@@ -128,9 +131,9 @@ for name, penalty, strength in (
             NDF_cupy,
             dict(
                 regularisation_parameter=strength,
-                sigma=0.5,
-                iterations=3000,
-                time_marching_parameter=0.1,  # Capped internally for stability.
+                sigma=sigma,
+                iterations=iterations,
+                time_marching_parameter=time_step,  # Capped internally for stability.
                 penalty_type=penalty,
                 nonneg=int(nonnegativity),
                 half_precision=False,

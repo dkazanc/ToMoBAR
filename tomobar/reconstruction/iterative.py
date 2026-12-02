@@ -289,9 +289,12 @@ class IterativeReconstructor(
         normalization=None,
         registration_backend="skimage",
         taper=True,
+        registration_sigma=0.0,
         relaxation=1.0,
         max_shift=None,
         tolerance=0.05,
+        convergence_patience=3,
+        residual_tolerance=1e-3,
         reference_view=None,
         recon_mask_radius=1.0,
     ):
@@ -339,16 +342,29 @@ class IterativeReconstructor(
                 Reconstruction stays on the GPU.
             taper (bool):
                 Apply a cosine edge taper to registration images, default True.
+            registration_sigma (float or sequence of float):
+                Nonnegative Gaussian width in detector pixels, default 0 (disabled).
+                Filters both images before centring/tapering for registration only.
+                A sequence supplies one width per cycle, holding its last value;
+                its length must not exceed iterations. Convergence is checked only
+                once the last width is reached. Works with CPU and GPU registration.
             relaxation (float):
                 Fraction of each shift update to apply, in (0, 1], default 1.
             max_shift (float or None):
                 Positive maximum absolute per-cycle update component in detector
                 pixels. Default None applies no limit.
             tolerance (float):
-                Nonnegative RMS applied-update threshold in pixels, default 0.05.
-                Stop when the applied update magnitude is at most this value.
-                Zero requires an exactly zero update. This is not a guarantee of
-                absolute alignment accuracy.
+                Nonnegative RMS estimated-correction threshold in pixels, default 0.05,
+                after fixing the translation reference but before damping/limiting.
+                Zero requires an exactly zero correction. Not an accuracy guarantee.
+            convergence_patience (int):
+                Positive consecutive stable cycles required, default 3. Each needs
+                all views usable, a small estimated correction and stable residuals.
+                The first cycle cannot establish residual stability.
+            residual_tolerance (float):
+                Nonnegative relative residual-change threshold, default 1e-3:
+                abs(new - old) <= residual_tolerance * max(abs(old), 1e-12).
+                Convergence is also verified after the final reconstruction.
             reference_view (int or None):
                 Default None preserves the mean shifts across usable views. An integer
                 keeps that view's shifts fixed. This fixes a translation reference, not object pose.
@@ -387,9 +403,12 @@ class IterativeReconstructor(
             normalization=normalization,
             registration_backend=registration_backend,
             taper=taper,
+            registration_sigma=registration_sigma,
             relaxation=relaxation,
             max_shift=max_shift,
             tolerance=tolerance,
+            convergence_patience=convergence_patience,
+            residual_tolerance=residual_tolerance,
             reference_view=reference_view,
             recon_mask_radius=recon_mask_radius,
             xp=cp,

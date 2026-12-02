@@ -76,10 +76,16 @@ class FourierExecutor:
 
         FFT plan work-area sizes require CUDA. Dimension/shape planning does not.
         No interpolation kernels are compiled or launched by this path.
+        Reserve both caller input and packed float32 projections: shape tuples
+        carry no strides, so reuse of already-contiguous storage is not assumed.
         """
         self.mem_stack = mem_stack
         p = self.plan
         mem_stack.malloc(p.workspaces["input"].nbytes)
+        # FOURIER_INV retains the packed float32 projections while execute()
+        # runs, even after execute() releases its own data reference. The
+        # caller can also retain the original input throughout reconstruction.
+        mem_stack.malloc(p.workspaces["prepared_input"].nbytes)
         if p.odd_horiz or p.odd_vert:
             mem_stack.malloc(p.workspaces["even_input"].nbytes)
         mem_stack.malloc(p.workspaces["angles"].nbytes)

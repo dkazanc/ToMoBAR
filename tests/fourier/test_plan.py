@@ -39,6 +39,18 @@ def test_plan_odd_dimensions_and_immutable_storage():
         plan.theta.setflags(write=True)
 
 
+def test_plan_reserves_float32_preparation_separately_from_input():
+    scan, volume = geometries()
+    plan = build_fourier_plan(
+        scan, volume, scan.projection_shape, input_dtype=np.uint16
+    )
+    pixels = np.prod(scan.projection_shape)
+    assert plan.workspaces["input"].nbytes == pixels * 2
+    assert plan.workspaces["prepared_input"].nbytes == pixels * 4
+    assert plan.workspaces["prepared_input"].shape == scan.projection_shape
+    assert plan.workspaces["even_input"].shape == (6, 17, 66)
+
+
 @pytest.mark.parametrize("count", [1, 2, 4, 100])
 def test_chunks_cover_each_dimension_once(count):
     scan, volume = geometries()

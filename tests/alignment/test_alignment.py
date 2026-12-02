@@ -224,8 +224,8 @@ def test_sequential_and_joint_iteration_counts(inner):
         final_reconstruction_iterations=2,
         taper=False,
     )
-    assert rec.calls == [inner, 2]
-    assert result.state.iteration == inner + 2
+    assert rec.calls == [inner] * 4 + [2]
+    assert result.state.iteration == inner * 4 + 2
 
 
 @pytest.mark.parametrize("use_cupy", [False, True], ids=["numpy-input", "cupy-input"])
@@ -642,7 +642,7 @@ def test_public_alignment_with_axes_weights_padding_and_output_crop(
         assert result.converged and rec.geometry_version == 0
         assert result.image.shape == (1, 2, 4)
         assert result.state.image.shape == initial.shape
-        assert result.state.iteration == 3
+        assert result.state.iteration == 9
         np.testing.assert_array_equal(result.state.image, initial)
         np.testing.assert_array_equal(
             result.state.projections,
@@ -725,3 +725,193 @@ def test_direct_regularisation_is_forwarded_without_mutating_options():
             regularisation=regularisation,
             solver_options={"regularisation": regularisation},
         )
+
+
+@pytest.mark.parametrize("normalization", [None, "phase"])
+def test_filtered_fractional_translation_preserves_measurements(normalization):
+    rng = np.random.default_rng(2)
+    reference = np.zeros((48, 1, 64), dtype=np.float32)
+    reference[10:35, 0, 15:45] = rng.random((25, 30))
+    moving = image_shift(reference, (1.5, 0, -2.25), order=3, mode="constant")
+    before = moving.copy()
+    updates, valid = _estimate_updates(
+        reference,
+        moving,
+        register=phase_cross_correlation,
+        xp=np,
+        upsample_factor=20,
+        normalization=normalization,
+        window=None,
+        sigma=1.0,
+    )
+    assert valid.all()
+    np.testing.assert_allclose(updates[0], [2.25, -1.5], atol=0.15)
+    np.testing.assert_array_equal(moving, before)
+
+
+def test_lowpass_rejects_high_frequency_mismatched_structure():
+    from scipy.ndimage import gaussian_filter
+
+    rng = np.random.default_rng(18)
+    shape = (96, 96)
+    structure = gaussian_filter(rng.normal(size=shape), 3, mode="wrap") * 10
+    distractor = rng.normal(size=shape)
+    distractor -= gaussian_filter(distractor, 1.5, mode="wrap")
+    reference = structure + 2 * distractor
+    moving = np.roll(structure, (3, -4), axis=(0, 1)) + 2 * np.roll(
+        distractor, (-6, 7), axis=(0, 1)
+    )
+    kwargs = dict(
+        register=phase_cross_correlation,
+        xp=np,
+        upsample_factor=20,
+        normalization=None,
+        window=None,
+    )
+    unfiltered, _ = _estimate_updates(
+        reference[:, None, :], moving[:, None, :], **kwargs
+    )
+    filtered, _ = _estimate_updates(
+        reference[:, None, :], moving[:, None, :], sigma=2, **kwargs
+    )
+    truth = np.array([[4, -3]])
+    assert np.linalg.norm(unfiltered - truth) > 5
+    np.testing.assert_allclose(filtered, truth, atol=0.15)
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"registration_sigma": -1},
+        {"registration_sigma": float("nan")},
+        {"registration_sigma": True},
+        {"registration_sigma": []},
+        {"registration_sigma": [1, -1]},
+        {"registration_sigma": [[1]]},
+        {"registration_sigma": [1] * 21},
+        {"convergence_patience": 0},
+        {"convergence_patience": True},
+        {"residual_tolerance": -1},
+        {"residual_tolerance": float("inf")},
+    ],
+)
+def test_invalid_filter_and_stopping_controls_fail_before_solver_setup(kwargs):
+    rec = AlignmentRec()
+    with pytest.raises((TypeError, ValueError)):
+        align(rec, rec.target, xp=np, **kwargs)
+    assert not hasattr(rec, "state")
+
+
+@pytest.mark.parametrize("controls", [{"relaxation": 1e-4}, {"max_shift": 0.001}])
+def test_small_applied_steps_cannot_manufacture_convergence(monkeypatch, controls):
+    import tomobar.alignment as module
+
+    rec = AlignmentRec()
+    requested = np.array([[1.0, 0.0], [-1.0, 0.0], [0.0, 0.0]])
+    monkeypatch.setattr(
+        module, "_estimate_updates", lambda *a, **k: (requested, np.ones(3, bool))
+    )
+    result = align(rec, rec.target, xp=np, iterations=5, taper=False, **controls)
+    assert not result.converged
+    assert len(result.convergence) == 5
+    assert np.all(result.convergence < 0.05)
+    np.testing.assert_allclose(result.estimated_convergence, np.sqrt(2 / 3))
+
+
+def test_filter_schedule_holds_last_width_and_delays_convergence(monkeypatch):
+    import tomobar.alignment as module
+
+    rec = AlignmentRec()
+    widths = []
+
+    def estimate(*args, **kwargs):
+        widths.append(kwargs["sigma"])
+        return np.zeros((3, 2)), np.ones(3, bool)
+
+    monkeypatch.setattr(module, "_estimate_updates", estimate)
+    result = align(
+        rec,
+        rec.target,
+        xp=np,
+        iterations=8,
+        taper=False,
+        registration_sigma=[2, 1, 0],
+        convergence_patience=2,
+    )
+    assert result.converged
+    # Four cycles, then a final verification at the final filter width.
+    assert widths == [2, 1, 0, 0, 0]
+    np.testing.assert_array_equal(result.state.projections, rec.target)
+
+
+def test_changing_residual_prevents_convergence_with_zero_corrections(monkeypatch):
+    rec = AlignmentRec()
+    monkeypatch.setattr(
+        rec, "forward", lambda image: rec.target * (1 + 0.1 * len(rec.calls))
+    )
+    result = align(rec, rec.target, xp=np, iterations=6, taper=False)
+    np.testing.assert_array_equal(result.estimated_convergence, 0)
+    assert not result.converged
+
+
+def test_large_correction_resets_stable_cycle_count(monkeypatch):
+    import tomobar.alignment as module
+
+    rec = AlignmentRec()
+    calls = []
+
+    def estimate(*args, **kwargs):
+        updates = np.zeros((3, 2))
+        if len(calls) == 2:
+            updates[:, 0] = [1, -1, 0]
+        calls.append(1)
+        return updates, np.ones(3, bool)
+
+    # Isolate the convergence history from geometry effects on reprojections.
+    monkeypatch.setattr(rec, "forward", lambda image: rec.target.copy())
+    monkeypatch.setattr(module, "_estimate_updates", estimate)
+    result = align(rec, rec.target, xp=np, iterations=8, convergence_patience=2)
+    assert result.converged
+    assert len(result.convergence) == 5
+
+
+@pytest.mark.parametrize("failure", ["correction", "residual"])
+def test_final_solve_verification_can_revoke_convergence(monkeypatch, failure):
+    import tomobar.alignment as module
+
+    rec = AlignmentRec()
+    calls = []
+
+    def estimate(*args, **kwargs):
+        updates = np.zeros((3, 2))
+        if len(calls) == 3 and failure == "correction":
+            updates[:, 0] = [1, -1, 0]
+        calls.append(1)
+        return updates, np.ones(3, bool)
+
+    monkeypatch.setattr(module, "_estimate_updates", estimate)
+    monkeypatch.setattr(
+        rec,
+        "forward",
+        lambda image: rec.target
+        * (2 if len(rec.calls) == 4 and failure == "residual" else 1),
+    )
+    result = align(rec, rec.target, xp=np, iterations=8, convergence_patience=2)
+    assert len(result.convergence) == 3
+    assert not result.converged
+
+
+def test_cuda_filtered_registration_matches_cpu(gpu):
+    from tomobar._alignment_registration import _prepare_registration_image
+
+    image = np.random.default_rng(4).random((48, 64)).astype(np.float32)
+    window = np.hanning(48)[:, None] * np.hanning(64)[None, :]
+    cpu = _prepare_registration_image(
+        image, view_index=0, window=window, xp=np, sigma=1.2
+    )
+    device = gpu.asarray(image)
+    filtered = _prepare_registration_image(
+        device, view_index=0, window=gpu.asarray(window), xp=gpu, sigma=1.2
+    )
+    np.testing.assert_allclose(filtered.get(), cpu, atol=2e-7)
+    np.testing.assert_array_equal(device.get(), image)

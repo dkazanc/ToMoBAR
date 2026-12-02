@@ -32,7 +32,10 @@ class AlignmentResult:
     sign. shift_history includes the initial geometry. convergence contains
     RMS applied update magnitudes in pixels; residuals contains relative L2
     projection errors before each registration and after the final solve.
-    valid_views records which projections supplied usable registration signals.
+    estimated_convergence contains RMS reference-fixed corrections before damping
+    or limiting. Convergence also requires stable residuals over consecutive cycles
+    and verification after the final solve. valid_views records which projections
+    supplied usable registration signals.
     """
 
     image: object
@@ -44,6 +47,28 @@ class AlignmentResult:
     converged: bool
     geometry: object
     state: object
+    estimated_convergence: np.ndarray
+
+
+def _registration_sigmas(value, iterations):
+    """Validate a scalar or per-cycle sequence; hold the last width thereafter."""
+    if np.ndim(value) == 0:
+        return (_real(value, "registration_sigma", allow_zero=True),)
+    if not isinstance(value, (list, tuple, np.ndarray)) or np.ndim(value) != 1:
+        raise TypeError("registration_sigma must be a scalar or 1D sequence")
+    if not 1 <= len(value) <= iterations:
+        raise ValueError(
+            "registration_sigma must have between 1 and iterations entries"
+        )
+    return tuple(_real(v, "registration_sigma", allow_zero=True) for v in value)
+
+
+def _rms_update(updates, valid_views):
+    return float(np.sqrt(np.mean(np.sum(updates[valid_views] ** 2, axis=1))))
+
+
+def _residual_stable(previous, current, tolerance):
+    return abs(current - previous) <= tolerance * max(abs(previous), 1e-12)
 
 
 def _prepare_solver_options(solver_options):
@@ -79,9 +104,12 @@ def align(
     normalization=None,
     registration_backend="skimage",
     taper=True,
+    registration_sigma=0.0,
     relaxation=1.0,
     max_shift=None,
     tolerance=0.05,
+    convergence_patience=3,
+    residual_tolerance=1e-3,
     reference_view=None,
     recon_mask_radius=1.0,
     xp,
@@ -106,6 +134,13 @@ def align(
     )
     upsample_factor = _positive_integer(upsample_factor, "upsample_factor")
     _boolean(taper, "taper")
+    sigmas = _registration_sigmas(registration_sigma, iterations)
+    convergence_patience = _positive_integer(
+        convergence_patience, "convergence_patience"
+    )
+    residual_tolerance = _real(
+        residual_tolerance, "residual_tolerance", allow_zero=True
+    )
     relaxation = _real(relaxation, "relaxation")
     if relaxation > 1:
         raise ValueError("relaxation must be in (0, 1]")
@@ -152,6 +187,8 @@ def align(
     )
     shift_history = [start_geometry.detector_shifts.copy()]
     convergence = []
+    estimated_convergence = []
+    stable_cycles = 0
     residuals = []
     valid_view_history = []
     converged = False
@@ -182,7 +219,19 @@ def align(
                 upsample_factor=upsample_factor,
                 normalization=normalization,
                 window=window,
+                sigma=sigmas[min(cycle, len(sigmas) - 1)],
             )
+            # Fix the translation reference before measuring the requested correction.
+            # Damping and clipping must never manufacture apparent convergence.
+            estimated = _constrain_updates(
+                updates,
+                valid_views,
+                reference_view=reference_view,
+                relaxation=1.0,
+                max_shift=None,
+            )
+            estimated_rms = _rms_update(estimated, valid_views)
+            estimated_convergence.append(estimated_rms)
             updates = _constrain_updates(
                 updates,
                 valid_views,
@@ -190,9 +239,7 @@ def align(
                 relaxation=relaxation,
                 max_shift=max_shift,
             )
-            update_rms = float(
-                np.sqrt(np.mean(np.sum(updates[valid_views] ** 2, axis=1)))
-            )
+            update_rms = _rms_update(updates, valid_views)
             convergence.append(update_rms)
             valid_view_history.append(valid_views)
             # Move the forward model, keeping the measured data unchanged.
@@ -205,7 +252,15 @@ def align(
                     )
                 )
             shift_history.append(updated_shifts.copy())
-            if valid_views.all() and update_rms <= tolerance:
+            stable = (
+                valid_views.all()
+                and estimated_rms <= tolerance
+                and cycle >= len(sigmas) - 1
+                and len(residuals) > 1
+                and _residual_stable(residuals[-2], residuals[-1], residual_tolerance)
+            )
+            stable_cycles = stable_cycles + 1 if stable else 0
+            if stable_cycles >= convergence_patience:
                 converged = True
                 break
         # Ensure the returned image/state correspond to the final shifts, not
@@ -215,6 +270,30 @@ def align(
         predicted = reconstructor.forward(state.image)
         check_finite(predicted, "reprojection after the final solve")
         residuals.append(_relative_residual(predicted, measured, xp))
+        if converged:
+            # The final reconstruction can change the registration target again.
+            final_updates, final_valid = _estimate_updates(
+                predicted,
+                measured,
+                register=register,
+                xp=xp,
+                upsample_factor=upsample_factor,
+                normalization=normalization,
+                window=window,
+                sigma=sigmas[-1],
+            )
+            final_updates = _constrain_updates(
+                final_updates,
+                final_valid,
+                reference_view=reference_view,
+                relaxation=1.0,
+                max_shift=None,
+            )
+            converged = bool(
+                final_valid.all()
+                and _rms_update(final_updates, final_valid) <= tolerance
+                and _residual_stable(residuals[-2], residuals[-1], residual_tolerance)
+            )
         image = reconstructor.solver_image(state, recon_mask_radius=recon_mask_radius)
     except Exception:
         if reconstructor.projection_geometry is not start_geometry:
@@ -225,6 +304,7 @@ def align(
         shifts=reconstructor.projection_geometry.detector_shifts.copy(),
         shift_history=np.asarray(shift_history),
         convergence=np.asarray(convergence),
+        estimated_convergence=np.asarray(estimated_convergence),
         residuals=np.asarray(residuals),
         valid_views=np.asarray(valid_view_history),
         converged=converged,
