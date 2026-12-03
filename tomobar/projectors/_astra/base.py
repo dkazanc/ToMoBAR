@@ -15,6 +15,7 @@ from tomobar._arrays.prepare import prepare_array, validate_array
 
 import cupy as xp
 import astra
+from astra import experimental
 
 
 ###########Base class############
@@ -114,7 +115,6 @@ class AstraBase:
     def _project(self, data, subset_index, *, forward, out=None):
         self._ensure_open()
         projection = self._selected_geometry(subset_index)
-        manager = astra.projector3d if self._is_3d else astra.projector
         input_geometry = self.vol_geom if forward else projection
         output_geometry = projection if forward else self.vol_geom
         if out is not None:
@@ -130,20 +130,42 @@ class AstraBase:
             if out is None:
                 out = np.empty(astra.geom_size(output_geometry), dtype=np.float32)
             handle = self._projector_handle(subset_index)
-            operation = manager.direct_FP if forward else manager.direct_BP
-            operation(handle, prepared, out=out)
+            self._execute_projection(handle, prepared, out, projection, forward)
         else:
             prepared = self._prepare_cupy_input(data, input_geometry, "data")
             with xp.cuda.Device(self.device_index):
                 if out is None:
                     out = xp.empty(astra.geom_size(output_geometry), dtype=xp.float32)
                 handle = self._projector_handle(subset_index)
-                operation = manager.direct_FP if forward else manager.direct_BP
-                operation(handle, prepared, out=out)
+                self._execute_projection(handle, prepared, out, projection, forward)
         return out
 
+    def _execute_projection(self, handle, prepared, out, projection_geometry, forward):
+        if not self._is_3d:
+            operation = (
+                astra.projector.direct_FP if forward else astra.projector.direct_BP
+            )
+            operation(handle, prepared, out=out)
+            return
+        # ASTRA 2.5 direct_FPBP3D constructs AstraError without raising it when
+        # the C++ job fails (including texture OOM). The composite entry points
+        # check the same job status and raise. Links retain the existing DLPack
+        # buffers, without copying GPU data, and must be released on every exit.
+        volume, projections = (prepared, out) if forward else (out, prepared)
+        with ExitStack() as links:
+            volume_id = astra.data3d.link("-vol", self.vol_geom, volume)
+            links.callback(astra.data3d.delete, volume_id)
+            projection_id = astra.data3d.link("-sino", projection_geometry, projections)
+            links.callback(astra.data3d.delete, projection_id)
+            operation = (
+                experimental.do_composite_FP
+                if forward
+                else experimental.do_composite_BP
+            )
+            operation(handle, [volume_id], [projection_id])
+
     def forward(self, volume, *, subset_index=None, out=None):
-        """Project a NumPy/CuPy array using ASTRA 2.5's direct DLPack API.
+        """Project a NumPy/CuPy array using ASTRA's linked DLPack buffers.
 
         None selects all views, even when subsets are configured. A subset
         index selects its interleaved views. Output uses the input array library.

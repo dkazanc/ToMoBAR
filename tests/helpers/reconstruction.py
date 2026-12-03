@@ -80,6 +80,7 @@ class MockAstra:
         self.counts = {}
         self.fail_at = None
         self.configs = {}
+        self.linked_arrays = {}
         self.deleted = []
         self.result = np.ones((2, 2), dtype=np.float32)
         self.module = ModuleType("astra")
@@ -118,6 +119,8 @@ class MockAstra:
             if "ProjectorId" in cfg:
                 assert cfg["ProjectorId"] in self.live["projector"]
             self.configs[ident] = cfg
+        if operation == "link":
+            self.linked_arrays[ident] = args[-1]
         return ident
 
     def create_projector(self, kind, *args, **kwargs):
@@ -143,6 +146,7 @@ class MockAstra:
                     assert (
                         cfg.get(key) != ident
                     ), "delete algorithms before their dependencies"
+        self.linked_arrays.pop(ident, None)
         self.live[manager].remove(ident)
         self.deleted.append((manager, ident))
 
@@ -191,6 +195,29 @@ class ResourceHarness(_Harness):
         self.astra.projector.direct_BP = Mock(side_effect=self.direct)
         self.astra.projector3d.direct_FP = Mock(side_effect=self.direct)
         self.astra.projector3d.direct_BP = Mock(side_effect=self.direct)
+
+        def composite(handle, volumes, projections, *, forward):
+            volume = self.backend.linked_arrays[volumes[0]]
+            projection = self.backend.linked_arrays[projections[0]]
+            operation = (
+                self.astra.projector3d.direct_FP
+                if forward
+                else self.astra.projector3d.direct_BP
+            )
+            operation(
+                handle,
+                volume if forward else projection,
+                out=projection if forward else volume,
+            )
+
+        self.astra.experimental = SimpleNamespace(
+            do_composite_FP=Mock(
+                side_effect=lambda *args: composite(*args, forward=True)
+            ),
+            do_composite_BP=Mock(
+                side_effect=lambda *args: composite(*args, forward=False)
+            ),
+        )
         with patch.dict("sys.modules", {"astra": self.astra, "cupy": cupy}):
             axes = load_module("_resource_test_axes", "_arrays/axes.py")
             self.axes = axes

@@ -88,7 +88,7 @@ class TestAstraResourceLifecycle(unittest.TestCase, ResourceHarness):
         self.assertEqual(len(handles), 3)
         self.assertNotIn(1, wrapper._projector_handles)
         self.assertEqual(self.astra.create_projector.call_count, 3)
-        self.astra.data3d.link.assert_not_called()
+        self.assertEqual(self.astra.data3d.link.call_count, 20)
         self.astra.data3d.create.assert_not_called()
         self.astra.algorithm.create.assert_not_called()
         wrapper.close()
@@ -99,6 +99,28 @@ class TestAstraResourceLifecycle(unittest.TestCase, ResourceHarness):
         for operation in (wrapper.forward, wrapper.backproject):
             with self.assertRaisesRegex(RuntimeError, "closed"):
                 operation(self.array)
+
+    def test_checked_3d_failures_propagate_and_release_links(self):
+        wrapper = self.make_wrapper(3)
+        for forward in (False, True):
+            operation = (
+                self.astra.experimental.do_composite_FP
+                if forward
+                else self.astra.experimental.do_composite_BP
+            )
+            operation.side_effect = RuntimeError("ASTRA allocation failure")
+            with self.assertRaisesRegex(RuntimeError, "ASTRA allocation failure"):
+                (wrapper.forward if forward else wrapper.backproject)(self.array)
+            self.assert_no_temporaries()
+        self.assertFalse(self.backend.linked_arrays)
+
+    def test_partial_3d_link_failure_releases_first_link(self):
+        wrapper = self.make_wrapper(3)
+        self.backend.fail_at = ("data3d.link", 2)
+        with self.assertRaisesRegex(RuntimeError, "injected failure"):
+            wrapper.backproject(self.array)
+        self.assert_no_temporaries()
+        self.assertFalse(self.backend.linked_arrays)
 
     def test_supplied_gpu_output_is_reused_without_allocation(self):
         wrapper = self.make_wrapper(3)
