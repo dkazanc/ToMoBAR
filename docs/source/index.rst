@@ -3,8 +3,8 @@ ToMoBAR documentation
 
 .. warning::
 
-   **Breaking API change:** this refactored version is incompatible with previous
-   versions. The changes enable more flexible acquisition geometry for iterative
+   **Breaking API change:** this refactored version (2026.4) is incompatible with previous
+   versions (<=2026.3). The changes enable more flexible acquisition geometry for iterative
    alignment and laminography. Existing scripts must be migrated; compatibility
    aliases are not provided. Read the :doc:`migration guide <howto/migration>`
    and `changelog <https://github.com/dkazanc/ToMoBAR/blob/master/CHANGELOG.md>`_

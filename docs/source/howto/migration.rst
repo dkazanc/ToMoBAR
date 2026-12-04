@@ -3,6 +3,12 @@
 Upgrade from an older version
 =============================
 
+.. warning::
+
+   ToMoBAR 2026.4 introduces a refactored API that is incompatible with
+   previous versions (2026.3 and earlier). Existing scripts must be migrated;
+   compatibility aliases are not provided.
+
 Update imports, geometry and solver calls together. The current API requires
 Python >=3.12, NumPy >=2, CuPy >=14 and ASTRA >=2.5; see
 :ref:`ref_dependencies`. Removed names have no compatibility aliases.
