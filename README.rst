@@ -14,9 +14,9 @@
    <https://github.com/dkazanc/ToMoBAR/blob/master/CHANGELOG.md>`_ and
    `migration guide <https://dkazanc.github.io/ToMoBAR/howto/migration.html>`_.
 
-.. image:: https://raw.githubusercontent.com/dkazanc/ToMoBAR/master/docs/source/_static/tomobar_logo_v3_light.png
+.. image:: https://raw.githubusercontent.com/dkazanc/ToMoBAR/master/docs/source/_static/tomobar_logo_v3_dark.png
    :alt: ToMoBAR logo with a tilted acquisition arrow
-   :width: 450
+   :width: 150
 
 ToMoBAR
 ========
