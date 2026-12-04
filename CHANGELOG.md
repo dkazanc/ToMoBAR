@@ -1,5 +1,36 @@
 # Change Log
 
+## v.2026.4.0.0
+
+- Require ASTRA Toolbox 2.5 or newer and replace legacy GPULink integration
+  with DLPack-compatible array handling.
+- Refactor the public API around `DirectReconstructor`, `IterativeReconstructor`
+  and `ProjectionOperator`, with explicit acquisition and volume geometries.
+  Remove former reconstruction classes, historical import aliases and `tomobar.supp`;
+  existing scripts must migrate to the documented public modules.
+- Add a selectable Fourier-based USFFT projection backend alongside ASTRA,
+  and extend geometry support and examples for tomography and laminography.
+- Reorganise reconstruction, projectors, solvers, regularisers and CUDA kernel
+  loading into dedicated modules; expose `SolverState` from
+  `tomobar.reconstruction.state` and keep package metadata imports CPU-safe.
+- Standardise the iterative reconstruction subset option as `num_subsets`.
+  ADMM now uses the full dataset, removing experimental subset-based variants;
+  FISTA and OSEM retain subset support.
+- Use 64-bit indexing in ROF-TV, PD-TV, SB-TV, FGP-TV, TGV and nonlinear
+  diffusion CUDA kernels to avoid index overflow on large volumes.
+- Propagate failed 3D ASTRA projections as exceptions through checked composite
+  calls, preventing failed backprojections from silently returning zero volumes.
+  Release temporary data links after each operation while reusing projector handles.
+- Add optional 3D FBP GPU cache clearing, including before backprojection, to
+  release unused CuPy allocations and FFT plans when memory is limited.
+- Improve CPU-safe preprocessing imports, load dynamic flat-field dependencies
+  only when needed, and fix dynamic normalisation option handling.
+- Refresh documentation, migration guidance, demos and geometry visualisations;
+  expand regression coverage for geometry, subsets, resource cleanup, failure
+  propagation and large-volume kernel indexing.
+- Update CI and Conda publishing setup, add workflow validation, and make
+  documentation builds independent of a preinstalled Conda environment.
+
 ## v.2026.3.1.0
 
 Stripe Weighted Least Squares (SWLS) [method](http://ieeexplore.ieee.org/document/7967846/) added to the list of data fidelities. Demo with dendrites (RealData.py) demonstrates the benefit of using such method.
@@ -21,7 +52,7 @@ Changes:
 * Dependency on [Regularisation Toolkit](https://github.com/TomographicImaging/CCPi-Regularisation-Toolk) is dropped.
 * Significant refactoring of the `RecToolsIRCuPy` class.
 * Breaking change that removes `datafidelity` from the class and one can control data fidelities from the `_data_` dictionary given as `_data_["data_fidelity"]`.
-* `OS_number` added to `RecToolsIRCuPy` class as it is a geometry related parameter.
+* `num_subsets` added to `RecToolsIRCuPy` class as it is a geometry related parameter.
 * Ordered Subsets Expectation Maximization (OSEM) and MLEM added in `RecToolsIRCuPy` for emission-type data.
 * Upgrade of dependencies to CuPy 14.* and numpy 2.4.
 
@@ -58,6 +89,6 @@ to the previous version and potentially a magnitude faster compared to FISTA in 
 ## v.2025.08
 
 ### Changed
-- $\sf\color{red}Breaking$ $\sf\color{red}changes!$ The API for initializing geometry in both direct and iterative methods (the `RecTools` class) has been updated. A new parameter, `DetectorsDimH_pad`, has been [introduced](https://dkazanc.github.io/ToMoBAR/api/tomobar.methodsDIR.html) to control edge padding along the detector's horizontal dimension. This parameter can help reduce circular/arc [artifacts](https://dkazanc.github.io/ToMoBAR/tutorials/real_data_recon.html) in reconstructions, such as saturated circles or arcs. See updated [Tutorials](https://dkazanc.github.io/ToMoBAR/tutorials/direct_recon.html) and [Demos](https://github.com/dkazanc/ToMoBAR/tree/master/Demos/Python).
+- $\sf\color{red}Breaking$ $\sf\color{red}changes!$ The API for initializing geometry in both direct and iterative methods (the `RecTools` class) has been updated. A new parameter, `DetectorsDimH_pad`, has been [introduced](https://dkazanc.github.io/ToMoBAR/api/tomobar.methodsDIR.html) to control edge padding along the detector's horizontal dimension. This parameter can help reduce circular/arc [artifacts](https://dkazanc.github.io/ToMoBAR/tutorials/real_data_recon.html) in reconstructions, such as saturated circles or arcs. See updated [Tutorials](https://dkazanc.github.io/ToMoBAR/tutorials/direct_recon.html) and [Demos](https://github.com/dkazanc/ToMoBAR/tree/master/demos/Python).
 - Log-Polar method (`FOURIER_INV` in `RecToolsDIRCuPy`) has been further accelerated and it is significantly faster FBP.
 
