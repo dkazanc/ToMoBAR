@@ -80,14 +80,20 @@ def test_numpy_direct_full_and_uneven_subsets_share_handles_between_operations(
             result = rec.backproject(projected, subset_index=subset)
             assert result.shape == volume.shape
             assert (
-                backend.astra.projector3d.direct_FP.call_args.args[0]
-                == backend.astra.projector3d.direct_BP.call_args.args[0]
+                backend.astra.experimental.do_composite_FP.call_args.args[0]
+                == backend.astra.experimental.do_composite_BP.call_args.args[0]
             )
+            assert not backend.backend.live["data3d"]
+            assert not backend.backend.linked_arrays
         assert backend.astra.create_projector.call_count == 3
         assert len(rec.Atools._projector_handles) == 3
     assert backend.astra.projector3d.delete.call_count == 3
     backend.astra.data3d.create.assert_not_called()
-    backend.astra.data3d.link.assert_not_called()
+    # Each checked projection links its volume and sinogram, then releases both.
+    assert backend.astra.experimental.do_composite_FP.call_count == 5
+    assert backend.astra.experimental.do_composite_BP.call_count == 5
+    assert backend.astra.data3d.link.call_count == 20
+    assert backend.astra.data3d.delete.call_count == 20
     backend.astra.algorithm.create.assert_not_called()
 
 
