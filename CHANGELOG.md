@@ -1,90 +1,35 @@
 # Change Log
 
-## Unreleased
-
-ADMM now always uses the full dataset. Removed experimental subset-based ADMM
-variants and their options, while retaining LS/PWLS/SWLS, linearised/CG solves,
-regularisation and residual stopping. FISTA and OSEM retain subset support.
-
-Refreshed shared GitHub Actions, added workflow validation with actionlint and
-included Matplotlib in CPU CI coverage. Conda publishing now installs Miniforge
-and dedicated build tools explicitly, builds the triggering commit, and uses
-activated tools. Publication triggers are unchanged.
-
-Fixed documentation CI environment setup on hosted runners without preinstalled
-Conda by explicitly installing Miniforge with setup-miniconda v4.
-
-Geometry plots now separate detector planes from the volume by default and
-terminate beam arrows at their displayed centres. Distances are schematic;
-``detector_position="reference"`` restores reference-plane inspection without
-changing acquisition geometry. Refreshed the geometry notebook figures.
-
-Geometry visualisations label beam directions and detectors in both frames.
-Sample-frame tomography and laminography now show their known rotation axis
-and an acquisition-rotation arc; laboratory plots show sample rotation with a
-fixed instrument. Refreshed the geometry demo and notebook figures.
-
-Renamed the public reconstruction classes to `DirectReconstructor` and
-`IterativeReconstructor` throughout the package, tests, demos, notebooks and
-documentation. This is a hard API migration: the former class names are removed
-and no compatibility aliases are provided.
-
-Renamed the iterative reconstructor subset-count keyword and property to
-`num_subsets` throughout the package, tests and examples. The previous name is
-removed; subset selection and solver behaviour are unchanged.
-
-Use 64-bit voxel coordinates, flattened indices and slice offsets throughout
-ROF-TV, PD-TV, SB-TV, FGP-TV, TGV and NDF CUDA kernels. Fix multiplication-order
-overflow in ROF slice offsets and 32-bit indexing in all Split Bregman stages.
-Split Bregman now passes its total element count explicitly as an int64 scalar.
-Added regression probes above signed/unsigned 32-bit limits without allocating
-full-sized volumes. Per-axis dimensions, mode flags and small component counters
-retain their existing integer contracts.
-
-Moved the public `SolverState` definition to `tomobar.reconstruction.state`;
-continuation execution remains in `_solvers/state.py`. CUDA compilation,
-lookup and cache management now live in `tomobar.cuda_kernels.loader`, leaving
-the package initializer CPU-safe. All callers use the defining modules directly.
-Added developer architecture documentation and tests for CPU-safe metadata,
-public-state/engine separation and projector/solver dependency boundaries.
-
-Reconstruction and projection operators now use public package names:
-`tomobar.reconstruction.direct.DirectReconstructor`,
-`tomobar.reconstruction.iterative.IterativeReconstructor`, and
-`tomobar.projectors.operator.ProjectionOperator`. No aliases for the former
-`_reconstruction` or `_projectors` packages are provided. ASTRA and USFFT
-implementations are private sibling packages, `projectors._astra` and
-`projectors._usfft`; USFFT separates numerical execution from geometry adaptation.
-
-Shared scalar validation now lives in `_validation`, independently of public
-option classes. Solver-facing proximal dispatch lives in `_regularisers.proximal`
-and takes explicit image/settings/device arguments instead of a reconstructor.
-Public standalone regulariser functions remain in `tomobar.regularisers`.
-
-Removed historical import shims and the `tomobar.supp` package. Import
-reconstructors from `tomobar.reconstruction.direct` and
-`tomobar.reconstruction.iterative`, the projection operator from
-`tomobar.projectors.operator`, and solver state from `tomobar.reconstruction.state`.
-Other former aliases (`fourier`, `fourier_plan`, `data_fidelities` and
-`reconstruction_geometry`) likewise use their canonical implementation modules.
-ASTRA implementations live under `tomobar.projectors._astra`.
-
-Shared array handling lives in `_arrays`, solver buffers/subsets/updates in
-`_solvers`, and memory estimation in `reconstruction.memory`. Use
-`tomobar.preprocessing` and `tomobar.postprocessing` directly instead of
-`suppTools`. Internal reconstruction output processing uses the explicit
-`postprocess_reconstruction` helper; `check_kwargs` has been removed.
-
-Updated imports in tests, demos and documentation. Historical documentation URLs
-remain migration pages, but Python import aliases are no longer provided.
-NumPy preprocessing no longer imports CuPy, and dynamic flat-field dependencies
-load only when requested. Fixed default and keyword-order handling for dynamic
-normalisation options.
-
 ## v.2026.4.0.0
 
-Replaced GPULink and experimental calls with public DLPack methods (only available in ASTRA toolbox version 2.5). Pinning ASTRA toolbox to 2.5 or newer.
-Various minor fixes and patches.
+- Require ASTRA Toolbox 2.5 or newer and replace legacy GPULink integration
+  with DLPack-compatible array handling.
+- Refactor the public API around `DirectReconstructor`, `IterativeReconstructor`
+  and `ProjectionOperator`, with explicit acquisition and volume geometries.
+  Remove former reconstruction classes, historical import aliases and `tomobar.supp`;
+  existing scripts must migrate to the documented public modules.
+- Add a selectable Fourier-based USFFT projection backend alongside ASTRA,
+  and extend geometry support and examples for tomography and laminography.
+- Reorganise reconstruction, projectors, solvers, regularisers and CUDA kernel
+  loading into dedicated modules; expose `SolverState` from
+  `tomobar.reconstruction.state` and keep package metadata imports CPU-safe.
+- Standardise the iterative reconstruction subset option as `num_subsets`.
+  ADMM now uses the full dataset, removing experimental subset-based variants;
+  FISTA and OSEM retain subset support.
+- Use 64-bit indexing in ROF-TV, PD-TV, SB-TV, FGP-TV, TGV and nonlinear
+  diffusion CUDA kernels to avoid index overflow on large volumes.
+- Propagate failed 3D ASTRA projections as exceptions through checked composite
+  calls, preventing failed backprojections from silently returning zero volumes.
+  Release temporary data links after each operation while reusing projector handles.
+- Add optional 3D FBP GPU cache clearing, including before backprojection, to
+  release unused CuPy allocations and FFT plans when memory is limited.
+- Improve CPU-safe preprocessing imports, load dynamic flat-field dependencies
+  only when needed, and fix dynamic normalisation option handling.
+- Refresh documentation, migration guidance, demos and geometry visualisations;
+  expand regression coverage for geometry, subsets, resource cleanup, failure
+  propagation and large-volume kernel indexing.
+- Update CI and Conda publishing setup, add workflow validation, and make
+  documentation builds independent of a preinstalled Conda environment.
 
 ## v.2026.3.1.0
 
