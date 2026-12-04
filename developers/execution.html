@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Execution, resources and memory &#8212; ToMoBAR documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/general.css?v=1e777575" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=b04c487f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developers/execution';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/tomobar_icon_v3.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Numerical implementation notes" href="numerical_methods.html" />
+    <link rel="prev" title="CUDA module and kernel caches" href="cuda_cache.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.4.0.0" />
+    <meta name="docbuild:last-update" content="Dec 04, 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tomobar_logo_v3_light.png" class="logo__image only-light" alt="ToMoBAR documentation - Home"/>
+    <img src="../_static/tomobar_logo_v3_dark.png" class="logo__image only-dark pst-js-only" alt="ToMoBAR documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/overview.html">What ToMoBAR does</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/installation.html">Installation Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/alternative_installation.html">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/troubleshooting.html">Installation troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/requirements.html">Requirements and optional tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/first_reconstruction.html">Your first reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../howto/migration.html">Upgrade from an older version</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Tutorial notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/geometry.html">Geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/geometry_visualisation.html">Visualise tomography and laminography geometry</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/synthetic_data.html">Synthetic data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_3d.html">Reconstruct a synthetic 3D sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_artifacts.html">Noise and artefact correction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/regularised_reconstruction.html">Regularised reconstruction with FISTA and ADMM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_laminography.html">Reconstruct synthetic laminography projections</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/experimental_data.html">Experimental data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/experimental_dendrites.html">Experimental dendrite tomography</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/data_geometry.html">Data and geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/prepare_projections.html">Prepare and normalise projections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_geometry.html">Configure acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/visualise_geometry.html">Visualise acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/detector_corrections.html">Correct detector shifts and centre of rotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/padding_cropping.html">Configure detector padding and output cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/experimental_data.html">Use experimental datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/reconstruction.html">Reconstruction and regularisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/direct_reconstruction.html">Reconstruct with FBP and Fourier inversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/iterative_reconstruction.html">Reconstruct with iterative methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_solvers.html">Configure iterative solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/regularisation.html">Configure regularised reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/ordered_subsets.html">Configure ordered subsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/usfft_reconstruction.html">Reconstruct with the USFFT backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/gpu_execution.html">Select a GPU and release resources</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/monitoring_alignment.html">Monitoring, continuation and alignment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/monitor_energy.html">Monitor reconstruction energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/continue_solver.html">Continue a solver in batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/update_geometry.html">Update geometry between reconstruction calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/align_projections.html">Align projections by reprojection</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../concepts/array_axes.html">Data and geometry conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/reconstruction_methods.html">Choosing reconstruction methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/backends.html">Choosing a backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/convergence.html">Understanding convergence</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/api.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/tomobar.html">tomobar package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/tomobar.cuda_kernels.html">tomobar.cuda_kernels package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.cuda_kernels.loader.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.cuda_kernels.loader</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/tomobar.projectors.html">tomobar.projectors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.projectors.fourier_geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.fourier_geometry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.projectors.interface.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.interface</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.projectors.operator.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.operator</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/tomobar.reconstruction.html">tomobar.reconstruction package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.direct.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.direct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.fourier_execution.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_execution</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.fourier_plan.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_plan</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.iterative.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.iterative</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.memory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.memory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.postprocess.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.postprocess</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.state.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.state</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.alignment.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.alignment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.energy.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.energy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.geometry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.options</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.postprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.postprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.preprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.preprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.regularisers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.regularisers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.visualisation.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.visualisation</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/geometry_conventions.html">Geometry and trajectory reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/projection_operators.html">Projection operator reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/solver_conventions.html">Solver scaling and stopping reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/usfft_conventions.html">USFFT numerical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bibliography.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Development</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="installation.html">Developer installation and packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation.html">Build documentation without a GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">Package architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html">Maintaining notebook examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cuda_cache.html">CUDA module and kernel caches</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Execution, resources and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="numerical_methods.html">Numerical implementation notes</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/developers/execution.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Execution, resources and memory</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#astra-handles-and-array-transport">ASTRA handles and array transport</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#projection-preparation-and-memory-use">Projection preparation and memory use</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-fidelity-workspaces">Data-fidelity workspaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-pool-ownership">Memory-pool ownership</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usfft-output-buffers-and-cached-execution-data">USFFT output buffers and cached execution data</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="execution-resources-and-memory">
+<h1>Execution, resources and memory<a class="headerlink" href="#execution-resources-and-memory" title="Link to this heading">#</a></h1>
+<p>Practical GPU selection and cleanup are covered in <a class="reference internal" href="../howto/gpu_execution.html"><span class="doc">Select a GPU and release resources</span></a>.
+The public contracts are in <a class="reference internal" href="../reference/projection_operators.html"><span class="doc">Projection operator reference</span></a>.
+This page describes ownership and allocation inside the implementation.</p>
+<section id="astra-handles-and-array-transport">
+<h2>ASTRA handles and array transport<a class="headerlink" href="#astra-handles-and-array-transport" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rec.subset_indices</span></code> contains immutable acquisition-order view indices for
+each interleaved subset, including unequal subset lengths. Reconstruction
+algorithms allocate and select data using these geometry descriptions. ASTRA
+geometry dictionaries and projector handles remain inside the wrappers.</p>
+<p>In both ASTRA wrappers, <code class="docutils literal notranslate"><span class="pre">None</span></code> selects all views even when subsets are enabled.
+One handle is created lazily for all views and one for each subset first used.
+Forward projection and backprojection share each handle, and repeated calls
+reuse it until <code class="docutils literal notranslate"><span class="pre">close()</span></code>. A context manager closes all handles, including when
+an exception is raised. Calls after closing raise an error. The selected device
+is fixed for the wrapper’s lifetime.</p>
+<p>ASTRA 2.5’s <code class="docutils literal notranslate"><span class="pre">astra.projector.direct_FP</span></code> / <code class="docutils literal notranslate"><span class="pre">direct_BP</span></code> (2D) and
+<code class="docutils literal notranslate"><span class="pre">astra.projector3d.direct_FP</span></code> / <code class="docutils literal notranslate"><span class="pre">direct_BP</span></code> (3D) operate on NumPy or
+CuPy DLPack arrays without intermediate ASTRA data or algorithm objects. Real
+inputs are packed into contiguous float32 storage when needed. CuPy inputs must
+reside on the selected device; outputs stay on that device. NumPy outputs remain
+NumPy arrays. Both 2D and 3D reconstruction require an ASTRA CUDA device.
+Only GPU projectors are supported, with NumPy or CuPy inputs.
+The 2D and 3D wrappers share array validation, device handling and lazy handle
+ownership.
+Filtered 2D FBP retains its separate ASTRA algorithm path and filter options.
+It uses FBP_CUDA; its temporary data and algorithm objects are released after
+each call.</p>
+</section>
+<section id="projection-preparation-and-memory-use">
+<h2>Projection preparation and memory use<a class="headerlink" href="#projection-preparation-and-memory-use" title="Link to this heading">#</a></h2>
+<p>Direct and iterative entry points share projection shape, numeric dtype and GPU
+device validation, axis normalization and detector padding. Axis changes are
+views; padding allocates only when requested. Contiguous <code class="docutils literal notranslate"><span class="pre">float32</span></code> storage is
+created when required by a filter or ASTRA. Suitable CuPy storage is reused.
+<code class="docutils literal notranslate"><span class="pre">SINC</span></code> receives angles-first data directly, avoiding an intermediate copy
+into ASTRA’s projection layout before filtering. Fourier inversion validates
+through the same layer but applies its padding inside the FFT implementation.</p>
+<p><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor</span></code> accepts projection arrays directly. <code class="docutils literal notranslate"><span class="pre">input_axes</span></code> describes
+both projections and optional raw-data weights. Preparation preserves caller
+arrays, so they can be reused for another reconstruction. NumPy projection
+inputs are transferred to the selected GPU; iterative results are CuPy arrays.
+CGLS keeps a separate mutable residual buffer.</p>
+<p>Reconstructed volumes retain native <code class="docutils literal notranslate"><span class="pre">(z,</span> <span class="pre">y,</span> <span class="pre">x)</span></code> axes. Output axis swapping and
+contiguous copies for other consumers are not performed automatically.</p>
+</section>
+<section id="data-fidelity-workspaces">
+<h2>Data-fidelity workspaces<a class="headerlink" href="#data-fidelity-workspaces" title="Link to this heading">#</a></h2>
+<p>Data-fidelity gradients reuse the freshly allocated ASTRA forward-projection
+result as their residual buffer. LS subtracts the measured data in place, PWLS
+also applies weights in place. SWLS weights that residual in place, computes
+its two-dimensional sum, and applies the stripe correction directly to it.
+There is no separate 3D weighted-residual array.</p>
+<p>Only the owned forward output is overwritten. Input volumes, measured
+projections, weights and cached weight sums remain unchanged. Without <code class="docutils literal notranslate"><span class="pre">out</span></code>,
+<code class="docutils literal notranslate"><span class="pre">operator.forward()</span></code> returns fresh, writable, contiguous float32 storage.
+Solvers can instead supply their own residual scratch through <code class="docutils literal notranslate"><span class="pre">out</span></code>.</p>
+</section>
+<section id="memory-pool-ownership">
+<h2>Memory-pool ownership<a class="headerlink" href="#memory-pool-ownership" title="Link to this heading">#</a></h2>
+<p>TV regularizers leave CuPy’s memory pool intact. Freed scratch arrays can be
+reused by the next proximal call in FISTA, ADMM or OSEM. The regularizers do not
+flush the global pool or override the caller’s allocator.</p>
+<p>Active array memory and reserved pool memory are different. Unused blocks can
+be released between pipeline stages; see <a class="reference internal" href="../howto/gpu_execution.html"><span class="doc">Select a GPU and release resources</span></a>. The
+comparison script is <code class="docutils literal notranslate"><span class="pre">benchmarks/regulariser_memory_pool.py</span></code>.</p>
+</section>
+<section id="usfft-output-buffers-and-cached-execution-data">
+<h2>USFFT output buffers and cached execution data<a class="headerlink" href="#usfft-output-buffers-and-cached-execution-data" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">operator.forward(...,</span> <span class="pre">out=projection_buffer)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">operator.backproject(...,</span> <span class="pre">out=volume_buffer)</span></code> write final packing/scaling
+into the supplied float32 GPU buffer and return it by identity. No separate
+final float32 result is allocated and copied by the geometry adapter. NumPy
+<code class="docutils literal notranslate"><span class="pre">out</span></code> is filled by a transfer from reusable GPU staging storage. Input/output
+shape, device, array library, contiguity, writability and overlap checks still
+apply. Calls without <code class="docutils literal notranslate"><span class="pre">out</span></code> return fresh independent arrays; subsequent calls
+cannot overwrite those results.</p>
+<p>Each numerical backend caches device angles, forward phases and conjugate
+phases lazily for the full scan and each requested configured subset. Subset
+plans select the corresponding rows of the full plan. One reusable complex
+Cartesian grid and one flat polar slab serve forward/backprojection and uneven
+subsets. The numerical backend replaces that workspace if its slice count
+changes; it does not retain a workspace for every shape. NumPy calls also keep
+one staging buffer, which grows only when a larger output is needed.</p>
+<p>These caches retain live GPU memory between calls. <code class="docutils literal notranslate"><span class="pre">close()</span></code> drops all owned
+plans, workspaces and staging arrays, without clearing shared CUDA kernels,
+CuPy memory pools or FFT plans. Geometry replacement closes the old backend and
+creates fresh execution caches lazily. Concurrent calls on one operator remain
+unsupported. FFT and shift operations still allocate internal temporaries, so
+<code class="docutils literal notranslate"><span class="pre">out</span></code> support does not imply an allocation-free call.</p>
+<p>See <a class="reference internal" href="cuda_cache.html"><span class="doc">CUDA module and kernel caches</span></a> for compilation/module caches, which have separate
+lifetimes from arrays, projector handles and FFT workspaces.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cuda_cache.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">CUDA module and kernel caches</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="numerical_methods.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Numerical implementation notes</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#astra-handles-and-array-transport">ASTRA handles and array transport</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#projection-preparation-and-memory-use">Projection preparation and memory use</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-fidelity-workspaces">Data-fidelity workspaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-pool-ownership">Memory-pool ownership</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usfft-output-buffers-and-cached-execution-data">USFFT output buffers and cached execution data</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Daniil Kazantsev
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Diamond Light Source and Manchester University, UK.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 04, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

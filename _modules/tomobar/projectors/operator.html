@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tomobar.projectors.operator &#8212; ToMoBAR documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/general.css?v=1e777575" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=b04c487f"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/tomobar/projectors/operator';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../../_static/tomobar_icon_v3.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.4.0.0" />
+    <meta name="docbuild:last-update" content="Dec 04, 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/tomobar_logo_v3_light.png" class="logo__image only-light" alt="ToMoBAR documentation - Home"/>
+    <img src="../../../_static/tomobar_logo_v3_dark.png" class="logo__image only-dark pst-js-only" alt="ToMoBAR documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/overview.html">What ToMoBAR does</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../getting_started/installation.html">Installation Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started/alternative_installation.html">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started/troubleshooting.html">Installation troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/requirements.html">Requirements and optional tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/first_reconstruction.html">Your first reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../howto/migration.html">Upgrade from an older version</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../tutorials/index.html">Tutorial notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../tutorials/geometry.html">Geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/geometry_visualisation.html">Visualise tomography and laminography geometry</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../tutorials/synthetic_data.html">Synthetic data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/synthetic_3d.html">Reconstruct a synthetic 3D sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/synthetic_artifacts.html">Noise and artefact correction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/regularised_reconstruction.html">Regularised reconstruction with FISTA and ADMM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/synthetic_laminography.html">Reconstruct synthetic laminography projections</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../tutorials/experimental_data.html">Experimental data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/experimental_dendrites.html">Experimental dendrite tomography</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../howto/data_geometry.html">Data and geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/prepare_projections.html">Prepare and normalise projections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/configure_geometry.html">Configure acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/visualise_geometry.html">Visualise acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/detector_corrections.html">Correct detector shifts and centre of rotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/padding_cropping.html">Configure detector padding and output cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/experimental_data.html">Use experimental datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../howto/reconstruction.html">Reconstruction and regularisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/direct_reconstruction.html">Reconstruct with FBP and Fourier inversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/iterative_reconstruction.html">Reconstruct with iterative methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/configure_solvers.html">Configure iterative solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/regularisation.html">Configure regularised reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/ordered_subsets.html">Configure ordered subsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/usfft_reconstruction.html">Reconstruct with the USFFT backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/gpu_execution.html">Select a GPU and release resources</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../howto/monitoring_alignment.html">Monitoring, continuation and alignment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/monitor_energy.html">Monitor reconstruction energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/continue_solver.html">Continue a solver in batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/update_geometry.html">Update geometry between reconstruction calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/align_projections.html">Align projections by reprojection</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../concepts/array_axes.html">Data and geometry conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../concepts/reconstruction_methods.html">Choosing reconstruction methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../concepts/backends.html">Choosing a backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../concepts/convergence.html">Understanding convergence</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../reference/api.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/tomobar.html">tomobar package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/tomobar.cuda_kernels.html">tomobar.cuda_kernels package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/tomobar.cuda_kernels.loader.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.cuda_kernels.loader</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/tomobar.projectors.html">tomobar.projectors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/tomobar.projectors.fourier_geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.fourier_geometry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/tomobar.projectors.interface.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.interface</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/tomobar.projectors.operator.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.operator</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/tomobar.reconstruction.html">tomobar.reconstruction package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/tomobar.reconstruction.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/tomobar.reconstruction.direct.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.direct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/tomobar.reconstruction.fourier_execution.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_execution</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/tomobar.reconstruction.fourier_plan.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_plan</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/tomobar.reconstruction.iterative.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.iterative</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/tomobar.reconstruction.memory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.memory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/tomobar.reconstruction.postprocess.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.postprocess</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/tomobar.reconstruction.state.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.state</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/tomobar.alignment.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.alignment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/tomobar.energy.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.energy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/tomobar.geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.geometry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/tomobar.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.options</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/tomobar.postprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.postprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/tomobar.preprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.preprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/tomobar.regularisers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.regularisers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/tomobar.visualisation.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.visualisation</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/geometry_conventions.html">Geometry and trajectory reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/projection_operators.html">Projection operator reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/solver_conventions.html">Solver scaling and stopping reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/usfft_conventions.html">USFFT numerical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/bibliography.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../developers/index.html">Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../developers/installation.html">Developer installation and packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../developers/documentation.html">Build documentation without a GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../developers/architecture.html">Package architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../developers/examples.html">Maintaining notebook examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../developers/cuda_cache.html">CUDA module and kernel caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../developers/execution.html">Execution, resources and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../developers/numerical_methods.html">Numerical implementation notes</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for tomobar.projectors.operator</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Fixed-geometry projection operators with selectable GPU backends."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cupy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.projectors.interface</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">BackendName</span><span class="p">,</span>
+    <span class="n">ProjectionBackend</span><span class="p">,</span>
+    <span class="n">ProjectionGeometry</span><span class="p">,</span>
+    <span class="n">VolumeGeometry</span><span class="p">,</span>
+    <span class="n">create_projection_backend</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Parallel2DGeometry</span><span class="p">,</span>
+    <span class="n">Parallel3DGeometry</span><span class="p">,</span>
+    <span class="n">Volume2DGeometry</span><span class="p">,</span>
+    <span class="n">Volume3DGeometry</span><span class="p">,</span>
+    <span class="n">interleaved_view_indices</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar._arrays.device</span><span class="w"> </span><span class="kn">import</span> <span class="n">_on_device</span><span class="p">,</span> <span class="n">_validate_device_index</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">_positive_integer</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ProjectionOperator"</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="ProjectionOperator">
+<a class="viewcode-back" href="../../../api/tomobar.projectors.operator.html#tomobar.projectors.operator.ProjectionOperator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProjectionOperator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Forward projection and backend-specific backprojection with fixed geometry.</span>
+
+<span class="sd">    Keyword Args:</span>
+<span class="sd">        projection_geometry (Parallel2DGeometry or Parallel3DGeometry): Required</span>
+<span class="sd">            acquisition geometry. Views retain their acquisition order.</span>
+<span class="sd">        volume_geometry (Volume2DGeometry or Volume3DGeometry): Required volume</span>
+<span class="sd">            geometry, matching the dimensionality of the acquisition geometry.</span>
+<span class="sd">        backend (str): "astra" (default) or "usfft". USFFT requires square</span>
+<span class="sd">            slices, matching detector rows, detector width at least the slice</span>
+<span class="sd">            width, and angle geometry. Scalar centre_of_rotation corrections are</span>
+<span class="sd">            supported; nonzero detector_shifts (constant or per-view), vector</span>
+<span class="sd">            geometry and laminography require ASTRA.</span>
+<span class="sd">        subset_count (int): Positive interleaved subset count, default 1.</span>
+<span class="sd">            Must not exceed the number of acquired views. Each execution call</span>
+<span class="sd">            defaults to using all views.</span>
+<span class="sd">        device_index (int): Nonnegative CUDA device index, default 0. Both NumPy</span>
+<span class="sd">            and CuPy execution require CUDA. NumPy results stay on the host;</span>
+<span class="sd">            CuPy results stay on the selected GPU.</span>
+
+<span class="sd">    Notes:</span>
+<span class="sd">        Volume axes are (Y, X) in 2D and (Z, Y, X) in 3D. Projection axes are</span>
+<span class="sd">        (angles, detX) in 2D and (detY, angles, detX) in 3D. Geometry, shapes and</span>
+<span class="sd">        device selection are read-only. Create another operator to change them.</span>
+
+<span class="sd">        With ASTRA, operations use the supplied geometry directly. No detector padding,</span>
+<span class="sd">        cropping, masks, filtering or angular normalisation is applied.</span>
+<span class="sd">        Backprojection uses ASTRA's approximate adjoint; an exact transpose</span>
+<span class="sd">        relationship is not guaranteed.</span>
+
+<span class="sd">        USFFT uses a circular support mask in both directions, unit-pixel</span>
+<span class="sd">        line-integral scaling, and matched gather/scatter weights. Backprojection</span>
+<span class="sd">        is its Euclidean transpose up to float32 roundoff. Subsets select rows</span>
+<span class="sd">        of the same full operator; no angular normalisation is applied. Detector</span>
+<span class="sd">        padding is zero, with central cropping in the transpose operation.</span>
+
+<span class="sd">        Projectors are created lazily and reused across calls. Use a context</span>
+<span class="sd">        manager or close() to release them promptly. The backend also releases</span>
+<span class="sd">        handles when an abandoned operator is garbage-collected. Concurrent</span>
+<span class="sd">        calls or cleanup on the same operator are unsupported.</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"_backend"</span><span class="p">,</span>
+        <span class="s2">"_projection_geometry"</span><span class="p">,</span>
+        <span class="s2">"_volume_geometry"</span><span class="p">,</span>
+        <span class="s2">"_device_index"</span><span class="p">,</span>
+        <span class="s2">"_subset_indices"</span><span class="p">,</span>
+        <span class="s2">"__weakref__"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">projection_geometry</span><span class="p">:</span> <span class="n">Parallel2DGeometry</span> <span class="o">|</span> <span class="n">Parallel3DGeometry</span><span class="p">,</span>
+        <span class="n">volume_geometry</span><span class="p">:</span> <span class="n">Volume2DGeometry</span> <span class="o">|</span> <span class="n">Volume3DGeometry</span><span class="p">,</span>
+        <span class="n">device_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">subset_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">backend</span><span class="p">:</span> <span class="n">BackendName</span> <span class="o">=</span> <span class="s2">"astra"</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_geometry</span><span class="p">(</span>
+            <span class="n">projection_geometry</span><span class="p">,</span> <span class="n">volume_geometry</span><span class="p">,</span> <span class="n">device_index</span><span class="p">,</span> <span class="n">subset_count</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span><span class="p">:</span> <span class="n">ProjectionBackend</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_backend</span><span class="p">(</span>
+            <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">,</span> <span class="n">projection_geometry</span><span class="o">=</span><span class="n">projection_geometry</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_create_backend</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">backend</span><span class="p">:</span> <span class="n">BackendName</span><span class="p">,</span> <span class="n">projection_geometry</span><span class="p">:</span> <span class="n">ProjectionGeometry</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProjectionBackend</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build a replacement with the same volume, device and subset policy."""</span>
+        <span class="k">return</span> <span class="n">create_projection_backend</span><span class="p">(</span>
+            <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">,</span>
+            <span class="n">projection_geometry</span><span class="o">=</span><span class="n">projection_geometry</span><span class="p">,</span>
+            <span class="n">volume_geometry</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">volume_geometry</span><span class="p">,</span>
+            <span class="n">device_index</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device_index</span><span class="p">,</span>
+            <span class="n">subset_count</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">subset_count</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_set_geometry</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">projection_geometry</span><span class="p">:</span> <span class="n">ProjectionGeometry</span><span class="p">,</span>
+        <span class="n">volume_geometry</span><span class="p">:</span> <span class="n">VolumeGeometry</span><span class="p">,</span>
+        <span class="n">device_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">subset_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span>
+            <span class="n">projection_geometry</span><span class="p">,</span> <span class="p">(</span><span class="n">Parallel2DGeometry</span><span class="p">,</span> <span class="n">Parallel3DGeometry</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="s2">"projection_geometry must be a Parallel2DGeometry or Parallel3DGeometry"</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_projection_geometry</span> <span class="o">=</span> <span class="n">projection_geometry</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_volume_geometry</span> <span class="o">=</span> <span class="n">volume_geometry</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_device_index</span> <span class="o">=</span> <span class="n">_validate_device_index</span><span class="p">(</span><span class="n">device_index</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_subset_indices</span> <span class="o">=</span> <span class="n">interleaved_view_indices</span><span class="p">(</span>
+            <span class="n">projection_geometry</span><span class="o">.</span><span class="n">projection_shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span>
+            <span class="n">_positive_integer</span><span class="p">(</span><span class="n">subset_count</span><span class="p">,</span> <span class="s2">"subset_count"</span><span class="p">),</span>
+        <span class="p">)</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_from_backend</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">backend</span><span class="p">:</span> <span class="n">ProjectionBackend</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">projection_geometry</span><span class="p">:</span> <span class="n">ProjectionGeometry</span><span class="p">,</span>
+        <span class="n">volume_geometry</span><span class="p">:</span> <span class="n">VolumeGeometry</span><span class="p">,</span>
+        <span class="n">device_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">subset_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ProjectionOperator"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Bind prepared projection operations; the reconstructor owns cleanup."""</span>
+        <span class="n">operator</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+        <span class="n">operator</span><span class="o">.</span><span class="n">_set_geometry</span><span class="p">(</span>
+            <span class="n">projection_geometry</span><span class="p">,</span> <span class="n">volume_geometry</span><span class="p">,</span> <span class="n">device_index</span><span class="p">,</span> <span class="n">subset_count</span>
+        <span class="p">)</span>
+        <span class="n">operator</span><span class="o">.</span><span class="n">_backend</span> <span class="o">=</span> <span class="n">backend</span>
+        <span class="k">return</span> <span class="n">operator</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">backend</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BackendName</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Selected numerical backend: astra or usfft."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span><span class="o">.</span><span class="n">backend_name</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">subset_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Number of configured interleaved view subsets."""</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_subset_indices</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">subset_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Immutable acquisition-order view indices for each subset."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subset_indices</span>
+
+<div class="viewcode-block" id="ProjectionOperator.subset_shape">
+<a class="viewcode-back" href="../../../api/tomobar.projectors.operator.html#tomobar.projectors.operator.ProjectionOperator.subset_shape">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">subset_shape</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">subset_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the projection shape for one configured subset.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            subset_index (int): Required zero-based index into subset_indices.</span>
+<span class="sd">                Negative indices and booleans are rejected.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[int, ...]: (angles, detX) in 2D or (detY, angles, detX) in 3D,</span>
+<span class="sd">            with only the selected subset's views. No CUDA work is performed.</span>
+<span class="sd">            range_shape continues to describe the complete acquisition.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">subset_index</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span>
+            <span class="n">subset_index</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"subset_index must be an integer"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">subset_index</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">subset_count</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"subset_index is out of range"</span><span class="p">)</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">range_shape</span><span class="p">)</span>
+        <span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">subset_indices</span><span class="p">[</span><span class="n">subset_index</span><span class="p">])</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">projection_geometry</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Parallel2DGeometry</span> <span class="o">|</span> <span class="n">Parallel3DGeometry</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fixed acquisition geometry supplied at construction."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_projection_geometry</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">volume_geometry</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Volume2DGeometry</span> <span class="o">|</span> <span class="n">Volume3DGeometry</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fixed working-grid geometry supplied at construction."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_volume_geometry</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">domain_shape</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Volume shape in (Y, X) or (Z, Y, X) order."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">volume_geometry</span><span class="o">.</span><span class="n">shape</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">range_shape</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Projection shape in (angles, detX) or (detY, angles, detX) order."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">projection_geometry</span><span class="o">.</span><span class="n">projection_shape</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">device_index</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""CUDA device used by this operator."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_device_index</span>
+
+<div class="viewcode-block" id="ProjectionOperator.forward">
+<a class="viewcode-back" href="../../../api/tomobar.projectors.operator.html#tomobar.projectors.operator.ProjectionOperator.forward">[docs]</a>
+    <span class="nd">@_on_device</span><span class="p">(</span><span class="n">cp</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">volume</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">cp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">subset_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">out</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">cp</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">cp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Project a volume into the acquisition geometry.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            volume (numpy.ndarray or cupy.ndarray): Real data with domain_shape.</span>
+<span class="sd">                Noncontiguous or non-float32 input is packed as float32.</span>
+
+<span class="sd">        Keyword Args:</span>
+<span class="sd">            subset_index (int or None): Default None selects all views, even</span>
+<span class="sd">                when multiple subsets are configured. An integer selects one</span>
+<span class="sd">                interleaved subset by its zero-based subset_indices index.</span>
+<span class="sd">            out (numpy.ndarray or cupy.ndarray or None): Default None allocates</span>
+<span class="sd">                a fresh float32 array with range_shape, or subset_shape(subset_index)</span>
+<span class="sd">                when a subset is selected. Otherwise supply writable,</span>
+<span class="sd">                C-contiguous float32 storage with that exact shape, using the same</span>
+<span class="sd">                array library and device as the input. It must not overlap the</span>
+<span class="sd">                input. Existing contents are overwritten; no accumulation occurs.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            numpy.ndarray or cupy.ndarray: Float32 projections using the input</span>
+<span class="sd">            array library. When out is supplied, returns that array by identity.</span>
+<span class="sd">            Input storage is preserved. Calls after close() raise RuntimeError.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">subset_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">subset_shape</span><span class="p">(</span><span class="n">subset_index</span><span class="p">)</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">out</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{</span><span class="s2">"out"</span><span class="p">:</span> <span class="n">out</span><span class="p">}</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">volume</span><span class="p">,</span> <span class="n">subset_index</span><span class="o">=</span><span class="n">subset_index</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ProjectionOperator.backproject">
+<a class="viewcode-back" href="../../../api/tomobar.projectors.operator.html#tomobar.projectors.operator.ProjectionOperator.backproject">[docs]</a>
+    <span class="nd">@_on_device</span><span class="p">(</span><span class="n">cp</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">backproject</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">projections</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">cp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">subset_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">out</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">cp</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">cp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Backproject measured projections using the selected backend conventions.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            projections (numpy.ndarray or cupy.ndarray): Real data with</span>
+<span class="sd">                range_shape, or subset_shape(subset_index) for a selected subset.</span>
+<span class="sd">                Noncontiguous or non-float32 input is packed as float32. Supply</span>
+<span class="sd">                only the selected views, in subset_indices acquisition order.</span>
+
+<span class="sd">        Keyword Args:</span>
+<span class="sd">            subset_index (int or None): Default None selects all views, even</span>
+<span class="sd">                when multiple subsets are configured. An integer selects one</span>
+<span class="sd">                interleaved subset by its zero-based subset_indices index.</span>
+<span class="sd">            out (numpy.ndarray or cupy.ndarray or None): Default None allocates</span>
+<span class="sd">                a fresh float32 array with domain_shape. Otherwise supply writable,</span>
+<span class="sd">                C-contiguous float32 storage with domain_shape, using the same</span>
+<span class="sd">                array library and device as the input. It must not overlap the</span>
+<span class="sd">                input. Existing contents are overwritten; no accumulation occurs.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            numpy.ndarray or cupy.ndarray: Float32 volume using the input array</span>
+<span class="sd">            library. When out is supplied, returns that array by identity. Input</span>
+<span class="sd">            storage is preserved. Calls after close() raise RuntimeError.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">subset_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">subset_shape</span><span class="p">(</span><span class="n">subset_index</span><span class="p">)</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">out</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{</span><span class="s2">"out"</span><span class="p">:</span> <span class="n">out</span><span class="p">}</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span><span class="o">.</span><span class="n">backproject</span><span class="p">(</span>
+            <span class="n">projections</span><span class="p">,</span> <span class="n">subset_index</span><span class="o">=</span><span class="n">subset_index</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ProjectionOperator.close">
+<a class="viewcode-back" href="../../../api/tomobar.projectors.operator.html#tomobar.projectors.operator.ProjectionOperator.close">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Release cached projectors and disable execution; repeated calls are safe."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ProjectionOperator"</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span><span class="o">.</span><span class="n">_ensure_open</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exc_type</span><span class="p">,</span> <span class="n">exc_value</span><span class="p">,</span> <span class="n">traceback</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Daniil Kazantsev
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Diamond Light Source and Manchester University, UK.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 04, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

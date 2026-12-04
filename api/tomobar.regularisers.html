@@ -1,0 +1,712 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>tomobar.regularisers &#8212; ToMoBAR documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/general.css?v=1e777575" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=b04c487f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/tomobar.regularisers';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/tomobar_icon_v3.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="tomobar.visualisation" href="tomobar.visualisation.html" />
+    <link rel="prev" title="tomobar.preprocessing" href="tomobar.preprocessing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.4.0.0" />
+    <meta name="docbuild:last-update" content="Dec 04, 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tomobar_logo_v3_light.png" class="logo__image only-light" alt="ToMoBAR documentation - Home"/>
+    <img src="../_static/tomobar_logo_v3_dark.png" class="logo__image only-dark pst-js-only" alt="ToMoBAR documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/overview.html">What ToMoBAR does</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/installation.html">Installation Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/alternative_installation.html">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/troubleshooting.html">Installation troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/requirements.html">Requirements and optional tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/first_reconstruction.html">Your first reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../howto/migration.html">Upgrade from an older version</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Tutorial notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/geometry.html">Geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/geometry_visualisation.html">Visualise tomography and laminography geometry</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/synthetic_data.html">Synthetic data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_3d.html">Reconstruct a synthetic 3D sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_artifacts.html">Noise and artefact correction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/regularised_reconstruction.html">Regularised reconstruction with FISTA and ADMM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_laminography.html">Reconstruct synthetic laminography projections</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/experimental_data.html">Experimental data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/experimental_dendrites.html">Experimental dendrite tomography</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/data_geometry.html">Data and geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/prepare_projections.html">Prepare and normalise projections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_geometry.html">Configure acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/visualise_geometry.html">Visualise acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/detector_corrections.html">Correct detector shifts and centre of rotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/padding_cropping.html">Configure detector padding and output cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/experimental_data.html">Use experimental datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/reconstruction.html">Reconstruction and regularisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/direct_reconstruction.html">Reconstruct with FBP and Fourier inversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/iterative_reconstruction.html">Reconstruct with iterative methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_solvers.html">Configure iterative solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/regularisation.html">Configure regularised reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/ordered_subsets.html">Configure ordered subsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/usfft_reconstruction.html">Reconstruct with the USFFT backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/gpu_execution.html">Select a GPU and release resources</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/monitoring_alignment.html">Monitoring, continuation and alignment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/monitor_energy.html">Monitor reconstruction energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/continue_solver.html">Continue a solver in batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/update_geometry.html">Update geometry between reconstruction calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/align_projections.html">Align projections by reprojection</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../concepts/array_axes.html">Data and geometry conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/reconstruction_methods.html">Choosing reconstruction methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/backends.html">Choosing a backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/convergence.html">Understanding convergence</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../reference/api.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="tomobar.html">tomobar package</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="tomobar.cuda_kernels.html">tomobar.cuda_kernels package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.cuda_kernels.loader.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.cuda_kernels.loader</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="tomobar.projectors.html">tomobar.projectors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.projectors.fourier_geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.fourier_geometry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.projectors.interface.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.interface</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.projectors.operator.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.operator</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="tomobar.reconstruction.html">tomobar.reconstruction package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.direct.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.direct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.fourier_execution.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_execution</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.fourier_plan.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_plan</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.iterative.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.iterative</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.memory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.memory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.postprocess.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.postprocess</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.state.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.state</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.alignment.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.alignment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.energy.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.energy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.geometry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.options</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.postprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.postprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.preprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.preprocessing</span></code></a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.regularisers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.visualisation.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.visualisation</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/geometry_conventions.html">Geometry and trajectory reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/projection_operators.html">Projection operator reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/solver_conventions.html">Solver scaling and stopping reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/usfft_conventions.html">USFFT numerical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bibliography.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developers/index.html">Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developers/installation.html">Developer installation and packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/documentation.html">Build documentation without a GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/architecture.html">Package architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/examples.html">Maintaining notebook examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/cuda_cache.html">CUDA module and kernel caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/execution.html">Execution, resources and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/numerical_methods.html">Numerical implementation notes</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/tomobar.regularisers.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>tomobar.regularisers</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.regularisers.FGP_TV_cupy"><code class="docutils literal notranslate"><span class="pre">FGP_TV_cupy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.regularisers.NDF_cupy"><code class="docutils literal notranslate"><span class="pre">NDF_cupy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.regularisers.PD_TV_cupy"><code class="docutils literal notranslate"><span class="pre">PD_TV_cupy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.regularisers.ROF_TV_cupy"><code class="docutils literal notranslate"><span class="pre">ROF_TV_cupy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.regularisers.SB_TV_cupy"><code class="docutils literal notranslate"><span class="pre">SB_TV_cupy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.regularisers.TGV_cupy"><code class="docutils literal notranslate"><span class="pre">TGV_cupy()</span></code></a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-tomobar.regularisers">
+<span id="tomobar-regularisers"></span><h1><a class="reference internal" href="#module-tomobar.regularisers" title="tomobar.regularisers"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.regularisers</span></code></a><a class="headerlink" href="#module-tomobar.regularisers" title="Link to this heading">#</a></h1>
+<p>Public regulariser validation, device scoping and algorithm dispatch.</p>
+<p>Numerical implementations live in tomobar._regularisers. These entry points
+retain the established names, signatures and 2D/3D output-shape conventions.
+All methods require finite nonnegative strength and positive integer iterations,
+even when strength is zero. Zero strength returns an independent copy, optionally
+projected onto nonnegative values, after validating the input and parameters.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="tomobar.regularisers.FGP_TV_cupy">
+<span class="sig-prename descclassname"><span class="pre">tomobar.regularisers.</span></span><span class="sig-name descname"><span class="pre">FGP_TV_cupy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">cupy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularisation_parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">150</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">methodTV</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonneg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gpu_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cupy.ndarray</span></span></span><a class="reference internal" href="../_modules/tomobar/regularisers.html#FGP_TV_cupy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.regularisers.FGP_TV_cupy" title="Link to this definition">#</a></dt>
+<dd><p>Fast Gradient Projection TV, adapted from CCPi TV_FGP_GPU_core.cu.</p>
+<p>Beck and Teboulle’s accelerated dual projected-gradient method <a class="reference internal" href="../reference/bibliography.html#fgp2009" id="id1"><span>[FGP2009]</span></a> minimises
+0.5*||u-data||^2 + strength*TV(u), optionally over u&gt;=0. Forward differences
+use zero boundary flux. methodTV=0 selects isotropic TV, 1 anisotropic TV.
+Nonnegativity projects every primal evaluation, including the final output.
+Half precision stores only bounded dual fields; primal buffers stay float32.</p>
+<p>Accepts float32 CuPy images/volumes on gpu_id without modifying them.
+Like the other TV wrappers, returns a leading singleton axis for 2D input
+and restores singleton axes of 3D input. Uses a fixed iteration count;
+no CCPi runtime, residual tolerance or persistent dual state is required.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tomobar.regularisers.NDF_cupy">
+<span class="sig-prename descclassname"><span class="pre">tomobar.regularisers.</span></span><span class="sig-name descname"><span class="pre">NDF_cupy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">cupy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularisation_parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">150</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_marching_parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.005</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">penalty_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonneg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gpu_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cupy.ndarray</span></span></span><a class="reference internal" href="../_modules/tomobar/regularisers.html#NDF_cupy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.regularisers.NDF_cupy" title="Link to this definition">#</a></dt>
+<dd><p>Explicit nonlinear diffusion adapted from CCPi NonlDiff_GPU_core.cu.</p>
+<p>Perona–Malik diffusion background is given in <a class="reference internal" href="../reference/bibliography.html#pm1990" id="id2"><span>[PM1990]</span></a>; the method also
+supports the other edge-stopping penalties listed below.
+sigma=0 selects linear diffusion; otherwise the effective edge threshold
+is sigma/sqrt(2), matching CCPi. Penalties are 1 Huber, 2 Perona-Malik,
+3 Tukey biweight, 4 truncated quadratic, 5 truncated Huber. The latter
+four are nonconvex; finite diffusion is not an exact convex proximal map.</p>
+<p>Read-only current and separate next buffers avoid the source’s data race.
+Boundary flux is zero and nonnegativity projects each updated image.
+Time step is capped at 0.99/(1+2*ndim*strength*C), where C=1/threshold for
+Huber penalties and 1 otherwise. No residual stopping rule is used.</p>
+<p>Inputs are unmodified float32 CuPy 2D/3D arrays on gpu_id. 2D output has
+a leading singleton axis; 3D singleton axes are restored. Half precision
+is unsupported: there are no auxiliary fields, and primal storage stays
+float32. The half_precision argument must be False.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tomobar.regularisers.PD_TV_cupy">
+<span class="sig-prename descclassname"><span class="pre">tomobar.regularisers.</span></span><span class="sig-name descname"><span class="pre">PD_TV_cupy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">cupy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularisation_parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">methodTV</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonneg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lipschitz_const</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gpu_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">_dual_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cupy.ndarray</span></span></span><a class="reference internal" href="../_modules/tomobar/regularisers.html#PD_TV_cupy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.regularisers.PD_TV_cupy" title="Link to this definition">#</a></dt>
+<dd><p>Primal Dual algorithm for non-smooth convex Total Variation functional.</p>
+<blockquote>
+<div><p>Mathematical background: Chambolle and Pock <a class="reference internal" href="../reference/bibliography.html#cp2011" id="id3"><span>[CP2011]</span></a>.
+Forward differences have zero boundary flux. The returned array is the
+primal image; nonnegativity is applied to each primal update.
+The internal _dual_state cache retains unit-ball dual fields for ADMM;
+primal buffers are rebuilt from the current input on every call.</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>cp.ndarray</em>) – A finite float32 2D/3D CuPy array on gpu_id.
+Strided inputs are packed without modifying the supplied array.</p></li>
+<li><p><strong>regularisation_parameter</strong> (<em>float</em>) – Regularisation parameter to control the level of smoothing. Defaults to 1e-05.</p></li>
+<li><p><strong>iterations</strong> (<em>int</em>) – The number of iterations. Defaults to 1000.</p></li>
+<li><p><strong>methodTV</strong> (<em>int</em>) – Choose between isotropic (0) or anisotropic (1) case for TV norm.</p></li>
+<li><p><strong>nonneg</strong> (<em>int</em>) – Enable non-negativity in updates by selecting 1. Defaults to 0.</p></li>
+<li><p><strong>lipschitz_const</strong> (<em>float</em>) – Squared forward-gradient norm bound. Values
+below 4*ndim are raised to that safe bound.</p></li>
+<li><p><strong>gpu_id</strong> (<em>int</em>) – GPU containing the input. Defaults to 0. The caller’s
+current device is restored on return or failure.</p></li>
+<li><p><strong>half_precision</strong> (<em>bool</em>) – Perform some computations in half-precision, potentially leads to better performance. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>PD-TV filtered CuPy array.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>cp.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tomobar.regularisers.ROF_TV_cupy">
+<span class="sig-prename descclassname"><span class="pre">tomobar.regularisers.</span></span><span class="sig-name descname"><span class="pre">ROF_TV_cupy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">cupy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularisation_parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_marching_parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gpu_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonnegativity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cupy.ndarray</span></span></span><a class="reference internal" href="../_modules/tomobar/regularisers.html#ROF_TV_cupy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.regularisers.ROF_TV_cupy" title="Link to this definition">#</a></dt>
+<dd><p>Total Variation using Rudin-Osher-Fatemi (ROF) explicit iteration scheme to perform edge-preserving image denoising.</p>
+<blockquote>
+<div><p>This is a gradient-based algorithm for a smoothed TV term which requires a small time marching parameter and a significant number of iterations.
+Mathematical background: Rudin, Osher and Fatemi <a class="reference internal" href="../reference/bibliography.html#rof1992" id="id4"><span>[ROF1992]</span></a>.</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>cp.ndarray</em>) – A finite float32 2D/3D CuPy array on gpu_id.
+Strided inputs are packed without modifying the supplied array.</p></li>
+<li><p><strong>regularisation_parameter</strong> (<em>float</em>) – Regularisation parameter to control the level of smoothing. Defaults to 1e-05.</p></li>
+<li><p><strong>iterations</strong> (<em>int</em>) – The number of iterations. Defaults to 3000.</p></li>
+<li><p><strong>time_marching_parameter</strong> (<em>float</em>) – Time marching parameter, needs to be small to ensure convergance. Defaults to 0.001.</p></li>
+<li><p><strong>gpu_id</strong> (<em>int</em>) – GPU containing the input. Defaults to 0. The caller’s
+current device is restored on return or failure.</p></li>
+<li><p><strong>half_precision</strong> (<em>bool</em>) – Perform some computations in half-precision, potentially leads to better performance. Defaults to False.</p></li>
+<li><p><strong>nonnegativity</strong> (<em>bool</em>) – Project each updated image onto nonnegative values.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>ROF-TV filtered CuPy array.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>cp.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tomobar.regularisers.SB_TV_cupy">
+<span class="sig-prename descclassname"><span class="pre">tomobar.regularisers.</span></span><span class="sig-name descname"><span class="pre">SB_TV_cupy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">cupy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularisation_parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">150</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">methodTV</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonneg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gpu_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cupy.ndarray</span></span></span><a class="reference internal" href="../_modules/tomobar/regularisers.html#SB_TV_cupy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.regularisers.SB_TV_cupy" title="Link to this definition">#</a></dt>
+<dd><p>Split Bregman TV denoising, ported from CCPi’s TV_SB_GPU_core.cu.</p>
+<p>Implements Goldstein and Osher <a class="reference internal" href="../reference/bibliography.html#go2009" id="id5"><span>[GO2009]</span></a> with two image-update sweeps per
+iteration and zero-flux forward differences with their exact adjoint. <code class="docutils literal notranslate"><span class="pre">methodTV</span></code> selects
+isotropic (0) or anisotropic (1) shrinkage. The fidelity weight is
+1/regularisation_parameter and the splitting penalty is twice that weight.
+No CCPi runtime is needed. The input is never modified.</p>
+<p>Input must be a float32 CuPy image/volume on gpu_id. As with the other TV
+wrappers, a 2D image is returned with a leading singleton dimension; a
+singleton axis of a 3D input is restored in its original position.
+Half precision stores only split and Bregman fields in float16; image
+buffers and calculations remain float32. Nonnegativity projects each
+image sweep. Iterations are fixed; no residual stopping rule is used.
+Element counts and flattened indices are 64-bit; individual axis lengths
+must still fit the kernels’ signed 32-bit dimension arguments.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tomobar.regularisers.TGV_cupy">
+<span class="sig-prename descclassname"><span class="pre">tomobar.regularisers.</span></span><span class="sig-name descname"><span class="pre">TGV_cupy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">cupy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularisation_parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">150</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lipschitz_const</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">12.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonneg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gpu_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cupy.ndarray</span></span></span><a class="reference internal" href="../_modules/tomobar/regularisers.html#TGV_cupy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.regularisers.TGV_cupy" title="Link to this definition">#</a></dt>
+<dd><p>Second-order isotropic TGV, adapted from CCPi TGV_GPU_core.cu.</p>
+<p>The TGV penalty follows Bredies, Kunisch and Pock <a class="reference internal" href="../reference/bibliography.html#tgv2010" id="id6"><span>[TGV2010]</span></a>.
+Minimises 0.5*||u-data||^2 + strength*(alpha1*||Du-v||_2,1
++ alpha0*||Ev||_F,1) over u,v. E is the symmetrised forward gradient;
+all derivatives have zero boundary flux and exact adjoints. Nonnegativity
+constrains u only. The returned image is the true primal, not extrapolated.</p>
+<p>Input is float32 CuPy 2D/3D on gpu_id and remains unchanged. 2D output has
+a leading singleton axis; 3D singleton axes are restored. Half precision
+stores only normalised duals, with float32 primal/auxiliary vector fields.
+The requested squared operator bound is raised to at least 8*ndim+2;
+tau=sigma=0.99/sqrt(bound). Fixed iterations, no residual tolerance/cache.</p>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tomobar.preprocessing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.preprocessing</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tomobar.visualisation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.visualisation</span></code></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.regularisers.FGP_TV_cupy"><code class="docutils literal notranslate"><span class="pre">FGP_TV_cupy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.regularisers.NDF_cupy"><code class="docutils literal notranslate"><span class="pre">NDF_cupy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.regularisers.PD_TV_cupy"><code class="docutils literal notranslate"><span class="pre">PD_TV_cupy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.regularisers.ROF_TV_cupy"><code class="docutils literal notranslate"><span class="pre">ROF_TV_cupy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.regularisers.SB_TV_cupy"><code class="docutils literal notranslate"><span class="pre">SB_TV_cupy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.regularisers.TGV_cupy"><code class="docutils literal notranslate"><span class="pre">TGV_cupy()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Daniil Kazantsev
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Diamond Light Source and Manchester University, UK.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 04, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

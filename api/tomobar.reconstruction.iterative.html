@@ -1,0 +1,1345 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>tomobar.reconstruction.iterative &#8212; ToMoBAR documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/general.css?v=1e777575" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=b04c487f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/tomobar.reconstruction.iterative';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/tomobar_icon_v3.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="tomobar.reconstruction.memory" href="tomobar.reconstruction.memory.html" />
+    <link rel="prev" title="tomobar.reconstruction.fourier_plan" href="tomobar.reconstruction.fourier_plan.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.4.0.0" />
+    <meta name="docbuild:last-update" content="Dec 04, 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tomobar_logo_v3_light.png" class="logo__image only-light" alt="ToMoBAR documentation - Home"/>
+    <img src="../_static/tomobar_logo_v3_dark.png" class="logo__image only-dark pst-js-only" alt="ToMoBAR documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/overview.html">What ToMoBAR does</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/installation.html">Installation Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/alternative_installation.html">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/troubleshooting.html">Installation troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/requirements.html">Requirements and optional tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/first_reconstruction.html">Your first reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../howto/migration.html">Upgrade from an older version</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Tutorial notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/geometry.html">Geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/geometry_visualisation.html">Visualise tomography and laminography geometry</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/synthetic_data.html">Synthetic data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_3d.html">Reconstruct a synthetic 3D sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_artifacts.html">Noise and artefact correction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/regularised_reconstruction.html">Regularised reconstruction with FISTA and ADMM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_laminography.html">Reconstruct synthetic laminography projections</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/experimental_data.html">Experimental data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/experimental_dendrites.html">Experimental dendrite tomography</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/data_geometry.html">Data and geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/prepare_projections.html">Prepare and normalise projections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_geometry.html">Configure acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/visualise_geometry.html">Visualise acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/detector_corrections.html">Correct detector shifts and centre of rotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/padding_cropping.html">Configure detector padding and output cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/experimental_data.html">Use experimental datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/reconstruction.html">Reconstruction and regularisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/direct_reconstruction.html">Reconstruct with FBP and Fourier inversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/iterative_reconstruction.html">Reconstruct with iterative methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_solvers.html">Configure iterative solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/regularisation.html">Configure regularised reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/ordered_subsets.html">Configure ordered subsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/usfft_reconstruction.html">Reconstruct with the USFFT backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/gpu_execution.html">Select a GPU and release resources</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/monitoring_alignment.html">Monitoring, continuation and alignment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/monitor_energy.html">Monitor reconstruction energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/continue_solver.html">Continue a solver in batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/update_geometry.html">Update geometry between reconstruction calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/align_projections.html">Align projections by reprojection</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../concepts/array_axes.html">Data and geometry conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/reconstruction_methods.html">Choosing reconstruction methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/backends.html">Choosing a backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/convergence.html">Understanding convergence</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../reference/api.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="tomobar.html">tomobar package</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="tomobar.cuda_kernels.html">tomobar.cuda_kernels package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.cuda_kernels.loader.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.cuda_kernels.loader</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="tomobar.projectors.html">tomobar.projectors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.projectors.fourier_geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.fourier_geometry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.projectors.interface.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.interface</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.projectors.operator.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.operator</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="tomobar.reconstruction.html">tomobar.reconstruction package</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.direct.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.direct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.fourier_execution.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_execution</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.fourier_plan.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_plan</span></code></a></li>
+<li class="toctree-l4 current active"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.iterative</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.memory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.memory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.postprocess.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.postprocess</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.state.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.state</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.alignment.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.alignment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.energy.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.energy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.geometry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.options</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.postprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.postprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.preprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.preprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.regularisers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.regularisers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.visualisation.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.visualisation</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/geometry_conventions.html">Geometry and trajectory reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/projection_operators.html">Projection operator reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/solver_conventions.html">Solver scaling and stopping reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/usfft_conventions.html">USFFT numerical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bibliography.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developers/index.html">Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developers/installation.html">Developer installation and packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/documentation.html">Build documentation without a GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/architecture.html">Package architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/examples.html">Maintaining notebook examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/cuda_cache.html">CUDA module and kernel caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/execution.html">Execution, resources and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/numerical_methods.html">Numerical implementation notes</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/tomobar.reconstruction.iterative.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>tomobar.reconstruction.iterative</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.ADMM"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.ADMM()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.Atools"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.Atools</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.CGLS"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.CGLS()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.FISTA"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.FISTA()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.Landweber"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.Landweber()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.OSEM"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.OSEM()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.SIRT"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.SIRT()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.align"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.align()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.backend"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.backend</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.backproject"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.backproject()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.close"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.close()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.detector_padding"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.detector_padding</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.device_index"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.device_index</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.forward"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.forward()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.geometry_version"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.geometry_version</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.initialise_solver"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.initialise_solver()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.num_subsets"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.num_subsets</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.operator"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.operator</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.output_shape"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.output_shape</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.padded_projection_geometry"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.padded_projection_geometry</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.powermethod"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.powermethod()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.projection_geometry"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.projection_geometry</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.replace_geometry"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.replace_geometry()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.run"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.run()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.solver_image"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.solver_image()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.subset_indices"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.subset_indices</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.volume_geometry"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.volume_geometry</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-tomobar.reconstruction.iterative">
+<span id="tomobar-reconstruction-iterative"></span><h1><a class="reference internal" href="#module-tomobar.reconstruction.iterative" title="tomobar.reconstruction.iterative"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.iterative</span></code></a><a class="headerlink" href="#module-tomobar.reconstruction.iterative" title="Link to this heading">#</a></h1>
+<p>Reconstruction class for regularised iterative methods using CuPy library.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#tomobar.reconstruction.iterative.IterativeReconstructor.FISTA" title="tomobar.reconstruction.iterative.IterativeReconstructor.FISTA"><code class="xref py py-func docutils literal notranslate"><span class="pre">IterativeReconstructor.FISTA()</span></code></a> iterative regularised algorithm <a class="reference internal" href="../reference/bibliography.html#bt2009" id="id1"><span>[BT2009]</span></a>, <a class="reference internal" href="../reference/bibliography.html#xu2016" id="id2"><span>[Xu2016]</span></a>.</p></li>
+<li><p><a class="reference internal" href="#tomobar.reconstruction.iterative.IterativeReconstructor.ADMM" title="tomobar.reconstruction.iterative.IterativeReconstructor.ADMM"><code class="xref py py-func docutils literal notranslate"><span class="pre">IterativeReconstructor.ADMM()</span></code></a> iterative regularised algorithm <a class="reference internal" href="../reference/bibliography.html#boyd2011" id="id3"><span>[Boyd2011]</span></a>.</p></li>
+<li><p><a class="reference internal" href="#tomobar.reconstruction.iterative.IterativeReconstructor.Landweber" title="tomobar.reconstruction.iterative.IterativeReconstructor.Landweber"><code class="xref py py-func docutils literal notranslate"><span class="pre">IterativeReconstructor.Landweber()</span></code></a> algorithm.</p></li>
+<li><p><a class="reference internal" href="#tomobar.reconstruction.iterative.IterativeReconstructor.SIRT" title="tomobar.reconstruction.iterative.IterativeReconstructor.SIRT"><code class="xref py py-func docutils literal notranslate"><span class="pre">IterativeReconstructor.SIRT()</span></code></a> algorithm.</p></li>
+<li><p><a class="reference internal" href="#tomobar.reconstruction.iterative.IterativeReconstructor.CGLS" title="tomobar.reconstruction.iterative.IterativeReconstructor.CGLS"><code class="xref py py-func docutils literal notranslate"><span class="pre">IterativeReconstructor.CGLS()</span></code></a> algorithm.</p></li>
+<li><p><a class="reference internal" href="#tomobar.reconstruction.iterative.IterativeReconstructor.OSEM" title="tomobar.reconstruction.iterative.IterativeReconstructor.OSEM"><code class="xref py py-func docutils literal notranslate"><span class="pre">IterativeReconstructor.OSEM()</span></code></a> algorithm.</p></li>
+</ul>
+<dl class="py class">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tomobar.reconstruction.iterative.</span></span><span class="sig-name descname"><span class="pre">IterativeReconstructor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">projection_geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel3DGeometry" title="tomobar.geometry.Parallel3DGeometry"><span class="pre">Parallel3DGeometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume_geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Volume3DGeometry" title="tomobar.geometry.Volume3DGeometry"><span class="pre">Volume3DGeometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector_padding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_subsets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'astra'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'usfft'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'astra'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tomobar/reconstruction/iterative.html#IterativeReconstructor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_IterativeMethods</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">_IterativeStateMethods</span></code>, <a class="reference internal" href="tomobar.reconstruction.base.html#tomobar.reconstruction.base.GeometryReconstruction" title="tomobar.reconstruction.base.GeometryReconstruction"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeometryReconstruction</span></code></a></p>
+<p>Iterative reconstruction using explicit 3D geometry and CuPy solvers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>projection_geometry</strong> (<a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel3DGeometry" title="tomobar.geometry.Parallel3DGeometry"><em>Parallel3DGeometry</em></a>) – Required acquisition geometry.</p></li>
+<li><p><strong>volume_geometry</strong> (<a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Volume3DGeometry" title="tomobar.geometry.Volume3DGeometry"><em>Volume3DGeometry</em></a>) – Required working grid. Initial images
+and continuation states always use its full (Z, Y, X) shape.</p></li>
+<li><p><strong>detector_padding</strong> (<em>int</em>) – Nonnegative edge pixels added per detector side,
+default 0. Only the internal projection geometry is padded.</p></li>
+<li><p><strong>output_shape</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>] or </em><em>None</em>) – Central (Z, Y, X) crop for
+reconstructed images and solver snapshots. Default None returns the
+working-grid shape. Each dimension must fit inside the working grid.</p></li>
+<li><p><strong>device_index</strong> (<em>int</em>) – Nonnegative CUDA device index, default 0.</p></li>
+<li><p><strong>backend</strong> (<em>str</em>) – “astra” (default) or “usfft”. USFFT uses square
+slice-wise tomography with scalar centre_of_rotation corrections.
+Nonzero detector_shifts, vectors and laminography require ASTRA.
+SIRT and OSEM require ASTRA. USFFT supports Landweber, CGLS,
+FISTA, ADMM and powermethod.
+USFFT applies a circular mask and uses a matched transpose with
+unit-pixel line-integral scaling, without angular normalisation.</p></li>
+<li><p><strong>num_subsets</strong> (<em>int</em><em> or </em><em>None</em>) – Interleaved ordered-subset count, default None
+for one subset (all views). Must be positive and no greater than the
+view count. Landweber, SIRT and CGLS require None or 1. ADMM uses
+all views; FISTA and OSEM can iterate over multiple subsets.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Masks are applied on the working grid before the output crop. Forward
+projection, backprojection and the power method use the full working grid.
+Iterative reconstruction returns CuPy images for both NumPy and CuPy
+projection inputs. Projector handles are created lazily and reused until
+close().</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.ADMM">
+<span class="sig-name descname"><span class="pre">ADMM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">projections</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularisation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.Regularisation" title="tomobar.options.Regularisation"><span class="pre">Regularisation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fidelity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.DataFidelity" title="tomobar.options.DataFidelity"><span class="pre">DataFidelity</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">DataFidelity(method='LS',</span> <span class="pre">beta_swls=0.1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lipschitz_constant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_solver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'linearised'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cg_iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cg_tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relaxation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absolute_tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonnegativity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_energy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diagnostics</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><span class="pre">Diagnostics</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Diagnostics(energy_interval=1,</span> <span class="pre">residual_interval=1,</span> <span class="pre">convergence_interval=1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recon_mask_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">cp.ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">np.ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.ADMM" title="Link to this definition">#</a></dt>
+<dd><p>Full-data ADMM with optional regularisation and nonnegativity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>projections</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Measured projections, converted to float32 on the selected GPU. Default
+axes are (detY, angles, detX); a 2D (angles, detX) array is also accepted
+for a single detector row.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>iterations</strong> (<em>int</em><em> or </em><em>None</em>) – Positive outer iteration count. Default None, selecting 400. Each ordered-
+subset iteration visits all subsets; convergence checks may stop earlier.</p></li>
+<li><p><strong>initial</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em><em> or </em><em>None</em>) – Warm-start image matching volume_geometry.shape in (Z, Y, X) order. Default
+None starts from zeros. The supplied array is copied; output_shape does not
+change the working grid.</p></li>
+<li><p><strong>input_axes</strong> (<em>list</em><em>[</em><em>str</em><em>] or </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>] or </em><em>None</em>) – Projection axis labels, default None for (detY, angles, detX). Any weights
+use the same order.</p></li>
+<li><p><strong>regularisation</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.Regularisation" title="tomobar.options.Regularisation"><em>Regularisation</em></a><em> or </em><em>None</em>) – Immutable regulariser settings, default None for no regularisation.
+Strength weights the penalty in the objective.</p></li>
+<li><p><strong>fidelity</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.DataFidelity" title="tomobar.options.DataFidelity"><em>DataFidelity</em></a>) – Quadratic data term, default DataFidelity() for LS. PWLS and SWLS require
+weights.</p></li>
+<li><p><strong>weights</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em><em> or </em><em>None</em>) – Measurement weights, default None. Required only for PWLS/SWLS; must match
+projections, be finite and nonnegative, and contain a positive value.
+Normalised by their maximum without modifying the supplied array; zero
+weights exclude rays.</p></li>
+<li><p><strong>lipschitz_constant</strong> (<em>float</em><em> or </em><em>None</em>) – Positive unweighted operator-norm-squared estimate. Default None estimates
+it with powermethod(full_data=True). Used only by the linearised
+data solver in ADMM.</p></li>
+<li><p><strong>rho</strong> (<em>float</em>) – Positive ADMM penalty parameter, default 1.0. Proximal regularisation
+strength is divided by rho.</p></li>
+<li><p><strong>data_solver</strong> (<em>str</em>) – Default “linearised” takes one data-gradient step; “cg” approximately
+solves the full quadratic data subproblem with conjugate gradients.</p></li>
+<li><p><strong>cg_iterations</strong> (<em>int</em>) – Positive maximum inner CG iterations per data solve, default 5.
+Used only when data_solver=”cg”.</p></li>
+<li><p><strong>cg_tolerance</strong> (<em>float</em>) – Inner CG residual tolerance relative to its initial norm, in [0, 1),
+default 1e-4. Zero disables relative stopping. Used only when
+data_solver=”cg”.</p></li>
+<li><p><strong>relaxation</strong> (<em>float</em>) – ADMM over-relaxation in (0, 2), default 1.6.</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>) – Default False. True prints ADMM residual reports at
+diagnostics.residual_interval; None for that interval disables reporting.</p></li>
+<li><p><strong>absolute_tolerance</strong> (<em>float</em><em> or </em><em>None</em>) – Nonnegative absolute residual stopping tolerance, default None. Supply both
+absolute_tolerance and relative_tolerance to enable stopping.</p></li>
+<li><p><strong>relative_tolerance</strong> (<em>float</em><em> or </em><em>None</em>) – Nonnegative relative residual stopping tolerance, default None. Supply both
+tolerances; checks follow diagnostics.convergence_interval.</p></li>
+<li><p><strong>nonnegativity</strong> (<em>bool</em>) – Default False. True constrains the updated image to nonnegative values.</p></li>
+<li><p><strong>return_energy</strong> (<em>bool</em>) – Default False returns only the image. True also returns a NumPy energy
+history, including the initial image and samples scheduled by diagnostics.
+Unsupported for active TGV regularisation.</p></li>
+<li><p><strong>diagnostics</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><em>Diagnostics</em></a>) – Sampling and convergence schedules, default Diagnostics(): energy, ADMM
+residual reporting, and ADMM stopping checks every outer iteration. Energy
+sampling requires return_energy=True.</p></li>
+<li><p><strong>recon_mask_radius</strong> (<em>float</em><em> or </em><em>None</em>) – Output circular mask size parameter, default 1.0 (inscribed circle). None
+disables masking. The mask is applied on the working grid before the output
+crop.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Float32 image in (Z, Y, X) order with this reconstructor’s
+output_shape. With return_energy=True, returns (image, energy_history).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>cupy.ndarray or tuple[cupy.ndarray, numpy.ndarray]</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Each iteration performs one full-data solve, a relaxed constrained
+proximal update and one dual update. ADMM always uses all views,
+independently of the reconstructor’s num_subsets setting. LS, PWLS
+and SWLS support linearised or CG data solves. CG starts from the
+previous data image and requires no operator-norm estimate. SWLS
+eliminates its stripe variable across all views in both solvers.</p>
+<p>PD-TV reuses its dual fields between outer proximal updates (two full-volume arrays
+in 2D, three in 3D, at the selected TV precision). These fields reset when
+the geometry changes; inner TV iterations control proximal accuracy.
+Use initialise_solver()/run() to inspect state.residuals (primal, dual and
+data-stationarity norms, thresholds, iterations and geometry versions).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.Atools">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Atools</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="tomobar.projectors.interface.html#tomobar.projectors.interface.ProjectionBackend" title="tomobar.projectors.interface.ProjectionBackend"><span class="pre">ProjectionBackend</span></a></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.Atools" title="Link to this definition">#</a></dt>
+<dd><p>Read-only legacy alias; use operator for projection calls.</p>
+<p>Retained for existing ASTRA direct-method integrations. This borrows the
+backend; the reconstructor owns cleanup. Use replace_geometry() for
+managed backend replacement and query this property again afterwards.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.CGLS">
+<span class="sig-name descname"><span class="pre">CGLS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">projections</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonnegativity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_energy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diagnostics</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><span class="pre">Diagnostics</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Diagnostics(energy_interval=1,</span> <span class="pre">residual_interval=1,</span> <span class="pre">convergence_interval=1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recon_mask_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">cp.ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">np.ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.CGLS" title="Link to this definition">#</a></dt>
+<dd><p>CGLS reconstruction on the working grid, returning a (z, y, x) CuPy array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>projections</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Measured projections, converted to float32 on the selected GPU. Default
+axes are (detY, angles, detX); a 2D (angles, detX) array is also accepted
+for a single detector row.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>iterations</strong> (<em>int</em>) – Positive outer iteration count. Default 30. CGLS may stop earlier
+if the residual update vanishes.</p></li>
+<li><p><strong>initial</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em><em> or </em><em>None</em>) – Warm-start image matching volume_geometry.shape in (Z, Y, X) order. Default
+None starts from zeros. The supplied array is copied; output_shape does not
+change the working grid.</p></li>
+<li><p><strong>input_axes</strong> (<em>list</em><em>[</em><em>str</em><em>] or </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>] or </em><em>None</em>) – Projection axis labels, default None for (detY, angles, detX).</p></li>
+<li><p><strong>nonnegativity</strong> (<em>bool</em>) – Default False. True constrains the updated image to nonnegative values.</p></li>
+<li><p><strong>return_energy</strong> (<em>bool</em>) – Default False returns only the image. True also returns a NumPy energy
+history, including the initial image and samples scheduled by diagnostics.</p></li>
+<li><p><strong>diagnostics</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><em>Diagnostics</em></a>) – Energy sampling schedule, default Diagnostics() records every outer
+iteration when return_energy=True. ADMM-specific schedules are unused.</p></li>
+<li><p><strong>recon_mask_radius</strong> (<em>float</em><em> or </em><em>None</em>) – Output circular mask size parameter, default 1.0 (inscribed circle). None
+disables masking. The mask is applied on the working grid before the output
+crop.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Float32 image in (Z, Y, X) order with this reconstructor’s
+output_shape. With return_energy=True, returns (image, energy_history).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>cupy.ndarray or tuple[cupy.ndarray, numpy.ndarray]</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This method requires num_subsets=None or 1.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.FISTA">
+<span class="sig-name descname"><span class="pre">FISTA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">projections</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularisation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.Regularisation" title="tomobar.options.Regularisation"><span class="pre">Regularisation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fidelity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.DataFidelity" title="tomobar.options.DataFidelity"><span class="pre">DataFidelity</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">DataFidelity(method='LS',</span> <span class="pre">beta_swls=0.1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lipschitz_constant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonnegativity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_energy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diagnostics</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><span class="pre">Diagnostics</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Diagnostics(energy_interval=1,</span> <span class="pre">residual_interval=1,</span> <span class="pre">convergence_interval=1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recon_mask_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">cp.ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">np.ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.FISTA" title="Link to this definition">#</a></dt>
+<dd><p>FISTA reconstruction with explicit solver and regularisation settings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>projections</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Measured projections, converted to float32 on the selected GPU. Default
+axes are (detY, angles, detX); a 2D (angles, detX) array is also accepted
+for a single detector row.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>iterations</strong> (<em>int</em><em> or </em><em>None</em>) – Positive outer iteration count. Default None, selecting 400 without ordered
+subsets and 20 with subsets. Each ordered-subset iteration visits all
+subsets.</p></li>
+<li><p><strong>initial</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em><em> or </em><em>None</em>) – Warm-start image matching volume_geometry.shape in (Z, Y, X) order. Default
+None starts from zeros. The supplied array is copied; output_shape does not
+change the working grid.</p></li>
+<li><p><strong>input_axes</strong> (<em>list</em><em>[</em><em>str</em><em>] or </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>] or </em><em>None</em>) – Projection axis labels, default None for (detY, angles, detX). Any weights
+use the same order.</p></li>
+<li><p><strong>regularisation</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.Regularisation" title="tomobar.options.Regularisation"><em>Regularisation</em></a><em> or </em><em>None</em>) – Immutable regulariser settings, default None for no regularisation.
+Strength weights the penalty in the objective.</p></li>
+<li><p><strong>fidelity</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.DataFidelity" title="tomobar.options.DataFidelity"><em>DataFidelity</em></a>) – Quadratic data term, default DataFidelity() for LS. PWLS and SWLS require
+weights.</p></li>
+<li><p><strong>weights</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em><em> or </em><em>None</em>) – Measurement weights, default None. Required only for PWLS/SWLS; must match
+projections, be finite and nonnegative, and contain a positive value.
+Normalised by their maximum without modifying the supplied array; zero
+weights exclude rays.</p></li>
+<li><p><strong>lipschitz_constant</strong> (<em>float</em><em> or </em><em>None</em>) – Positive data-gradient Lipschitz estimate. Default None uses powermethod(),
+taking the largest subset estimate when subsets are configured.</p></li>
+<li><p><strong>nonnegativity</strong> (<em>bool</em>) – Default False. True constrains the updated image to nonnegative values.</p></li>
+<li><p><strong>return_energy</strong> (<em>bool</em>) – Default False returns only the image. True also returns a NumPy energy
+history, including the initial image and samples scheduled by diagnostics.
+Unsupported for active TGV regularisation.</p></li>
+<li><p><strong>diagnostics</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><em>Diagnostics</em></a>) – Sampling and convergence schedules, default Diagnostics(): energy, ADMM
+residual reporting, and ADMM stopping checks every outer iteration. Energy
+sampling requires return_energy=True.</p></li>
+<li><p><strong>recon_mask_radius</strong> (<em>float</em><em> or </em><em>None</em>) – Output circular mask size parameter, default 1.0 (inscribed circle). None
+disables masking. The mask is applied on the working grid before the output
+crop.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Float32 image in (Z, Y, X) order with this reconstructor’s
+output_shape. With return_energy=True, returns (image, energy_history).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>cupy.ndarray or tuple[cupy.ndarray, numpy.ndarray]</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The configured regularisation strength weights the penalty in the
+objective; each proximal step uses strength /
+(num_subsets * lipschitz_constant). Ordered-subset iterations visit every
+subset in acquisition-index interleaving order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.Landweber">
+<span class="sig-name descname"><span class="pre">Landweber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">projections</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonnegativity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_energy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diagnostics</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><span class="pre">Diagnostics</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Diagnostics(energy_interval=1,</span> <span class="pre">residual_interval=1,</span> <span class="pre">convergence_interval=1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recon_mask_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-05</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">cp.ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">np.ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.Landweber" title="Link to this definition">#</a></dt>
+<dd><p>Landweber reconstruction on the working grid, returning a (z, y, x) CuPy array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>projections</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Measured projections, converted to float32 on the selected GPU. Default
+axes are (detY, angles, detX); a 2D (angles, detX) array is also accepted
+for a single detector row.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>iterations</strong> (<em>int</em>) – Positive outer iteration count. Default 1500.</p></li>
+<li><p><strong>initial</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em><em> or </em><em>None</em>) – Warm-start image matching volume_geometry.shape in (Z, Y, X) order. Default
+None starts from zeros. The supplied array is copied; output_shape does not
+change the working grid.</p></li>
+<li><p><strong>input_axes</strong> (<em>list</em><em>[</em><em>str</em><em>] or </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>] or </em><em>None</em>) – Projection axis labels, default None for (detY, angles, detX).</p></li>
+<li><p><strong>nonnegativity</strong> (<em>bool</em>) – Default False. True constrains the updated image to nonnegative values.</p></li>
+<li><p><strong>return_energy</strong> (<em>bool</em>) – Default False returns only the image. True also returns a NumPy energy
+history, including the initial image and samples scheduled by diagnostics.</p></li>
+<li><p><strong>diagnostics</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><em>Diagnostics</em></a>) – Energy sampling schedule, default Diagnostics() records every outer
+iteration when return_energy=True. ADMM-specific schedules are unused.</p></li>
+<li><p><strong>recon_mask_radius</strong> (<em>float</em><em> or </em><em>None</em>) – Output circular mask size parameter, default 1.0 (inscribed circle). None
+disables masking. The mask is applied on the working grid before the output
+crop.</p></li>
+<li><p><strong>step_size</strong> (<em>float</em>) – Positive gradient step size, default 1e-5. Choose a value appropriate to
+the operator norm; it is not estimated automatically.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Float32 image in (Z, Y, X) order with this reconstructor’s
+output_shape. With return_energy=True, returns (image, energy_history).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>cupy.ndarray or tuple[cupy.ndarray, numpy.ndarray]</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This method requires num_subsets=None or 1. Step size must be chosen
+for the acquisition geometry to obtain a stable iteration.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.OSEM">
+<span class="sig-name descname"><span class="pre">OSEM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">projections</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularisation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.Regularisation" title="tomobar.options.Regularisation"><span class="pre">Regularisation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonnegativity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_energy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diagnostics</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><span class="pre">Diagnostics</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Diagnostics(energy_interval=1,</span> <span class="pre">residual_interval=1,</span> <span class="pre">convergence_interval=1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recon_mask_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">cp.ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">np.ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.OSEM" title="Link to this definition">#</a></dt>
+<dd><p>ASTRA-only emission OSEM, or MLEM when num_subsets is one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>projections</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Nonnegative emission measurements, converted to float32 on the selected
+GPU. Default axes are (detY, angles, detX); a 2D (angles, detX) array is
+also accepted for a single detector row.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>iterations</strong> (<em>int</em><em> or </em><em>None</em>) – Positive outer iteration count. Default None, selecting 300 without ordered
+subsets and 15 with subsets. Each ordered-subset iteration visits all
+subsets.</p></li>
+<li><p><strong>initial</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em><em> or </em><em>None</em>) – Warm-start image matching volume_geometry.shape in (Z, Y, X) order. Default
+None starts from ones. The supplied array is copied; output_shape does not
+change the working grid.</p></li>
+<li><p><strong>input_axes</strong> (<em>list</em><em>[</em><em>str</em><em>] or </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>] or </em><em>None</em>) – Projection axis labels, default None for (detY, angles, detX). Any weights
+use the same order.</p></li>
+<li><p><strong>regularisation</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.Regularisation" title="tomobar.options.Regularisation"><em>Regularisation</em></a><em> or </em><em>None</em>) – Regulariser applied after each multiplicative subset update, default None.
+Strength is passed directly to the proximal step.</p></li>
+<li><p><strong>nonnegativity</strong> (<em>bool</em>) – Default False. True constrains the updated image to nonnegative values.</p></li>
+<li><p><strong>return_energy</strong> (<em>bool</em>) – Default False returns only the image. True also returns a NumPy energy
+history, including the initial image and samples scheduled by diagnostics.
+Unsupported for active TGV regularisation.</p></li>
+<li><p><strong>diagnostics</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><em>Diagnostics</em></a>) – Sampling and convergence schedules, default Diagnostics(): energy, ADMM
+residual reporting, and ADMM stopping checks every outer iteration. Energy
+sampling requires return_energy=True.</p></li>
+<li><p><strong>recon_mask_radius</strong> (<em>float</em><em> or </em><em>None</em>) – Output circular mask size parameter, default 1.0 (inscribed circle). None
+disables masking. The mask is applied on the working grid before the output
+crop.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Float32 image in (Z, Y, X) order with this reconstructor’s
+output_shape. With return_energy=True, returns (image, energy_history).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>cupy.ndarray or tuple[cupy.ndarray, numpy.ndarray]</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Each subset update is divided by its own sensitivity A_s.T(1).
+Zero sensitivity is guarded by epsilon; unobserved voxels receive zero
+multiplicative correction. With one subset this is MLEM, which caches one
+sensitivity volume; OSEM retains only the current subset sensitivity.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.SIRT">
+<span class="sig-name descname"><span class="pre">SIRT</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">projections</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonnegativity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_energy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diagnostics</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><span class="pre">Diagnostics</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Diagnostics(energy_interval=1,</span> <span class="pre">residual_interval=1,</span> <span class="pre">convergence_interval=1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recon_mask_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">cp.ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">np.ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.SIRT" title="Link to this definition">#</a></dt>
+<dd><p>ASTRA-only SIRT reconstruction, returning a (z, y, x) CuPy array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>projections</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Measured projections, converted to float32 on the selected GPU. Default
+axes are (detY, angles, detX); a 2D (angles, detX) array is also accepted
+for a single detector row.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>iterations</strong> (<em>int</em>) – Positive outer iteration count. Default 200.</p></li>
+<li><p><strong>initial</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em><em> or </em><em>None</em>) – Warm-start image matching volume_geometry.shape in (Z, Y, X) order. Default
+None starts from ones. The supplied array is copied; output_shape does not
+change the working grid.</p></li>
+<li><p><strong>input_axes</strong> (<em>list</em><em>[</em><em>str</em><em>] or </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>] or </em><em>None</em>) – Projection axis labels, default None for (detY, angles, detX).</p></li>
+<li><p><strong>nonnegativity</strong> (<em>bool</em>) – Default False. True constrains the updated image to nonnegative values.</p></li>
+<li><p><strong>return_energy</strong> (<em>bool</em>) – Default False returns only the image. True also returns a NumPy energy
+history, including the initial image and samples scheduled by diagnostics.</p></li>
+<li><p><strong>diagnostics</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><em>Diagnostics</em></a>) – Energy sampling schedule, default Diagnostics() records every outer
+iteration when return_energy=True. ADMM-specific schedules are unused.</p></li>
+<li><p><strong>recon_mask_radius</strong> (<em>float</em><em> or </em><em>None</em>) – Output circular mask size parameter, default 1.0 (inscribed circle). None
+disables masking. The mask is applied on the working grid before the output
+crop.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Float32 image in (Z, Y, X) order with this reconstructor’s
+output_shape. With return_energy=True, returns (image, energy_history).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>cupy.ndarray or tuple[cupy.ndarray, numpy.ndarray]</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This method requires num_subsets=None or 1.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.align">
+<span class="sig-name descname"><span class="pre">align</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">projections</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reconstruction_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'SIRT'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reconstruction_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">final_reconstruction_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_axes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solver_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularisation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.Regularisation" title="tomobar.options.Regularisation"><span class="pre">Regularisation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upsample_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">registration_backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'skimage'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">taper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">registration_sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relaxation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_shift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convergence_patience</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residual_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference_view</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recon_mask_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tomobar/reconstruction/iterative.html#IterativeReconstructor.align"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.align" title="Link to this definition">#</a></dt>
+<dd><p>Align translations through iterative reconstruction and reprojection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>projections</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Measured projections; default axes (detY, angles, detX). Not modified.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>iterations</strong> (<em>int</em>) – Maximum number of reconstruction/registration cycles, default 20.</p></li>
+<li><p><strong>reconstruction_method</strong> (<em>str</em>) – Inner iterative method, default SIRT. All six iterative methods are
+available subject to their usual subset restrictions.</p></li>
+<li><p><strong>reconstruction_iterations</strong> (<em>int</em>) – Positive inner iterations per cycle, default 1. One gives joint-style
+updates; larger values give sequential-style updates as in TomoPy align_seq.</p></li>
+<li><p><strong>final_reconstruction_iterations</strong> (<em>int</em><em> or </em><em>None</em>) – Extra iterations after the last geometry update; default None uses the
+inner count, ensuring the image corresponds to the final geometry.</p></li>
+<li><p><strong>initial</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em><em> or </em><em>None</em>) – Full working-grid initial image, default None; initial values follow
+the selected inner solver.</p></li>
+<li><p><strong>input_axes</strong> (<em>list</em><em>[</em><em>str</em><em>] or </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>] or </em><em>None</em>) – Axis labels for projections and any inner-solver weights. Default
+None uses (detY, angles, detX).</p></li>
+<li><p><strong>solver_options</strong> (<em>dict</em><em> or </em><em>None</em>) – Default None uses the inner solver defaults. A dict supplies options
+such as regularisation, fidelity, weights or
+Lipschitz constant. Nonnegativity defaults to True for alignment.</p></li>
+<li><p><strong>regularisation</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.Regularisation" title="tomobar.options.Regularisation"><em>Regularisation</em></a><em> or </em><em>None</em>) – Inner-solver regularisation, default None, e.g. PD_TV for OSEM-TV.
+Applies throughout alignment and the final solve. May instead be
+supplied in solver_options; do not specify it in both places.</p></li>
+<li><p><strong>upsample_factor</strong> (<em>int</em>) – Positive registration upsampling, default 10. Resolution is
+approximately 1/upsample_factor detector pixels.</p></li>
+<li><p><strong>normalization</strong> (<em>str</em><em> or </em><em>None</em>) – Cross-correlation normalization, default None for joint reprojection’s
+unnormalised correlation, “phase” selects phase-only correlation.</p></li>
+<li><p><strong>registration_backend</strong> (<em>str</em>) – Default “skimage” performs CPU registration with per-view transfers.
+“httomolibgpu” selects optional GPU phase_cross_correlation.
+Reconstruction stays on the GPU.</p></li>
+<li><p><strong>taper</strong> (<em>bool</em>) – Apply a cosine edge taper to registration images, default True.</p></li>
+<li><p><strong>registration_sigma</strong> (<em>float</em><em> or </em><em>sequence</em><em> of </em><em>float</em>) – Nonnegative Gaussian width in detector pixels, default 0 (disabled).
+Filters both images before centring/tapering for registration only.
+A sequence supplies one width per cycle, holding its last value;
+its length must not exceed iterations. Convergence is checked only
+once the last width is reached. Works with CPU and GPU registration.</p></li>
+<li><p><strong>relaxation</strong> (<em>float</em>) – Fraction of each shift update to apply, in (0, 1], default 1.</p></li>
+<li><p><strong>max_shift</strong> (<em>float</em><em> or </em><em>None</em>) – Positive maximum absolute per-cycle update component in detector
+pixels. Default None applies no limit.</p></li>
+<li><p><strong>tolerance</strong> (<em>float</em>) – Nonnegative RMS estimated-correction threshold in pixels, default 0.05,
+after fixing the translation reference but before damping/limiting.
+Zero requires an exactly zero correction. Not an accuracy guarantee.</p></li>
+<li><p><strong>convergence_patience</strong> (<em>int</em>) – Positive consecutive stable cycles required, default 3. Each needs
+all views usable, a small estimated correction and stable residuals.
+The first cycle cannot establish residual stability.</p></li>
+<li><p><strong>residual_tolerance</strong> (<em>float</em>) – Nonnegative relative residual-change threshold, default 1e-3:
+abs(new - old) &lt;= residual_tolerance * max(abs(old), 1e-12).
+Convergence is also verified after the final reconstruction.</p></li>
+<li><p><strong>reference_view</strong> (<em>int</em><em> or </em><em>None</em>) – Default None preserves the mean shifts across usable views. An integer
+keeps that view’s shifts fixed. This fixes a translation reference, not object pose.</p></li>
+<li><p><strong>recon_mask_radius</strong> (<em>float</em><em> or </em><em>None</em>) – Output circular mask size parameter, default 1.0 for the inscribed
+circle. None disables masking. Alignment uses full-grid images.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Output image, absolute (horizontal, vertical) detector shifts,
+shift/convergence/residual histories, final geometry and solver
+state. Geometry shifts have the opposite sign to image motion.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="tomobar.alignment.html#tomobar.alignment.AlignmentResult" title="tomobar.alignment.AlignmentResult">tomobar.alignment.AlignmentResult</a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Updates this object’s geometry on success; restores the starting
+geometry if reconstruction/registration fails. Measured projections
+remain unchanged. Solver state resets safely after geometry updates.
+Requires backend=”astra” because alignment updates detector shifts.
+Initial shifts and scalar CoR are respected; CoR is not optimised.
+References: Gürsoy et al. <a class="reference internal" href="../reference/bibliography.html#gursoy2017" id="id4"><span>[GURSOY2017]</span></a>; TomoPy align_seq and align_joint.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.backend">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">backend</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'astra'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'usfft'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.backend" title="Link to this definition">#</a></dt>
+<dd><p>Selected projection backend, preserved on geometry replacement.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.backproject">
+<span class="sig-name descname"><span class="pre">backproject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">projections</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">subset_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></span><a class="reference internal" href="../_modules/tomobar/reconstruction/iterative.html#IterativeReconstructor.backproject"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.backproject" title="Link to this definition">#</a></dt>
+<dd><p>Backproject acquired projections to the full working grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>projections</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Real projection data,
+matching all views or the selected subset. Packed as float32 if needed.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>subset_index</strong> (<em>int</em><em> or </em><em>None</em>) – Default None uses all views; otherwise a
+zero-based subset_indices index selects an interleaved subset.</p></li>
+<li><p><strong>input_axes</strong> (<em>list</em><em>[</em><em>str</em><em>] or </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>] or </em><em>None</em>) – Projection axis labels,
+default None for (detY, angles, detX). Subset data must retain the
+acquisition order within that subset.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Unnormalised float32 backprojection in
+(Z, Y, X) order, matching volume_geometry.shape and the input array library.
+Detector padding is applied internally. No additional output crop or mask
+is applied; the USFFT operator includes its circular support mask.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray or cupy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.close" title="Link to this definition">#</a></dt>
+<dd><p>Release all lazily created projector handles. Repeated calls are safe.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.detector_padding">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">detector_padding</span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.detector_padding" title="Link to this definition">#</a></dt>
+<dd><p>Number of extra detector columns on each side.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.device_index">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">device_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.device_index" title="Link to this definition">#</a></dt>
+<dd><p>CUDA device selected for this reconstruction.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">volume</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">subset_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></span><a class="reference internal" href="../_modules/tomobar/reconstruction/iterative.html#IterativeReconstructor.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.forward" title="Link to this definition">#</a></dt>
+<dd><p>Project a working-grid volume to acquired detector columns.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>volume</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Real volume matching
+volume_geometry.shape in (Z, Y, X) order; packed as float32 if needed.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>subset_index</strong> (<em>int</em><em> or </em><em>None</em>) – Default None selects all acquired views,
+even when ordered subsets are configured. Otherwise a zero-based
+index into subset_indices selects that subset’s interleaved views.</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Float32 projections in
+(detY, angles, detX) order, using the input array library. Detector
+padding is cropped away; output_shape does not crop the input volume.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray or cupy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.geometry_version">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">geometry_version</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.geometry_version" title="Link to this definition">#</a></dt>
+<dd><p>Number of successful geometry replacements (initial geometry is zero).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.initialise_solver">
+<span class="sig-name descname"><span class="pre">initialise_solver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projections</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="tomobar.reconstruction.state.html#tomobar.reconstruction.state.SolverState" title="tomobar.reconstruction.state.SolverState"><span class="pre">SolverState</span></a></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.initialise_solver" title="Link to this definition">#</a></dt>
+<dd><p>Prepare an owned solver state without advancing an iteration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>method</strong> (<em>str</em>) – “Landweber”, “SIRT”, “CGLS”, “FISTA”, “ADMM” or “OSEM”.
+SIRT and OSEM require ASTRA; the other methods support USFFT.</p></li>
+<li><p><strong>projections</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Measured projections,
+default axes (detY, angles, detX); copied to float32 GPU storage.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>**options</strong> – Parameters of the selected reconstruction method, with its
+documented types and defaults, except iterations and recon_mask_radius.
+Configure those in run() and solver_image(), respectively. Unknown
+options raise TypeError. diagnostics=Diagnostics() controls sampling
+and convergence schedules spanning subsequent run() calls.</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>State owned by this reconstructor, including prepared data,
+the full working-grid image and solver workspaces. Its iteration count
+starts at zero. Public metadata and array bindings are read-only;
+array contents remain shared for inspection. Masks and output crops
+apply only to independent solver_image() copies.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="tomobar.reconstruction.state.html#tomobar.reconstruction.state.SolverState" title="tomobar.reconstruction.state.SolverState">SolverState</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.num_subsets">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_subsets</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.num_subsets" title="Link to this definition">#</a></dt>
+<dd><p>Number of interleaved subsets; one means all views.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.operator">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">operator</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="tomobar.projectors.operator.html#tomobar.projectors.operator.ProjectionOperator" title="tomobar.projectors.operator.ProjectionOperator"><span class="pre">ProjectionOperator</span></a></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.operator" title="Link to this definition">#</a></dt>
+<dd><p>Borrow the current fixed operator for the internal padded geometry.</p>
+<p>This reconstructor owns its lifetime. Use the reconstructor’s context
+manager or close(), rather than closing the borrowed operator. Owner
+cleanup also closes it if the owner is garbage-collected. Geometry
+replacement closes the previous operator and installs a new one.
+Query this property again after replacement. No projection arrays or
+additional projector handles are allocated by accessing this property.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.output_shape">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">output_shape</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.output_shape" title="Link to this definition">#</a></dt>
+<dd><p>Final image shape in (Z, Y, X) order.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[int, int, int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.padded_projection_geometry">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">padded_projection_geometry</span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.padded_projection_geometry" title="Link to this definition">#</a></dt>
+<dd><p>Acquisition geometry including reconstruction detector padding.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.powermethod">
+<span class="sig-name descname"><span class="pre">powermethod</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">full_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.powermethod" title="Link to this definition">#</a></dt>
+<dd><p>Estimate the unweighted operator norm squared from geometry alone.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>iterations</strong> (<em>int</em>) – Positive number of power iterations per operator,
+default 15. Uses a random initial full working-grid volume.</p></li>
+<li><p><strong>full_data</strong> (<em>bool</em>) – Default False returns the largest estimate over the
+configured subsets. True estimates the full-data operator, as needed
+by ADMM. With one subset both choices use all views.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Positive estimate of the largest eigenvalue of A.T A, or the
+largest such estimate across subsets. This is not a certified upper bound.
+Normalised PWLS/SWLS weights cannot increase these unweighted norms.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.projection_geometry">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">projection_geometry</span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.projection_geometry" title="Link to this definition">#</a></dt>
+<dd><p>Unpadded acquisition geometry supplied by the caller.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.replace_geometry">
+<span class="sig-name descname"><span class="pre">replace_geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">projection_geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel2DGeometry" title="tomobar.geometry.Parallel2DGeometry"><span class="pre">Parallel2DGeometry</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel3DGeometry" title="tomobar.geometry.Parallel3DGeometry"><span class="pre">Parallel3DGeometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.replace_geometry" title="Link to this definition">#</a></dt>
+<dd><p>Replace acquisition geometry between reconstruction calls.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>projection_geometry</strong> (<a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel2DGeometry" title="tomobar.geometry.Parallel2DGeometry"><em>Parallel2DGeometry</em></a><em> or </em><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel3DGeometry" title="tomobar.geometry.Parallel3DGeometry"><em>Parallel3DGeometry</em></a>) – Required replacement scan of the same type, detector shape and
+view count as the current geometry. Views retain their acquisition
+order. Passing the current geometry object is a no-op.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Updates this reconstructor’s geometry and increments
+geometry_version after a successful replacement.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+<p>The geometry type, detector dimensions and view count must stay fixed;
+data must retain the same acquisition ordering. Volume grid, device,
+padding, output crop and ordered-subset configuration are preserved.
+An identical geometry object is a no-op.</p>
+<p>Build and validate the replacement before releasing the old wrapper.
+All old full-view/subset projectors are then released, and replacement
+handles are created lazily on the next projection. Validation or wrapper
+construction failure leaves the current geometry and handles unchanged.
+Actual CUDA projector construction still occurs on first use.</p>
+<p>Solver normalisation, sensitivity and automatic Lipschitz estimates
+are local to each call and are recomputed on the next reconstruction.
+Caller-supplied step sizes or Lipschitz constants must be reconsidered
+after a geometry change. No reconstruction images or measured data are
+owned or modified here; pass an existing full-grid image via <code class="docutils literal notranslate"><span class="pre">initial</span></code>
+to warm-start the next solver call. This method must not run concurrently
+with projection or reconstruction on the same object.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.reconstruction.state.html#tomobar.reconstruction.state.SolverState" title="tomobar.reconstruction.state.SolverState"><span class="pre">SolverState</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="tomobar.reconstruction.state.html#tomobar.reconstruction.state.SolverState" title="tomobar.reconstruction.state.SolverState"><span class="pre">SolverState</span></a></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.run" title="Link to this definition">#</a></dt>
+<dd><p>Advance an owned solver state in place by complete outer iterations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state</strong> (<a class="reference internal" href="tomobar.reconstruction.state.html#tomobar.reconstruction.state.SolverState" title="tomobar.reconstruction.state.SolverState"><em>SolverState</em></a>) – State created by this reconstructor’s initialise_solver().</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>iterations</strong> (<em>int</em>) – Positive maximum additional outer iterations, default 1.
+Each outer iteration visits all subsets when applicable. A converged
+state can stop before this limit.</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The same state object, updated in place with its image,
+counters and enabled diagnostic histories.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="tomobar.reconstruction.state.html#tomobar.reconstruction.state.SolverState" title="tomobar.reconstruction.state.SolverState">SolverState</a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>A geometry change preserves the image and prepared data, resets solver
+variables, and recomputes geometry-dependent quantities. Total iteration
+count is retained; segment_iteration restarts at zero. Explicitly supplied
+Lipschitz constants and step sizes remain the caller’s responsibility.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.solver_image">
+<span class="sig-name descname"><span class="pre">solver_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.reconstruction.state.html#tomobar.reconstruction.state.SolverState" title="tomobar.reconstruction.state.SolverState"><span class="pre">SolverState</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">recon_mask_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cupy.ndarray</span></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.solver_image" title="Link to this definition">#</a></dt>
+<dd><p>Return a masked and cropped copy of a continuation image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state</strong> (<a class="reference internal" href="tomobar.reconstruction.state.html#tomobar.reconstruction.state.SolverState" title="tomobar.reconstruction.state.SolverState"><em>SolverState</em></a>) – State owned by this reconstructor.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>recon_mask_radius</strong> (<em>float</em><em> or </em><em>None</em>) – Output circular mask size parameter,
+default 1.0 for the inscribed circle. None disables masking. The mask
+is applied on the working grid before the central output crop.</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Independent float32 (Z, Y, X) image with output_shape.
+The continuation state and its full working-grid image are unchanged.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>cupy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.subset_indices">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">subset_indices</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.subset_indices" title="Link to this definition">#</a></dt>
+<dd><p>Acquisition-order indices for each interleaved subset.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.iterative.IterativeReconstructor.volume_geometry">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">volume_geometry</span></span><a class="headerlink" href="#tomobar.reconstruction.iterative.IterativeReconstructor.volume_geometry" title="Link to this definition">#</a></dt>
+<dd><p>Working-grid volume geometry.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tomobar.reconstruction.fourier_plan.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_plan</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tomobar.reconstruction.memory.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.memory</span></code></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.ADMM"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.ADMM()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.Atools"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.Atools</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.CGLS"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.CGLS()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.FISTA"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.FISTA()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.Landweber"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.Landweber()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.OSEM"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.OSEM()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.SIRT"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.SIRT()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.align"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.align()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.backend"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.backend</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.backproject"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.backproject()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.close"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.close()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.detector_padding"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.detector_padding</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.device_index"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.device_index</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.forward"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.forward()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.geometry_version"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.geometry_version</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.initialise_solver"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.initialise_solver()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.num_subsets"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.num_subsets</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.operator"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.operator</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.output_shape"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.output_shape</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.padded_projection_geometry"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.padded_projection_geometry</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.powermethod"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.powermethod()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.projection_geometry"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.projection_geometry</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.replace_geometry"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.replace_geometry()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.run"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.run()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.solver_image"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.solver_image()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.subset_indices"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.subset_indices</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.iterative.IterativeReconstructor.volume_geometry"><code class="docutils literal notranslate"><span class="pre">IterativeReconstructor.volume_geometry</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Daniil Kazantsev
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Diamond Light Source and Manchester University, UK.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 04, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

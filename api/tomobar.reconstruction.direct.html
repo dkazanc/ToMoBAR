@@ -1,0 +1,909 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>tomobar.reconstruction.direct &#8212; ToMoBAR documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/general.css?v=1e777575" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=b04c487f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/tomobar.reconstruction.direct';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/tomobar_icon_v3.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="tomobar.reconstruction.fourier_execution" href="tomobar.reconstruction.fourier_execution.html" />
+    <link rel="prev" title="tomobar.reconstruction.base" href="tomobar.reconstruction.base.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.4.0.0" />
+    <meta name="docbuild:last-update" content="Dec 04, 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tomobar_logo_v3_light.png" class="logo__image only-light" alt="ToMoBAR documentation - Home"/>
+    <img src="../_static/tomobar_logo_v3_dark.png" class="logo__image only-dark pst-js-only" alt="ToMoBAR documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/overview.html">What ToMoBAR does</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/installation.html">Installation Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/alternative_installation.html">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/troubleshooting.html">Installation troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/requirements.html">Requirements and optional tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/first_reconstruction.html">Your first reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../howto/migration.html">Upgrade from an older version</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Tutorial notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/geometry.html">Geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/geometry_visualisation.html">Visualise tomography and laminography geometry</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/synthetic_data.html">Synthetic data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_3d.html">Reconstruct a synthetic 3D sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_artifacts.html">Noise and artefact correction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/regularised_reconstruction.html">Regularised reconstruction with FISTA and ADMM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_laminography.html">Reconstruct synthetic laminography projections</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/experimental_data.html">Experimental data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/experimental_dendrites.html">Experimental dendrite tomography</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/data_geometry.html">Data and geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/prepare_projections.html">Prepare and normalise projections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_geometry.html">Configure acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/visualise_geometry.html">Visualise acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/detector_corrections.html">Correct detector shifts and centre of rotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/padding_cropping.html">Configure detector padding and output cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/experimental_data.html">Use experimental datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/reconstruction.html">Reconstruction and regularisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/direct_reconstruction.html">Reconstruct with FBP and Fourier inversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/iterative_reconstruction.html">Reconstruct with iterative methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_solvers.html">Configure iterative solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/regularisation.html">Configure regularised reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/ordered_subsets.html">Configure ordered subsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/usfft_reconstruction.html">Reconstruct with the USFFT backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/gpu_execution.html">Select a GPU and release resources</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/monitoring_alignment.html">Monitoring, continuation and alignment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/monitor_energy.html">Monitor reconstruction energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/continue_solver.html">Continue a solver in batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/update_geometry.html">Update geometry between reconstruction calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/align_projections.html">Align projections by reprojection</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../concepts/array_axes.html">Data and geometry conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/reconstruction_methods.html">Choosing reconstruction methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/backends.html">Choosing a backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/convergence.html">Understanding convergence</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../reference/api.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="tomobar.html">tomobar package</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="tomobar.cuda_kernels.html">tomobar.cuda_kernels package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.cuda_kernels.loader.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.cuda_kernels.loader</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="tomobar.projectors.html">tomobar.projectors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.projectors.fourier_geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.fourier_geometry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.projectors.interface.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.interface</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.projectors.operator.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.operator</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="tomobar.reconstruction.html">tomobar.reconstruction package</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.base</span></code></a></li>
+<li class="toctree-l4 current active"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.direct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.fourier_execution.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_execution</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.fourier_plan.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_plan</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.iterative.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.iterative</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.memory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.memory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.postprocess.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.postprocess</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.state.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.state</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.alignment.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.alignment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.energy.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.energy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.geometry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.options</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.postprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.postprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.preprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.preprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.regularisers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.regularisers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.visualisation.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.visualisation</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/geometry_conventions.html">Geometry and trajectory reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/projection_operators.html">Projection operator reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/solver_conventions.html">Solver scaling and stopping reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/usfft_conventions.html">USFFT numerical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bibliography.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developers/index.html">Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developers/installation.html">Developer installation and packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/documentation.html">Build documentation without a GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/architecture.html">Package architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/examples.html">Maintaining notebook examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/cuda_cache.html">CUDA module and kernel caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/execution.html">Execution, resources and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/numerical_methods.html">Numerical implementation notes</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/tomobar.reconstruction.direct.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>tomobar.reconstruction.direct</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.Atools"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.Atools</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.FBP"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.FBP()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.FOURIER_INV"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.FOURIER_INV()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.backproject"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.backproject()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.close"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.close()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.detector_padding"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.detector_padding</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.device_index"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.device_index</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.forward"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.forward()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.geometry_version"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.geometry_version</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.operator"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.operator</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.padded_projection_geometry"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.padded_projection_geometry</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.plan_fourier"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.plan_fourier()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.projection_geometry"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.projection_geometry</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.replace_geometry"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.replace_geometry()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.volume_geometry"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.volume_geometry</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-tomobar.reconstruction.direct">
+<span id="tomobar-reconstruction-direct"></span><h1><a class="reference internal" href="#module-tomobar.reconstruction.direct" title="tomobar.reconstruction.direct"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.direct</span></code></a><a class="headerlink" href="#module-tomobar.reconstruction.direct" title="Link to this heading">#</a></h1>
+<p>Reconstruction class for direct reconstruction methods (2D/3D).</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#tomobar.reconstruction.direct.DirectReconstructor.forward" title="tomobar.reconstruction.direct.DirectReconstructor.forward"><code class="xref py py-func docutils literal notranslate"><span class="pre">DirectReconstructor.forward()</span></code></a> and <a class="reference internal" href="#tomobar.reconstruction.direct.DirectReconstructor.backproject" title="tomobar.reconstruction.direct.DirectReconstructor.backproject"><code class="xref py py-func docutils literal notranslate"><span class="pre">DirectReconstructor.backproject()</span></code></a> Forward/Backward 2D/3D projection (ASTRA-Toolbox)</p></li>
+<li><p><a class="reference internal" href="#tomobar.reconstruction.direct.DirectReconstructor.FBP" title="tomobar.reconstruction.direct.DirectReconstructor.FBP"><code class="xref py py-func docutils literal notranslate"><span class="pre">DirectReconstructor.FBP()</span></code></a> Filtered Back Projection 2D/3D (ASTRA with the custom built filter).</p></li>
+</ul>
+<dl class="py class">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tomobar.reconstruction.direct.</span></span><span class="sig-name descname"><span class="pre">DirectReconstructor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">projection_geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel2DGeometry" title="tomobar.geometry.Parallel2DGeometry"><span class="pre">Parallel2DGeometry</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel3DGeometry" title="tomobar.geometry.Parallel3DGeometry"><span class="pre">Parallel3DGeometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume_geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Volume2DGeometry" title="tomobar.geometry.Volume2DGeometry"><span class="pre">Volume2DGeometry</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Volume3DGeometry" title="tomobar.geometry.Volume3DGeometry"><span class="pre">Volume3DGeometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector_padding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tomobar/reconstruction/direct.html#DirectReconstructor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="tomobar.reconstruction.base.html#tomobar.reconstruction.base.GeometryReconstruction" title="tomobar.reconstruction.base.GeometryReconstruction"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeometryReconstruction</span></code></a></p>
+<p>Direct reconstruction from explicit 2D or 3D acquisition geometry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>projection_geometry</strong> (<a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel2DGeometry" title="tomobar.geometry.Parallel2DGeometry"><em>Parallel2DGeometry</em></a><em> or </em><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel3DGeometry" title="tomobar.geometry.Parallel3DGeometry"><em>Parallel3DGeometry</em></a>) – Required
+scan geometry. Pair 2D and 3D scans with the corresponding volume type.</p></li>
+<li><p><strong>volume_geometry</strong> (<a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Volume2DGeometry" title="tomobar.geometry.Volume2DGeometry"><em>Volume2DGeometry</em></a><em> or </em><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Volume3DGeometry" title="tomobar.geometry.Volume3DGeometry"><em>Volume3DGeometry</em></a>) – Required working
+grid and reconstruction shape, preserved by direct methods.</p></li>
+<li><p><strong>detector_padding</strong> (<em>int</em>) – Nonnegative edge pixels added per detector side,
+default 0. Creates an internal padded scan without modifying the supplied
+geometry. Public projections retain the acquired detector width.</p></li>
+<li><p><strong>device_index</strong> (<em>int</em>) – Nonnegative CUDA device index, default 0. Projector
+handles are created lazily and reused until close().</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>NumPy inputs and outputs of forward(), backproject() and FBP() stay on
+the host while projection and filtering execute on the GPU. CuPy arrays
+stay on the selected GPU. FOURIER_INV() always returns a CuPy image;
+shape-only estimation returns a shape tuple instead.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.Atools">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Atools</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="tomobar.projectors.interface.html#tomobar.projectors.interface.ProjectionBackend" title="tomobar.projectors.interface.ProjectionBackend"><span class="pre">ProjectionBackend</span></a></span><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.Atools" title="Link to this definition">#</a></dt>
+<dd><p>Read-only legacy alias; use operator for projection calls.</p>
+<p>Retained for existing ASTRA direct-method integrations. This borrows the
+backend; the reconstructor owns cleanup. Use replace_geometry() for
+managed backend replacement and query this property again afterwards.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.FBP">
+<span class="sig-name descname"><span class="pre">FBP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_freq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clear_gpu_cache</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recon_mask_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></span><a class="reference internal" href="../_modules/tomobar/reconstruction/direct.html#DirectReconstructor.FBP"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.FBP" title="Link to this definition">#</a></dt>
+<dd><p>Reconstruct 2D or 3D projection data by filtered backprojection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Projection data, converted to
+contiguous float32 storage for reconstruction. Default axis order
+is (angles, detX) in 2D and (detY, angles, detX) in 3D.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>input_axes</strong> (<em>list</em><em>[</em><em>str</em><em>] or </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>] or </em><em>None</em>) – Axis labels for
+<code class="docutils literal notranslate"><span class="pre">data</span></code>. Default None uses the order above. Labels must be a
+permutation of the default labels.</p></li>
+<li><p><strong>filter_type</strong> (<em>str</em><em> or </em><em>None</em>) – Filter selection. Default None selects
+“SINC” in 3D and ASTRA’s “ram-lak” in 2D. In 3D, “RAM-LAK”
+selects the discrete ramp; “ram-lak” and “ramp” are aliases.
+In 2D, ASTRA FBP_CUDA filter names are accepted.</p></li>
+<li><p><strong>cutoff_freq</strong> (<em>float</em><em> or </em><em>None</em>) – Default None selects 0.35 for 3D SINC
+and 1.0 for 3D RAM-LAK. For SINC, this is a shape parameter in
+the positive normal float32 range, rather than a fractional
+Nyquist threshold. Lower values give sharper reconstructions;
+values above one are supported. For RAM-LAK, this is a fraction
+of detector Nyquist in (0, 1]. Unused in 2D; use <code class="docutils literal notranslate"><span class="pre">filter_d</span></code>
+for ASTRA filters that support a frequency cutoff.</p></li>
+<li><p><strong>clear_gpu_cache</strong> (<em>bool</em>) – Default False retains CuPy FFT plans and
+unused memory-pool blocks for reuse. True releases unused cache
+storage between FFT stages and before ASTRA output allocation.
+Later calls repeat FFT setup and allocation. True requires 3D.</p></li>
+<li><p><strong>filter_parameter</strong> (<em>float</em><em> or </em><em>None</em>) – ASTRA FilterParameter for 2D
+filters that use it. Default None leaves ASTRA’s default in
+effect. Unused in 3D.</p></li>
+<li><p><strong>filter_d</strong> (<em>float</em><em> or </em><em>None</em>) – ASTRA FilterD for 2D filters that use it.
+Default None leaves ASTRA’s default in effect. Unused in 3D.</p></li>
+<li><p><strong>recon_mask_radius</strong> (<em>float</em><em> or </em><em>None</em>) – Circular mask size parameter.
+Default None applies no mask; 1.0 selects the inscribed circle.
+Smaller values shrink the mask and larger values expand it.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Float32 reconstruction using the input
+array library and the requested volume geometry shape. Axis order
+is (Y, X) in 2D and (Z, Y, X) in 3D.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray or cupy.ndarray</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Quantitative 3D SINC and RAM-LAK use a zero-padded discrete ramp
+with pi/view_count angular normalization for uniformly sampled
+half-turn tomography with unit spacing. Both filters also support
+uniformly sampled full turns. Tilted laminography requires a full
+turn and adds a sin(tilt_angle) factor. When both endpoints of a
+supported angular interval are present, they each get half weight.
+SINC adds a window with unit low-frequency gain; its cutoff controls
+smoothing.
+FBP of vector geometries requires a trajectory created by
+Parallel3DGeometry.laminography().</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.FOURIER_INV">
+<span class="sig-name descname"><span class="pre">FOURIER_INV</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.FourierOptions" title="tomobar.options.FourierOptions"><span class="pre">FourierOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">cp.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/tomobar/reconstruction/direct.html#DirectReconstructor.FOURIER_INV"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.FOURIER_INV" title="Link to this definition">#</a></dt>
+<dd><p>Reconstruct 3D projections by NUFFT inversion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em><em> or </em><em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em>) – Measured
+projections, or a projection shape for memory estimation. Default
+order is (detY, angles, detX). Real arrays are converted to float32
+on the selected GPU.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>input_axes</strong> (<em>list</em><em>[</em><em>str</em><em>] or </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>] or </em><em>None</em>) – Axis labels for the
+array or shape tuple. Default None uses (detY, angles, detX).</p></li>
+<li><p><strong>options</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.FourierOptions" title="tomobar.options.FourierOptions"><em>FourierOptions</em></a><em> or </em><em>None</em>) – Fourier settings. Default None uses
+FourierOptions(). Supply either this object or individual Fourier
+keyword options; combining both raises TypeError.</p></li>
+<li><p><strong>data_dtype</strong> (<em>numpy.dtype</em><em> or </em><em>type</em><em> or </em><em>str</em>) – Input storage dtype for shape-only
+memory estimation, default numpy.float32. Unused with array inputs.</p></li>
+<li><p><strong>**kwargs</strong> – Individual FourierOptions fields with their declared types and
+defaults. Examples: filter_type=”shepp”, cutoff_freq=1.0,
+center_size=32768, legacy_scaling=False. None-valued keyword options
+retain defaults; unknown names, including the removed <code class="docutils literal notranslate"><span class="pre">cupyrun</span></code>
+compatibility keyword, raise TypeError.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Float32 (Z, Y, X) reconstruction
+matching volume_geometry.shape. For shape-only memory estimation inside
+DeviceMemStack, returns the reconstruction shape instead of an array.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>cupy.ndarray or tuple[int, int, int]</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>FFT work-area estimation still requires CUDA; plan_fourier() exposes
+dimensions, chunks and workspace shapes without GPU work.
+Quantitative normalization is the default. legacy_scaling=True restores
+the former Fourier amplitude (8/pi times the physical scale) and odd-width
+crop. See FourierOptions for all execution settings and their defaults.</p>
+<p>Based on <a class="reference internal" href="../reference/bibliography.html#nikitin2017" id="id1"><span>[NIKITIN2017]</span></a> and Viktor Nikitin’s radonusfft/TomoCuPy
+implementation <a class="reference internal" href="../reference/bibliography.html#nikitin2023" id="id2"><span>[NIKITIN2023]</span></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.backproject">
+<span class="sig-name descname"><span class="pre">backproject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></span><a class="reference internal" href="../_modules/tomobar/reconstruction/direct.html#DirectReconstructor.backproject"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.backproject" title="Link to this definition">#</a></dt>
+<dd><p>Backproject 2D or 3D measured projections.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Real projection data matching the
+acquisition geometry. Non-float32 input is packed as float32.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>input_axes</strong> (<em>list</em><em>[</em><em>str</em><em>] or </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>] or </em><em>None</em>) – Projection axis labels.
+Default None uses (angles, detX) in 2D and (detY, angles, detX) in 3D.</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Unnormalised float32 backprojection,
+matching the input array library and volume_geometry.shape. Output axes
+are (Y, X) in 2D and (Z, Y, X) in 3D. No filter or output mask is applied.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray or cupy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.close" title="Link to this definition">#</a></dt>
+<dd><p>Release all lazily created projector handles. Repeated calls are safe.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.detector_padding">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">detector_padding</span></span><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.detector_padding" title="Link to this definition">#</a></dt>
+<dd><p>Number of extra detector columns on each side.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.device_index">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">device_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.device_index" title="Link to this definition">#</a></dt>
+<dd><p>CUDA device selected for this reconstruction.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">cp.ndarray</span></span></span><a class="reference internal" href="../_modules/tomobar/reconstruction/direct.html#DirectReconstructor.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.forward" title="Link to this definition">#</a></dt>
+<dd><p>Forward-project a 2D image or 3D volume.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>numpy.ndarray</em><em> or </em><em>cupy.ndarray</em>) – Real object matching
+volume_geometry.shape, in (Y, X) or (Z, Y, X) order.
+Noncontiguous or non-float32 input is packed as float32.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>output_axes</strong> (<em>list</em><em>[</em><em>str</em><em>] or </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>] or </em><em>None</em>) – Projection axis labels.
+Default None uses (angles, detX) in 2D and (detY, angles, detX) in 3D.</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Float32 projections matching the input
+array library and requested axis order. Internal detector padding is
+cropped away to the acquired detector shape.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray or cupy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.geometry_version">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">geometry_version</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.geometry_version" title="Link to this definition">#</a></dt>
+<dd><p>Number of successful geometry replacements (initial geometry is zero).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.operator">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">operator</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="tomobar.projectors.operator.html#tomobar.projectors.operator.ProjectionOperator" title="tomobar.projectors.operator.ProjectionOperator"><span class="pre">ProjectionOperator</span></a></span><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.operator" title="Link to this definition">#</a></dt>
+<dd><p>Borrow the current fixed operator for the internal padded geometry.</p>
+<p>This reconstructor owns its lifetime. Use the reconstructor’s context
+manager or close(), rather than closing the borrowed operator. Owner
+cleanup also closes it if the owner is garbage-collected. Geometry
+replacement closes the previous operator and installs a new one.
+Query this property again after replacement. No projection arrays or
+additional projector handles are allocated by accessing this property.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.padded_projection_geometry">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">padded_projection_geometry</span></span><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.padded_projection_geometry" title="Link to this definition">#</a></dt>
+<dd><p>Acquisition geometry including reconstruction detector padding.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.plan_fourier">
+<span class="sig-name descname"><span class="pre">plan_fourier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple[int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">int]</span> <span class="pre">|</span> <span class="pre">None</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.options.html#tomobar.options.FourierOptions" title="tomobar.options.FourierOptions"><span class="pre">FourierOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_dtype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dtype</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">type</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'numpy.float32'&gt;</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="tomobar.reconstruction.fourier_plan.html#tomobar.reconstruction.fourier_plan.FourierPlan" title="tomobar.reconstruction.fourier_plan.FourierPlan"><span class="pre">FourierPlan</span></a></span></span><a class="reference internal" href="../_modules/tomobar/reconstruction/direct.html#DirectReconstructor.plan_fourier"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.plan_fourier" title="Link to this definition">#</a></dt>
+<dd><p>Build a Fourier inversion plan without allocating CUDA resources.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input_shape</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>] or </em><em>None</em>) – Projection shape in canonical
+(detY, angles, detX) order. Default None uses the acquisition geometry.</p>
+</dd>
+<dt class="field-even">Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>options</strong> (<a class="reference internal" href="tomobar.options.html#tomobar.options.FourierOptions" title="tomobar.options.FourierOptions"><em>FourierOptions</em></a><em> or </em><em>None</em>) – Validated Fourier settings. Default None
+uses FourierOptions(), including quantitative scaling.</p></li>
+<li><p><strong>input_dtype</strong> (<em>numpy.dtype</em><em> or </em><em>type</em><em> or </em><em>str</em>) – Input storage dtype used for
+memory accounting, default numpy.float32. Execution packs to float32.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Immutable dimensions, chunks and workspace specifications.
+Geometry determines the valid input and output shapes. No CUDA arrays,
+kernels or FFT plans are created; only 3D tomography is supported.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="tomobar.reconstruction.fourier_plan.html#tomobar.reconstruction.fourier_plan.FourierPlan" title="tomobar.reconstruction.fourier_plan.FourierPlan">FourierPlan</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.projection_geometry">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">projection_geometry</span></span><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.projection_geometry" title="Link to this definition">#</a></dt>
+<dd><p>Unpadded acquisition geometry supplied by the caller.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.replace_geometry">
+<span class="sig-name descname"><span class="pre">replace_geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">projection_geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel2DGeometry" title="tomobar.geometry.Parallel2DGeometry"><span class="pre">Parallel2DGeometry</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel3DGeometry" title="tomobar.geometry.Parallel3DGeometry"><span class="pre">Parallel3DGeometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.replace_geometry" title="Link to this definition">#</a></dt>
+<dd><p>Replace acquisition geometry between reconstruction calls.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>projection_geometry</strong> (<a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel2DGeometry" title="tomobar.geometry.Parallel2DGeometry"><em>Parallel2DGeometry</em></a><em> or </em><a class="reference internal" href="tomobar.geometry.html#tomobar.geometry.Parallel3DGeometry" title="tomobar.geometry.Parallel3DGeometry"><em>Parallel3DGeometry</em></a>) – Required replacement scan of the same type, detector shape and
+view count as the current geometry. Views retain their acquisition
+order. Passing the current geometry object is a no-op.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Updates this reconstructor’s geometry and increments
+geometry_version after a successful replacement.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+<p>The geometry type, detector dimensions and view count must stay fixed;
+data must retain the same acquisition ordering. Volume grid, device,
+padding, output crop and ordered-subset configuration are preserved.
+An identical geometry object is a no-op.</p>
+<p>Build and validate the replacement before releasing the old wrapper.
+All old full-view/subset projectors are then released, and replacement
+handles are created lazily on the next projection. Validation or wrapper
+construction failure leaves the current geometry and handles unchanged.
+Actual CUDA projector construction still occurs on first use.</p>
+<p>Solver normalisation, sensitivity and automatic Lipschitz estimates
+are local to each call and are recomputed on the next reconstruction.
+Caller-supplied step sizes or Lipschitz constants must be reconsidered
+after a geometry change. No reconstruction images or measured data are
+owned or modified here; pass an existing full-grid image via <code class="docutils literal notranslate"><span class="pre">initial</span></code>
+to warm-start the next solver call. This method must not run concurrently
+with projection or reconstruction on the same object.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tomobar.reconstruction.direct.DirectReconstructor.volume_geometry">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">volume_geometry</span></span><a class="headerlink" href="#tomobar.reconstruction.direct.DirectReconstructor.volume_geometry" title="Link to this definition">#</a></dt>
+<dd><p>Working-grid volume geometry.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tomobar.reconstruction.base.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.base</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tomobar.reconstruction.fourier_execution.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_execution</span></code></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.Atools"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.Atools</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.FBP"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.FBP()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.FOURIER_INV"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.FOURIER_INV()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.backproject"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.backproject()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.close"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.close()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.detector_padding"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.detector_padding</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.device_index"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.device_index</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.forward"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.forward()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.geometry_version"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.geometry_version</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.operator"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.operator</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.padded_projection_geometry"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.padded_projection_geometry</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.plan_fourier"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.plan_fourier()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.projection_geometry"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.projection_geometry</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.replace_geometry"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.replace_geometry()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.reconstruction.direct.DirectReconstructor.volume_geometry"><code class="docutils literal notranslate"><span class="pre">DirectReconstructor.volume_geometry</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Daniil Kazantsev
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Diamond Light Source and Manchester University, UK.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 04, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
