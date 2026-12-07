@@ -34,4 +34,4 @@ jobs:
       - name: Build and upload the package to conda cloud
         run: bash ./.scripts/conda_upload.sh
         env:
-          ANACONDA_API_TOKEN: ${{ secrets.HTTOMO_TOKEN_26 }}
+          ANACONDA_API_TOKEN: ${{ secrets.httomo_token_4_26 }}
