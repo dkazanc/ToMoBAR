@@ -26,9 +26,10 @@ from tomobar.visualisation import plot_geometry
 
 # %%
 # Download the dataset first, then set its local location and parameters here.
-data_path = Path(
-    "/mnt/7E53918C447059DA/DATA/Laminography/APS/leaf_lam_20deg_roi1_417.h5"
+data_path = (
+    Path(__file__).resolve().parents[2] / "tests/test_data/leaf_lam_20deg_roi1_417.h5"
 )
+
 binning = 8  # average 8x8 detector pixels BEFORE taking logarithms
 number_of_slices = 32  # central sample-Z slices, AFTER binning
 axis_tilt = 20.0  # degrees from detector vertical; beam-to-axis angle is 70 deg

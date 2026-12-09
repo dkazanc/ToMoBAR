@@ -308,17 +308,22 @@ class IterativeReconstructor(
             iterations (int):
                 Maximum number of reconstruction/registration cycles, default 20.
             reconstruction_method (str):
-                Inner iterative method, default SIRT. All six iterative methods are
-                available subject to their usual subset restrictions.
+                Reconstruction method, default SIRT. Landweber, SIRT, CGLS, FISTA,
+                ADMM and OSEM are available subject to their subset restrictions.
+                "FBP" (alias "FBP3d_tomobar") selects full-view 3D filtered
+                backprojection, requiring num_subsets=1.
             reconstruction_iterations (int):
                 Positive inner iterations per cycle, default 1. One gives joint-style
                 updates; larger values give sequential-style updates as in TomoPy align_seq.
+                FBP performs one pass and requires this value to be 1.
             final_reconstruction_iterations (int or None):
                 Extra iterations after the last geometry update; default None uses the
                 inner count, ensuring the image corresponds to the final geometry.
+                For FBP, use None or 1 for one final backprojection.
             initial (numpy.ndarray or cupy.ndarray or None):
                 Full working-grid initial image, default None; initial values follow
                 the selected inner solver.
+                Not supported for FBP.
             input_axes (list[str] or tuple[str, ...] or None):
                 Axis labels for projections and any inner-solver weights. Default
                 None uses (detY, angles, detX).
@@ -326,10 +331,14 @@ class IterativeReconstructor(
                 Default None uses the inner solver defaults. A dict supplies options
                 such as regularisation, fidelity, weights or
                 Lipschitz constant. Nonnegativity defaults to True for alignment.
+                For FBP, only filter_type, cutoff_freq, clear_gpu_cache and
+                nonnegativity are accepted. Its unused GPU caches are cleared by
+                default; nonnegativity clips each FBP image before reprojection.
             regularisation (Regularisation or None):
                 Inner-solver regularisation, default None, e.g. PD_TV for OSEM-TV.
                 Applies throughout alignment and the final solve. May instead be
                 supplied in solver_options; do not specify it in both places.
+                Not supported for FBP.
             upsample_factor (int):
                 Positive registration upsampling, default 10. Resolution is
                 approximately 1/upsample_factor detector pixels.
@@ -377,6 +386,7 @@ class IterativeReconstructor(
                 Output image, absolute (horizontal, vertical) detector shifts,
                 shift/convergence/residual histories, final geometry and solver
                 state. Geometry shifts have the opposite sign to image motion.
+                For FBP, state is None; no iterative continuation state is created.
 
         Notes:
             Updates this object's geometry on success; restores the starting
