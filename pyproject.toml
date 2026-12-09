@@ -13,7 +13,7 @@ include = ["tomobar", "tomobar.*"]
 
 [project]
 name = "tomobar"
-version = "2026.4.0.0"
+version = "2026.4.0.1"
 description = "TOmographic MOdel-BAsed Reconstruction (ToMoBAR) software"
 readme = "README.rst"
 license = "Apache-2.0 AND GPL-3.0-only"
