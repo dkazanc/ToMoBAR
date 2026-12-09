@@ -1,5 +1,12 @@
 # Change Log
 
+## Unreleased
+
+- Add FBP alignment through ``reconstruction_method="FBP"`` or
+  ``"FBP3d_tomobar"``, alongside the iterative solvers. Reconstruct once per
+  geometry, expose filter controls, preserve padding/cropping and failure cleanup,
+  and return no iterative solver state for this direct method.
+
 ## v.2026.4.0.0
 
 - Require ASTRA Toolbox 2.5 or newer and replace legacy GPULink integration

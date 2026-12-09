@@ -24,6 +24,38 @@ Use ``solver_options`` to configure the inner method, for example
 ``regularisation=Regularisation(method="PD_TV", strength=0.001)`` after importing
 :class:`~tomobar.options.Regularisation`.
 
+Filtered backprojection
+-----------------------
+
+Select ``reconstruction_method="FBP"`` (or ``"FBP3d_tomobar"``) to reconstruct
+with full-view 3D FBP instead of an iterative solver::
+
+    result = rec.align(
+        projections,
+        reconstruction_method="FBP3d_tomobar",
+        iterations=20,
+        reconstruction_iterations=1,
+        solver_options={"filter_type": "SINC", "cutoff_freq": 0.35},
+        max_shift=5.0,
+    )
+
+Use a reconstructor with ``num_subsets=1``. FBP performs one reconstruction per
+alignment cycle and one after the final geometry update; keep
+``reconstruction_iterations=1`` and ``final_reconstruction_iterations=None``
+or ``1``. It does not use a warm start, regularisation, weights or iterative
+solver controls. Invalid combinations raise an error before geometry updates.
+
+For FBP, ``solver_options`` accepts ``filter_type``, ``cutoff_freq``,
+``clear_gpu_cache`` and ``nonnegativity``. Cache clearing and nonnegativity
+default to True; nonnegativity clips the full-grid FBP image before reprojection.
+Registration uses unmasked full-grid images; the requested mask and output crop
+apply only to the returned image. The final result has ``state=None`` because
+there is no iterative continuation state. Geometry rollback, registration and
+convergence diagnostics follow the same rules as the iterative methods.
+
+Registration and stopping
+-------------------------
+
 ``registration_sigma`` optionally smooths both images with a Gaussian before
 centring and tapering for registration. Widths are in detector pixels. The default
 0 disables filtering; a scalar gives a fixed width, and a sequence supplies one
