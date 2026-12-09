@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>References &#8212; ToMoBAR documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/general.css?v=1e777575" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=0bb0ca62"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/bibliography';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/tomobar_icon_v3.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Development" href="../developers/index.html" />
+    <link rel="prev" title="USFFT numerical conventions" href="usfft_conventions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.4.0.1" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tomobar_logo_v3_light.png" class="logo__image only-light" alt="ToMoBAR documentation - Home"/>
+    <img src="../_static/tomobar_logo_v3_dark.png" class="logo__image only-dark pst-js-only" alt="ToMoBAR documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/overview.html">What ToMoBAR does</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/installation.html">Installation Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/alternative_installation.html">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/troubleshooting.html">Installation troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/requirements.html">Requirements and optional tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/first_reconstruction.html">Your first reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../howto/migration.html">Upgrade from an older version</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Tutorial notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/geometry.html">Geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/geometry_visualisation.html">Visualise tomography and laminography geometry</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/synthetic_data.html">Synthetic data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_3d.html">Reconstruct a synthetic 3D sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_artifacts.html">Noise and artefact correction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/regularised_reconstruction.html">Regularised reconstruction with FISTA and ADMM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_laminography.html">Reconstruct synthetic laminography projections</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/experimental_data.html">Experimental data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/experimental_dendrites.html">Experimental dendrite tomography</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/data_geometry.html">Data and geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/prepare_projections.html">Prepare and normalise projections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_geometry.html">Configure acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/visualise_geometry.html">Visualise acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/detector_corrections.html">Correct detector shifts and centre of rotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/padding_cropping.html">Configure detector padding and output cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/experimental_data.html">Use experimental datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/reconstruction.html">Reconstruction and regularisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/direct_reconstruction.html">Reconstruct with FBP and Fourier inversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/iterative_reconstruction.html">Reconstruct with iterative methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_solvers.html">Configure iterative solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/regularisation.html">Configure regularised reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/ordered_subsets.html">Configure ordered subsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/usfft_reconstruction.html">Reconstruct with the USFFT backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/gpu_execution.html">Select a GPU and release resources</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/monitoring_alignment.html">Monitoring, continuation and alignment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/monitor_energy.html">Monitor reconstruction energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/continue_solver.html">Continue a solver in batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/update_geometry.html">Update geometry between reconstruction calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/align_projections.html">Align projections by reprojection</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../concepts/array_axes.html">Data and geometry conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/reconstruction_methods.html">Choosing reconstruction methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/backends.html">Choosing a backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/convergence.html">Understanding convergence</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="api.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/tomobar.html">tomobar package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/tomobar.cuda_kernels.html">tomobar.cuda_kernels package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.cuda_kernels.loader.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.cuda_kernels.loader</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/tomobar.projectors.html">tomobar.projectors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.projectors.fourier_geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.fourier_geometry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.projectors.interface.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.interface</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.projectors.operator.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.operator</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/tomobar.reconstruction.html">tomobar.reconstruction package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.direct.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.direct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.fourier_execution.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_execution</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.fourier_plan.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_plan</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.iterative.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.iterative</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.memory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.memory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.postprocess.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.postprocess</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.state.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.state</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.alignment.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.alignment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.energy.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.energy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.geometry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.options</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.postprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.postprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.preprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.preprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.regularisers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.regularisers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.visualisation.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.visualisation</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="geometry_conventions.html">Geometry and trajectory reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="projection_operators.html">Projection operator reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_conventions.html">Solver scaling and stopping reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usfft_conventions.html">USFFT numerical conventions</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developers/index.html">Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developers/installation.html">Developer installation and packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/documentation.html">Build documentation without a GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/architecture.html">Package architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/examples.html">Maintaining notebook examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/cuda_cache.html">CUDA module and kernel caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/execution.html">Execution, resources and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/numerical_methods.html">Numerical implementation notes</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/reference/bibliography.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>References</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#software-and-reconstruction-infrastructure">Software and reconstruction infrastructure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iterative-and-fourier-methods">Iterative and Fourier methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regularisation">Regularisation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-models-and-experimental-datasets">Data models and experimental datasets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry-and-alignment">Geometry and alignment</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="references">
+<span id="ref-references"></span><h1>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h1>
+<p>To cite ToMoBAR, use the conference paper <a class="reference internal" href="#ct2020" id="id1"><span>[CT2020]</span></a>. Linked titles below lead
+to the published articles through their DOI; the conference PDF is bundled
+with this documentation.</p>
+<section id="software-and-reconstruction-infrastructure">
+<h2>Software and reconstruction infrastructure<a class="headerlink" href="#software-and-reconstruction-infrastructure" title="Link to this heading">#</a></h2>
+<p>The Savu paper <a class="reference internal" href="#sx2022" id="id2"><span>[SX2022]</span></a> describes large-scale synchrotron reconstruction.
+CCPi-Regularisation-Toolkit <a class="reference internal" href="#kaz2019" id="id3"><span>[KAZ2019]</span></a> provides historical algorithm and software
+context; the current native regularisers do not require that external toolkit.</p>
+<div role="list" class="citation-list">
+<div class="citation" id="ct2020" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">CT2020</a><span class="fn-bracket">]</span></span>
+<p>D. Kazantsev and N. Wadeson (2020).
+Tomographic MOdel-BAsed Reconstruction (ToMoBAR) software for high resolution
+synchrotron X-ray tomography. <em>CT Meeting 2020</em>.
+<a class="reference download internal" download="" href="../_downloads/f3eb1b5e9f4ea2cd678ef468850ee611/Kazantsev_CT_20.pdf"><code class="xref download docutils literal notranslate"><span class="pre">Conference</span> <span class="pre">paper</span> <span class="pre">PDF</span></code></a>.</p>
+</div>
+<div class="citation" id="vanaarle2015" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>VanAarle2015<span class="fn-bracket">]</span></span>
+<p>W. van Aarle et al. (2015).
+<a class="reference external" href="https://doi.org/10.1016/j.ultramic.2015.05.002">The ASTRA Toolbox: A platform for advanced algorithm development in electron
+tomography</a>.
+<em>Ultramicroscopy</em>, 157, 35–47.</p>
+</div>
+<div class="citation" id="sx2022" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">SX2022</a><span class="fn-bracket">]</span></span>
+<p>D. Kazantsev, N. Wadeson and M. Basham (2022).
+<a class="reference external" href="https://doi.org/10.1016/j.softx.2022.101157">High performance Savu software for fast 3D model-based iterative reconstruction
+of large data at Diamond Light Source</a>.
+<em>SoftwareX</em>, 19, 101157.</p>
+</div>
+<div class="citation" id="kaz2019" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">KAZ2019</a><span class="fn-bracket">]</span></span>
+<p>D. Kazantsev, E. Pasca, M. J. Turner and P. J. Withers (2019).
+<a class="reference external" href="https://doi.org/10.1016/j.softx.2019.04.003">CCPi-Regularisation toolkit for computed tomographic image reconstruction
+with proximal splitting algorithms</a>.
+<em>SoftwareX</em>, 9, 317–323.</p>
+</div>
+<div class="citation" id="nikitin2023" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>NIKITIN2023<span class="fn-bracket">]</span></span>
+<p>V. Nikitin (2023).
+<a class="reference external" href="https://doi.org/10.1107/S1600577522010311">TomocuPy – efficient GPU-based tomographic reconstruction with asynchronous
+data processing</a>.
+<em>Journal of Synchrotron Radiation</em>, 30, 179–191.</p>
+</div>
+</div>
+</section>
+<section id="iterative-and-fourier-methods">
+<h2>Iterative and Fourier methods<a class="headerlink" href="#iterative-and-fourier-methods" title="Link to this heading">#</a></h2>
+<div role="list" class="citation-list">
+<div class="citation" id="bt2009" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>BT2009<span class="fn-bracket">]</span></span>
+<p>A. Beck and M. Teboulle (2009).
+<a class="reference external" href="https://doi.org/10.1137/080716542">A fast iterative shrinkage-thresholding algorithm for linear inverse problems</a>.
+<em>SIAM Journal on Imaging Sciences</em>, 2(1), 183–202.</p>
+</div>
+<div class="citation" id="boyd2011" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Boyd2011<span class="fn-bracket">]</span></span>
+<p>S. Boyd, N. Parikh, E. Chu, B. Peleato and J. Eckstein (2011).
+<a class="reference external" href="https://doi.org/10.1561/2200000016">Distributed optimization and statistical learning via the alternating
+direction method of multipliers</a>.
+<em>Foundations and Trends in Machine Learning</em>, 3(1), 1–122.</p>
+</div>
+<div class="citation" id="xu2016" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Xu2016<span class="fn-bracket">]</span></span>
+<p>Q. Xu et al. (2016).
+<a class="reference external" href="https://doi.org/10.1118/1.4942812">Accelerated fast iterative shrinkage thresholding algorithms for
+sparsity-regularized cone-beam CT image reconstruction</a>.
+<em>Medical Physics</em>, 43(4), 1849–1872.</p>
+</div>
+<div class="citation" id="hl1994" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>HL1994<span class="fn-bracket">]</span></span>
+<p>H. M. Hudson and R. S. Larkin (1994).
+<a class="reference external" href="https://doi.org/10.1109/42.363108">Accelerated image reconstruction using ordered subsets of projection data</a>.
+<em>IEEE Transactions on Medical Imaging</em>, 13(4), 601–609.</p>
+</div>
+<div class="citation" id="dr1993" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>DR1993<span class="fn-bracket">]</span></span>
+<p>A. Dutt and V. Rokhlin (1993).
+<a class="reference external" href="https://doi.org/10.1137/0914081">Fast Fourier transforms for nonequispaced data</a>.
+<em>SIAM Journal on Scientific Computing</em>, 14(6), 1368–1393.</p>
+</div>
+<div class="citation" id="nikitin2017" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>NIKITIN2017<span class="fn-bracket">]</span></span>
+<p>V. V. Nikitin et al. (2017).
+<a class="reference external" href="https://doi.org/10.1016/j.cageo.2017.04.013">Fast hyperbolic Radon transform represented as convolutions in log-polar
+coordinates</a>.
+<em>Computers &amp; Geosciences</em>, 105, 21–33.</p>
+</div>
+</div>
+</section>
+<section id="regularisation">
+<h2>Regularisation<a class="headerlink" href="#regularisation" title="Link to this heading">#</a></h2>
+<div role="list" class="citation-list">
+<div class="citation" id="rof1992" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>ROF1992<span class="fn-bracket">]</span></span>
+<p>L. I. Rudin, S. Osher and E. Fatemi (1992).
+<a class="reference external" href="https://doi.org/10.1016/0167-2789(92)90242-F">Nonlinear total variation based noise removal algorithms</a>.
+<em>Physica D: Nonlinear Phenomena</em>, 60(1–4), 259–268.</p>
+</div>
+<div class="citation" id="cp2011" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>CP2011<span class="fn-bracket">]</span></span>
+<p>A. Chambolle and T. Pock (2011).
+<a class="reference external" href="https://doi.org/10.1007/s10851-010-0251-1">A first-order primal-dual algorithm for convex problems with applications
+to imaging</a>.
+<em>Journal of Mathematical Imaging and Vision</em>, 40, 120–145.</p>
+</div>
+<div class="citation" id="go2009" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>GO2009<span class="fn-bracket">]</span></span>
+<p>T. Goldstein and S. Osher (2009).
+<a class="reference external" href="https://doi.org/10.1137/080725891">The split Bregman method for L1-regularized problems</a>.
+<em>SIAM Journal on Imaging Sciences</em>, 2(2), 323–343.</p>
+</div>
+<div class="citation" id="fgp2009" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>FGP2009<span class="fn-bracket">]</span></span>
+<p>A. Beck and M. Teboulle (2009).
+<a class="reference external" href="https://doi.org/10.1109/TIP.2009.2028250">Fast gradient-based algorithms for constrained total variation image
+denoising and deblurring problems</a>.
+<em>IEEE Transactions on Image Processing</em>, 18(11), 2419–2434.</p>
+</div>
+<div class="citation" id="tgv2010" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>TGV2010<span class="fn-bracket">]</span></span>
+<p>K. Bredies, K. Kunisch and T. Pock (2010).
+<a class="reference external" href="https://doi.org/10.1137/090769521">Total generalized variation</a>.
+<em>SIAM Journal on Imaging Sciences</em>, 3(3), 492–526.</p>
+</div>
+<div class="citation" id="pm1990" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>PM1990<span class="fn-bracket">]</span></span>
+<p>P. Perona and J. Malik (1990).
+<a class="reference external" href="https://doi.org/10.1109/34.56205">Scale-space and edge detection using anisotropic diffusion</a>.
+<em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 12(7), 629–639.</p>
+</div>
+</div>
+</section>
+<section id="data-models-and-experimental-datasets">
+<h2>Data models and experimental datasets<a class="headerlink" href="#data-models-and-experimental-datasets" title="Link to this heading">#</a></h2>
+<p>The robust Student’s t model <a class="reference internal" href="#kaz1-2017" id="id4"><span>[KAZ1_2017]</span></a> and Group-Huber ring-correction work
+<a class="reference internal" href="#pm2015" id="id5"><span>[PM2015]</span></a> are historical background, rather than selectable fidelity options
+in the current API.</p>
+<div role="list" class="citation-list">
+<div class="citation" id="hoa2017" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>HOA2017<span class="fn-bracket">]</span></span>
+<p>H. O. Aggrawal, M. S. Andersen, S. Rose and E. Y. Sidky (2018).
+<a class="reference external" href="https://doi.org/10.1109/TCI.2017.2723246">A convex reconstruction model for X-ray tomographic imaging with uncertain
+flat-fields</a>.
+<em>IEEE Transactions on Computational Imaging</em>, 4(1), 17–31.
+First published online in 2017.</p>
+</div>
+<div class="citation" id="pm2015" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">PM2015</a><span class="fn-bracket">]</span></span>
+<p>P. Paleo and A. Mirone (2015).
+<a class="reference external" href="https://doi.org/10.1107/S1600577515010176">Ring artifacts correction in compressed sensing tomographic reconstruction</a>.
+<em>Journal of Synchrotron Radiation</em>, 22(5), 1268–1278.</p>
+</div>
+<div class="citation" id="kaz1-2017" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">KAZ1_2017</a><span class="fn-bracket">]</span></span>
+<p>D. Kazantsev et al. (2017).
+<a class="reference external" href="https://doi.org/10.1109/TCI.2017.2694607">A novel tomographic reconstruction method based on the robust Student’s t
+function for suppressing data outliers</a>.
+<em>IEEE Transactions on Computational Imaging</em>, 3(4), 682–693.</p>
+</div>
+<div class="citation" id="guo2018" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>GUO2018<span class="fn-bracket">]</span></span>
+<p>E. Guo et al. (2018).
+<a class="reference external" href="https://doi.org/10.1016/j.actamat.2018.04.023">The influence of nanoparticles on dendritic grain growth in Mg alloys</a>.
+<em>Acta Materialia</em>.</p>
+</div>
+<div class="citation" id="kaz2017" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>KAZ2017<span class="fn-bracket">]</span></span>
+<p>D. Kazantsev et al. (2017).
+<a class="reference external" href="https://doi.org/10.1088/1361-6501/aa7fa8">Model-based iterative reconstruction using higher-order regularization of
+dynamic synchrotron data</a>.
+<em>Measurement Science and Technology</em>, 28(9), 094004.</p>
+</div>
+</div>
+</section>
+<section id="geometry-and-alignment">
+<h2>Geometry and alignment<a class="headerlink" href="#geometry-and-alignment" title="Link to this heading">#</a></h2>
+<div role="list" class="citation-list">
+<div class="citation" id="nikitin2024" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>NIKITIN2024<span class="fn-bracket">]</span></span>
+<p>V. Nikitin et al. (2024).
+<a class="reference external" href="https://doi.org/10.1107/S1600577524002923">Laminography as a tool for imaging large-size samples with high resolution</a>.
+<em>Journal of Synchrotron Radiation</em>, 31, 851–866.</p>
+</div>
+<div class="citation" id="helfen2007" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>HELFEN2007<span class="fn-bracket">]</span></span>
+<p>L. Helfen et al. (2007).
+<a class="reference external" href="https://doi.org/10.1002/pssa.200775676">Synchrotron-radiation computed laminography for high-resolution
+three-dimensional imaging of flat devices</a>.
+<em>Physica Status Solidi (a)</em>, 204, 2760–2765.</p>
+</div>
+<div class="citation" id="gursoy2017" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>GURSOY2017<span class="fn-bracket">]</span></span>
+<p>D. Gürsoy et al. (2017).
+<a class="reference external" href="https://doi.org/10.1038/s41598-017-12141-9">Rapid alignment of nanotomography data using joint iterative reconstruction
+and reprojection</a>.
+<em>Scientific Reports</em>, 7, 11818.</p>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="usfft_conventions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">USFFT numerical conventions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../developers/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Development</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#software-and-reconstruction-infrastructure">Software and reconstruction infrastructure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iterative-and-fourier-methods">Iterative and Fourier methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regularisation">Regularisation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-models-and-experimental-datasets">Data models and experimental datasets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry-and-alignment">Geometry and alignment</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Daniil Kazantsev
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Diamond Light Source and Manchester University, UK.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 09, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

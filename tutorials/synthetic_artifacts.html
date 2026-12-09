@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Noise and artefact correction &#8212; ToMoBAR documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/general.css?v=1e777575" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=0bb0ca62"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/synthetic_artifacts';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/tomobar_icon_v3.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Regularised reconstruction with FISTA and ADMM" href="regularised_reconstruction.html" />
+    <link rel="prev" title="Reconstruct a synthetic 3D sample" href="synthetic_3d.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.4.0.1" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tomobar_logo_v3_light.png" class="logo__image only-light" alt="ToMoBAR documentation - Home"/>
+    <img src="../_static/tomobar_logo_v3_dark.png" class="logo__image only-dark pst-js-only" alt="ToMoBAR documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/overview.html">What ToMoBAR does</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/installation.html">Installation Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/alternative_installation.html">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/troubleshooting.html">Installation troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/requirements.html">Requirements and optional tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/first_reconstruction.html">Your first reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../howto/migration.html">Upgrade from an older version</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Tutorial notebooks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="geometry.html">Geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="geometry_visualisation.html">Visualise tomography and laminography geometry</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="synthetic_data.html">Synthetic data</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="synthetic_3d.html">Reconstruct a synthetic 3D sample</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Noise and artefact correction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="regularised_reconstruction.html">Regularised reconstruction with FISTA and ADMM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="synthetic_laminography.html">Reconstruct synthetic laminography projections</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="experimental_data.html">Experimental data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="experimental_dendrites.html">Experimental dendrite tomography</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/data_geometry.html">Data and geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/prepare_projections.html">Prepare and normalise projections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_geometry.html">Configure acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/visualise_geometry.html">Visualise acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/detector_corrections.html">Correct detector shifts and centre of rotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/padding_cropping.html">Configure detector padding and output cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/experimental_data.html">Use experimental datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/reconstruction.html">Reconstruction and regularisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/direct_reconstruction.html">Reconstruct with FBP and Fourier inversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/iterative_reconstruction.html">Reconstruct with iterative methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_solvers.html">Configure iterative solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/regularisation.html">Configure regularised reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/ordered_subsets.html">Configure ordered subsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/usfft_reconstruction.html">Reconstruct with the USFFT backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/gpu_execution.html">Select a GPU and release resources</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/monitoring_alignment.html">Monitoring, continuation and alignment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/monitor_energy.html">Monitor reconstruction energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/continue_solver.html">Continue a solver in batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/update_geometry.html">Update geometry between reconstruction calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/align_projections.html">Align projections by reprojection</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../concepts/array_axes.html">Data and geometry conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/reconstruction_methods.html">Choosing reconstruction methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/backends.html">Choosing a backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/convergence.html">Understanding convergence</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/api.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/tomobar.html">tomobar package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/tomobar.cuda_kernels.html">tomobar.cuda_kernels package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.cuda_kernels.loader.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.cuda_kernels.loader</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/tomobar.projectors.html">tomobar.projectors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.projectors.fourier_geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.fourier_geometry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.projectors.interface.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.interface</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.projectors.operator.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.operator</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/tomobar.reconstruction.html">tomobar.reconstruction package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.direct.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.direct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.fourier_execution.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_execution</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.fourier_plan.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_plan</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.iterative.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.iterative</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.memory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.memory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.postprocess.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.postprocess</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.state.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.state</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.alignment.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.alignment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.energy.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.energy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.geometry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.options</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.postprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.postprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.preprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.preprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.regularisers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.regularisers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.visualisation.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.visualisation</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/geometry_conventions.html">Geometry and trajectory reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/projection_operators.html">Projection operator reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/solver_conventions.html">Solver scaling and stopping reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/usfft_conventions.html">USFFT numerical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bibliography.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developers/index.html">Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developers/installation.html">Developer installation and packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/documentation.html">Build documentation without a GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/architecture.html">Package architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/examples.html">Maintaining notebook examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/cuda_cache.html">CUDA module and kernel caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/execution.html">Execution, resources and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/numerical_methods.html">Numerical implementation notes</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/tutorials/synthetic_artifacts.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Noise and artefact correction</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#1.-Generate-analytical-projections">1. Generate analytical projections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#2.-Simulate-raw-counts-and-calibration-errors">2. Simulate raw counts and calibration errors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#3.-Reconstruct-with-FBP-and-TV-regularised-FISTA">3. Reconstruct with FBP and TV-regularised FISTA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#4.-Inspect-noise,-rings-and-smooth-features">4. Inspect noise, rings and smooth features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Next-steps">Next steps</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="Noise-and-artefact-correction">
+<h1>Noise and artefact correction<a class="headerlink" href="#Noise-and-artefact-correction" title="Link to this heading">#</a></h1>
+<p>Generate an analytical TomoPhantom sample, simulate transmission counts and flat fields, normalise them, and compare FBP, PWLS-TV and SWLS-TV. This replaces the historical synthetic walkthrough with current code and newly executed figures.</p>
+<p>Requires the <a class="reference internal" href="../getting_started/installation.html"><span class="doc">ToMoBAR CUDA environment</span></a>, Matplotlib and <strong>TomoPhantom</strong>. Install TomoPhantom following its <a class="reference external" href="https://dkazanc.github.io/TomoPhantom/howto/installation.html">installation guide</a> in the same environment. No data downloads are needed. Start with <a class="reference internal" href="regularised_reconstruction.html"><span class="doc">regularised reconstruction</span></a> for the simpler LS-TV comparison.</p>
+<p>We retain model 16 from the original walkthrough, at size 64 instead of 256. The NumPy count simulator below makes the noise and calibration errors explicit and reproducible. It replaces the older flat-field simulator; retired wavelet and Group-Huber options are not used.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">version</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cupy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tomobar</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tomophantom</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomophantom</span><span class="w"> </span><span class="kn">import</span> <span class="n">TomoP3D</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel3DGeometry</span><span class="p">,</span> <span class="n">Volume3DGeometry</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataFidelity</span><span class="p">,</span> <span class="n">Regularisation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">normaliser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.reconstruction.direct</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectReconstructor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.reconstruction.iterative</span><span class="w"> </span><span class="kn">import</span> <span class="n">IterativeReconstructor</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Executed (UTC):"</span><span class="p">,</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(</span><span class="n">timespec</span><span class="o">=</span><span class="s2">"seconds"</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">package</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tomobar"</span><span class="p">,</span> <span class="s2">"numpy"</span><span class="p">,</span> <span class="s2">"cupy"</span><span class="p">,</span> <span class="s2">"astra-toolbox"</span><span class="p">,</span> <span class="s2">"matplotlib"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">package</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">version</span><span class="p">(</span><span class="n">package</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">source_root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tomobar</span><span class="o">.</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">source_root</span> <span class="o">/</span> <span class="s2">".git"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="s2">"Checkout revision:"</span><span class="p">,</span>
+        <span class="n">subprocess</span><span class="o">.</span><span class="n">check_output</span><span class="p">(</span>
+            <span class="p">[</span><span class="s2">"git"</span><span class="p">,</span> <span class="s2">"-C"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">source_root</span><span class="p">),</span> <span class="s2">"rev-parse"</span><span class="p">,</span> <span class="s2">"--short"</span><span class="p">,</span> <span class="s2">"HEAD"</span><span class="p">],</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span>
+        <span class="s2">"(local edits may be present)"</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="n">device_index</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">name</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">getDeviceProperties</span><span class="p">(</span><span class="n">device_index</span><span class="p">)[</span><span class="s2">"name"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"GPU:"</span><span class="p">,</span> <span class="n">name</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)</span> <span class="k">else</span> <span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CUDA runtime:"</span><span class="p">,</span> <span class="n">cp</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">runtimeGetVersion</span><span class="p">())</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"TomoPhantom:"</span><span class="p">,</span> <span class="n">version</span><span class="p">(</span><span class="s2">"tomophantom"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Executed (UTC): 2026-11-18T22:16:03+00:00
+tomobar: 2026.4.0.0
+numpy: 2.4.6
+cupy: 14.2.0
+astra-toolbox: 2.5.0
+matplotlib: 3.11.1
+Checkout revision: d170474 (local edits may be present)
+GPU: NVIDIA GeForce RTX 4060
+CUDA runtime: 13020
+TomoPhantom: 3.1.5.post0+git.fe04194d.dirty
+</pre></div></div>
+</div>
+<section id="1.-Generate-analytical-projections">
+<h2>1. Generate analytical projections<a class="headerlink" href="#1.-Generate-analytical-projections" title="Link to this heading">#</a></h2>
+<p>Model 16 contains both sharp and smooth structures. Its phantom is in <code class="docutils literal notranslate"><span class="pre">(z,</span> <span class="pre">y,</span> <span class="pre">x)</span></code> order and <code class="docutils literal notranslate"><span class="pre">ModelSino</span></code> returns <code class="docutils literal notranslate"><span class="pre">(detY,</span> <span class="pre">angles,</span> <span class="pre">detX)</span></code>. TomoPhantom takes angles in degrees; ToMoBAR takes radians. A common attenuation factor is applied to the phantom and its line integrals before simulating counts.</p>
+<p>Analytical projection data are independent of the discrete ASTRA forward projector. Finite sampling and discretisation therefore contribute to reconstruction error, even before noise is added.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">view_count</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">100</span>
+<span class="n">attenuation_scale</span> <span class="o">=</span> <span class="mf">0.02</span>
+<span class="n">library</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tomophantom</span><span class="o">.</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"phantomlib"</span> <span class="o">/</span> <span class="s2">"Phantom3DLibrary.dat"</span>
+<span class="n">angles_deg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="n">view_count</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">angles_rad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">angles_deg</span><span class="p">)</span>
+<span class="n">detector_width</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">size</span><span class="p">))</span>
+<span class="n">phantom</span> <span class="o">=</span> <span class="n">attenuation_scale</span> <span class="o">*</span> <span class="n">TomoP3D</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">library</span><span class="p">))</span>
+<span class="n">clean</span> <span class="o">=</span> <span class="n">attenuation_scale</span> <span class="o">*</span> <span class="n">TomoP3D</span><span class="o">.</span><span class="n">ModelSino</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">detector_width</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">angles_deg</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">library</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">phantom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">phantom</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">clean</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">scan</span> <span class="o">=</span> <span class="n">Parallel3DGeometry</span><span class="o">.</span><span class="n">tomography</span><span class="p">(</span>
+    <span class="n">angles</span><span class="o">=</span><span class="n">angles_rad</span><span class="p">,</span> <span class="n">detector_shape</span><span class="o">=</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">detector_width</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">Volume3DGeometry</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="n">phantom</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Phantom shape:"</span><span class="p">,</span> <span class="n">phantom</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Projection shape (detY, angles, detX):"</span><span class="p">,</span> <span class="n">clean</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Peak line integral: </span><span class="si">{</span><span class="n">clean</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Phantom shape: (64, 64, 64)
+Projection shape (detY, angles, detX): (64, 100, 91)
+Peak line integral: 1.1518
+</pre></div></div>
+</div>
+</section>
+<section id="2.-Simulate-raw-counts-and-calibration-errors">
+<h2>2. Simulate raw counts and calibration errors<a class="headerlink" href="#2.-Simulate-raw-counts-and-calibration-errors" title="Link to this heading">#</a></h2>
+<p>The incident flat field varies smoothly across the detector. Raw measurements contain Poisson noise and a dark offset. Three detector columns have a fixed gain error <strong>absent from the calibration flats</strong>, producing full-angle stripes after normalisation. The defect is intentionally simple so SWLS can be inspected; real detector errors may vary with angle and time.</p>
+<p>The count level is 15,000, as in the original example. We generate 20 calibration flats and 20 darks. The negative logarithm restores line integrals directly; no phantom-dependent rescaling is applied after reconstruction.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">incident_counts</span><span class="p">,</span> <span class="n">dark_offset</span><span class="p">,</span> <span class="n">calibration_frames</span> <span class="o">=</span> <span class="mi">15000</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">20</span>
+<span class="n">columns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">detector_width</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">incident</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span>
+    <span class="n">incident_counts</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.85</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">columns</span><span class="p">)),</span> <span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">detector_width</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">gain</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">size</span><span class="p">,</span> <span class="n">detector_width</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">response</span> <span class="ow">in</span> <span class="p">(</span>
+    <span class="p">(</span><span class="n">detector_width</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">16</span><span class="p">,</span> <span class="mf">0.92</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">detector_width</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">8</span><span class="p">,</span> <span class="mf">1.08</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">detector_width</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">20</span><span class="p">,</span> <span class="mf">0.94</span><span class="p">),</span>
+<span class="p">):</span>
+    <span class="n">gain</span><span class="p">[:,</span> <span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">response</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span>
+    <span class="n">incident</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*</span> <span class="n">gain</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">clean</span><span class="p">)</span> <span class="o">+</span> <span class="n">dark_offset</span>
+<span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">flats</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span>
+        <span class="n">incident</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">+</span> <span class="n">dark_offset</span><span class="p">,</span> <span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">calibration_frames</span><span class="p">,</span> <span class="n">detector_width</span><span class="p">)</span>
+    <span class="p">)</span>
+<span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">darks</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span><span class="n">dark_offset</span><span class="p">,</span> <span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">calibration_frames</span><span class="p">,</span> <span class="n">detector_width</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">float32</span>
+<span class="p">)</span>
+<span class="n">projections</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+    <span class="n">normaliser</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">flats</span><span class="p">,</span> <span class="n">darks</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">projections</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+
+<span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">image</span><span class="p">,</span> <span class="n">title</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+    <span class="n">axes</span><span class="p">,</span>
+    <span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">size</span> <span class="o">//</span> <span class="mi">2</span><span class="p">],</span> <span class="n">flats</span><span class="p">[</span><span class="n">size</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:],</span> <span class="n">projections</span><span class="p">[</span><span class="n">size</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">"Raw central-row sinogram"</span><span class="p">,</span> <span class="s2">"Mean calibration flat"</span><span class="p">,</span> <span class="s2">"Normalised sinogram"</span><span class="p">),</span>
+<span class="p">):</span>
+    <span class="n">axis</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
+    <span class="n">axis</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+    <span class="n">axis</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Detector column"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"View index"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"View index"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/tutorials_synthetic_artifacts_5_0.png" src="../_images/tutorials_synthetic_artifacts_5_0.png" />
+</div>
+</div>
+</section>
+<section id="3.-Reconstruct-with-FBP-and-TV-regularised-FISTA">
+<h2>3. Reconstruct with FBP and TV-regularised FISTA<a class="headerlink" href="#3.-Reconstruct-with-FBP-and-TV-regularised-FISTA" title="Link to this heading">#</a></h2>
+<p>PWLS uses raw counts as approximate inverse-variance weights. The solver normalises these weights by their maximum. SWLS adds a stripe correction controlled by <code class="docutils literal notranslate"><span class="pre">beta_swls</span></code>; it can reduce full-angle stripes but is not a general correction for every ring artefact.</p>
+<p>Both iterative runs use the same PD-TV strength and 30 outer iterations with four interleaved subsets. Each outer iteration visits every subset. These are illustrative settings, not guaranteed optimal parameters. TV favours piecewise-constant regions and can smooth the model’s Gaussian structures. The original strength values are not reused because the current solver scaling and data size differ.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">images</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">with</span> <span class="n">DirectReconstructor</span><span class="p">(</span>
+    <span class="n">projection_geometry</span><span class="o">=</span><span class="n">scan</span><span class="p">,</span> <span class="n">volume_geometry</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">device_index</span><span class="o">=</span><span class="n">device_index</span>
+<span class="p">)</span> <span class="k">as</span> <span class="n">rec</span><span class="p">:</span>
+    <span class="n">images</span><span class="p">[</span><span class="s2">"FBP"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">asnumpy</span><span class="p">(</span>
+        <span class="n">rec</span><span class="o">.</span><span class="n">FBP</span><span class="p">(</span><span class="n">projections</span><span class="p">,</span> <span class="n">filter_type</span><span class="o">=</span><span class="s2">"RAM-LAK"</span><span class="p">,</span> <span class="n">recon_mask_radius</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="p">)</span>
+
+<span class="k">with</span> <span class="n">IterativeReconstructor</span><span class="p">(</span>
+    <span class="n">projection_geometry</span><span class="o">=</span><span class="n">scan</span><span class="p">,</span>
+    <span class="n">volume_geometry</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">num_subsets</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">device_index</span><span class="o">=</span><span class="n">device_index</span><span class="p">,</span>
+<span class="p">)</span> <span class="k">as</span> <span class="n">rec</span><span class="p">:</span>
+    <span class="n">lipschitz</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">powermethod</span><span class="p">()</span>
+    <span class="n">tv</span> <span class="o">=</span> <span class="n">Regularisation</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"PD_TV"</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"PWLS"</span><span class="p">,</span> <span class="s2">"SWLS"</span><span class="p">):</span>
+        <span class="n">images</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">-TV"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">asnumpy</span><span class="p">(</span>
+            <span class="n">rec</span><span class="o">.</span><span class="n">FISTA</span><span class="p">(</span>
+                <span class="n">projections</span><span class="p">,</span>
+                <span class="n">fidelity</span><span class="o">=</span><span class="n">DataFidelity</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">beta_swls</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span>
+                <span class="n">weights</span><span class="o">=</span><span class="n">raw</span><span class="p">,</span>
+                <span class="n">regularisation</span><span class="o">=</span><span class="n">tv</span><span class="p">,</span>
+                <span class="n">iterations</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+                <span class="n">lipschitz_constant</span><span class="o">=</span><span class="n">lipschitz</span><span class="p">,</span>
+                <span class="n">nonnegativity</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">recon_mask_radius</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">image</span> <span class="ow">in</span> <span class="n">images</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2"> full-volume RMSE: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">image</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">phantom</span><span class="p">)</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+FBP        full-volume RMSE: 0.00226
+PWLS-TV    full-volume RMSE: 0.00215
+SWLS-TV    full-volume RMSE: 0.00174
+</pre></div></div>
+</div>
+</section>
+<section id="4.-Inspect-noise,-rings-and-smooth-features">
+<h2>4. Inspect noise, rings and smooth features<a class="headerlink" href="#4.-Inspect-noise,-rings-and-smooth-features" title="Link to this heading">#</a></h2>
+<p>The upper row shares an intensity range; the lower row shares an absolute-error range. Compare rings around the sample centre, noise in uniform regions and the smooth structures. RMSE uses the full unmasked volume and includes analytical/discrete-projector differences. A single scalar does not describe every artefact.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">comparison</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Known sample"</span><span class="p">:</span> <span class="n">phantom</span><span class="p">,</span> <span class="o">**</span><span class="n">images</span><span class="p">}</span>
+<span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">image</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">comparison</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span>
+        <span class="n">image</span><span class="p">[</span><span class="n">size</span> <span class="o">//</span> <span class="mi">2</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">phantom</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span>
+    <span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+    <span class="n">errors</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">image</span> <span class="o">-</span> <span class="n">phantom</span><span class="p">)[</span><span class="n">size</span> <span class="o">//</span> <span class="mi">2</span><span class="p">],</span>
+        <span class="n">cmap</span><span class="o">=</span><span class="s2">"magma"</span><span class="p">,</span>
+        <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">vmax</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+        <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">[:,</span> <span class="n">column</span><span class="p">]:</span>
+        <span class="n">axis</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<span class="n">figure</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">errors</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:],</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Absolute error"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/tutorials_synthetic_artifacts_9_0.png" src="../_images/tutorials_synthetic_artifacts_9_0.png" />
+</div>
+</div>
+</section>
+<section id="Next-steps">
+<h2>Next steps<a class="headerlink" href="#Next-steps" title="Link to this heading">#</a></h2>
+<p>Change the gain error, photon count, TV strength or SWLS parameter and rerun the comparison. Partial-angle stripes need a richer model than the fixed detector errors simulated here.</p>
+<p>Continue with <a class="reference internal" href="experimental_dendrites.html"><span class="doc">experimental dendrite tomography</span></a>, or consult <a class="reference internal" href="../howto/prepare_projections.html"><span class="doc">data preparation</span></a>, <a class="reference internal" href="../howto/regularisation.html"><span class="doc">regularisation</span></a> and <a class="reference internal" href="../howto/configure_solvers.html"><span class="doc">solver settings</span></a>. The larger standalone source example remains <code class="docutils literal notranslate"><span class="pre">demos/synthetic/tomophantom_3d_artifacts.py</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="synthetic_3d.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Reconstruct a synthetic 3D sample</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="regularised_reconstruction.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Regularised reconstruction with FISTA and ADMM</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#1.-Generate-analytical-projections">1. Generate analytical projections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#2.-Simulate-raw-counts-and-calibration-errors">2. Simulate raw counts and calibration errors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#3.-Reconstruct-with-FBP-and-TV-regularised-FISTA">3. Reconstruct with FBP and TV-regularised FISTA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#4.-Inspect-noise,-rings-and-smooth-features">4. Inspect noise, rings and smooth features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Next-steps">Next steps</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Daniil Kazantsev
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Diamond Light Source and Manchester University, UK.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 09, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

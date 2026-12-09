@@ -1,0 +1,916 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Package architecture &#8212; ToMoBAR documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/general.css?v=1e777575" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=0bb0ca62"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developers/architecture';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/tomobar_icon_v3.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Maintaining notebook examples" href="examples.html" />
+    <link rel="prev" title="Build documentation without a GPU" href="documentation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.4.0.1" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tomobar_logo_v3_light.png" class="logo__image only-light" alt="ToMoBAR documentation - Home"/>
+    <img src="../_static/tomobar_logo_v3_dark.png" class="logo__image only-dark pst-js-only" alt="ToMoBAR documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/overview.html">What ToMoBAR does</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/installation.html">Installation Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/alternative_installation.html">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/troubleshooting.html">Installation troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/requirements.html">Requirements and optional tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/first_reconstruction.html">Your first reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../howto/migration.html">Upgrade from an older version</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Tutorial notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/geometry.html">Geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/geometry_visualisation.html">Visualise tomography and laminography geometry</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/synthetic_data.html">Synthetic data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_3d.html">Reconstruct a synthetic 3D sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_artifacts.html">Noise and artefact correction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/regularised_reconstruction.html">Regularised reconstruction with FISTA and ADMM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_laminography.html">Reconstruct synthetic laminography projections</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/experimental_data.html">Experimental data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/experimental_dendrites.html">Experimental dendrite tomography</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/data_geometry.html">Data and geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/prepare_projections.html">Prepare and normalise projections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_geometry.html">Configure acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/visualise_geometry.html">Visualise acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/detector_corrections.html">Correct detector shifts and centre of rotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/padding_cropping.html">Configure detector padding and output cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/experimental_data.html">Use experimental datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/reconstruction.html">Reconstruction and regularisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/direct_reconstruction.html">Reconstruct with FBP and Fourier inversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/iterative_reconstruction.html">Reconstruct with iterative methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_solvers.html">Configure iterative solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/regularisation.html">Configure regularised reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/ordered_subsets.html">Configure ordered subsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/usfft_reconstruction.html">Reconstruct with the USFFT backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/gpu_execution.html">Select a GPU and release resources</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/monitoring_alignment.html">Monitoring, continuation and alignment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/monitor_energy.html">Monitor reconstruction energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/continue_solver.html">Continue a solver in batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/update_geometry.html">Update geometry between reconstruction calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/align_projections.html">Align projections by reprojection</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../concepts/array_axes.html">Data and geometry conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/reconstruction_methods.html">Choosing reconstruction methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/backends.html">Choosing a backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/convergence.html">Understanding convergence</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/api.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/tomobar.html">tomobar package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/tomobar.cuda_kernels.html">tomobar.cuda_kernels package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.cuda_kernels.loader.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.cuda_kernels.loader</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/tomobar.projectors.html">tomobar.projectors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.projectors.fourier_geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.fourier_geometry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.projectors.interface.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.interface</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.projectors.operator.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.operator</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/tomobar.reconstruction.html">tomobar.reconstruction package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.direct.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.direct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.fourier_execution.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_execution</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.fourier_plan.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_plan</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.iterative.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.iterative</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.memory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.memory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.postprocess.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.postprocess</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/tomobar.reconstruction.state.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.state</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.alignment.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.alignment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.energy.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.energy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.geometry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.options</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.postprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.postprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.preprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.preprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.regularisers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.regularisers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/tomobar.visualisation.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.visualisation</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/geometry_conventions.html">Geometry and trajectory reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/projection_operators.html">Projection operator reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/solver_conventions.html">Solver scaling and stopping reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/usfft_conventions.html">USFFT numerical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bibliography.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Development</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="installation.html">Developer installation and packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation.html">Build documentation without a GPU</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Package architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html">Maintaining notebook examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cuda_cache.html">CUDA module and kernel caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="execution.html">Execution, resources and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="numerical_methods.html">Numerical implementation notes</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/developers/architecture.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Package architecture</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-api-and-implementation-ownership">Public API and implementation ownership</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dependency-direction">Dependency direction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cpu-safe-imports-and-gpu-execution">CPU-safe imports and GPU execution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enforcing-the-architecture">Enforcing the architecture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-quality-conventions">Code quality conventions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#packaging-metadata-and-coverage">Packaging metadata and coverage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static-typing">Static typing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#security-analysis">Security analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regulariser-tests">Regulariser tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solver-tests">Solver tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#refactoring-release-checks">Refactoring release checks</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="package-architecture">
+<h1>Package architecture<a class="headerlink" href="#package-architecture" title="Link to this heading">#</a></h1>
+<section id="public-api-and-implementation-ownership">
+<h2>Public API and implementation ownership<a class="headerlink" href="#public-api-and-implementation-ownership" title="Link to this heading">#</a></h2>
+<p>Application imports use the defining modules directly:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel3DGeometry</span><span class="p">,</span> <span class="n">Volume3DGeometry</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">Regularisation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.projectors.operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectionOperator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.reconstruction.direct</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectReconstructor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.reconstruction.iterative</span><span class="w"> </span><span class="kn">import</span> <span class="n">IterativeReconstructor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.reconstruction.state</span><span class="w"> </span><span class="kn">import</span> <span class="n">SolverState</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">preprocessing</span></code>, <code class="docutils literal notranslate"><span class="pre">postprocessing</span></code>, <code class="docutils literal notranslate"><span class="pre">alignment</span></code>, <code class="docutils literal notranslate"><span class="pre">energy</span></code>,
+<code class="docutils literal notranslate"><span class="pre">regularisers</span></code> and <code class="docutils literal notranslate"><span class="pre">visualisation</span></code> provide their respective application
+functions. Historical import shims are not provided. When moving a definition,
+update its callers, demos, tests, API pages and known workspace consumers.</p>
+<p>Responsibilities are grouped as follows:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Location</p></th>
+<th class="head"><p>Responsibility</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geometry.py</span></code>, <code class="docutils literal notranslate"><span class="pre">options.py</span></code>, <code class="docutils literal notranslate"><span class="pre">_validation.py</span></code></p></td>
+<td><p>Geometry, immutable settings and shared scalar validation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">projectors/operator.py</span></code>, <code class="docutils literal notranslate"><span class="pre">projectors/interface.py</span></code></p></td>
+<td><p>The shared operator, backend contract and lazy backend construction.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">projectors/_astra/</span></code>, <code class="docutils literal notranslate"><span class="pre">projectors/_usfft/</span></code></p></td>
+<td><p>Private backend implementations; USFFT separates geometry adaptation
+from numerical execution.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reconstruction/</span></code></p></td>
+<td><p>Direct and iterative orchestration, geometry ownership, analytical
+Fourier planning/execution and the public continuation-state class.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_solvers/</span></code></p></td>
+<td><p>Continuation execution, restarts, history recording, numerical steps,
+method options and retained work buffers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">_regularisers/</span></code>, <code class="docutils literal notranslate"><span class="pre">_filters/</span></code>, <code class="docutils literal notranslate"><span class="pre">_arrays/</span></code></p></td>
+<td><p>Private numerical implementations and shared array handling.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cuda_kernels/loader.py</span></code> and adjacent <code class="docutils literal notranslate"><span class="pre">.cu</span></code> files</p></td>
+<td><p>CUDA compilation, kernel lookup and process-local caches, with bundled
+numerical sources.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="dependency-direction">
+<h2>Dependency direction<a class="headerlink" href="#dependency-direction" title="Link to this heading">#</a></h2>
+<p>Reconstruction orchestrates the shared projection operator and the private
+solver engine. Projector backends implement the operator contract and must not
+import reconstruction classes or solvers. Solver algorithms use the shared
+operator through their reconstruction context; they must not import ASTRA,
+USFFT implementations or reconstruction orchestration modules. They may import
+<code class="docutils literal notranslate"><span class="pre">reconstruction.state</span></code> for the public state type.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SolverState</span></code> owns the inspection interface and retained references. Its
+properties expose read-only metadata and shallow inspection views. It imports
+CPU-safe work types, but never the continuation engine or numerical solver
+steps. The engine in <code class="docutils literal notranslate"><span class="pre">_solvers/state.py</span></code> constructs states, updates counters,
+rebuilds geometry-dependent work and records histories. This direction avoids a
+state/engine import cycle. Construct states through <code class="docutils literal notranslate"><span class="pre">initialise_solver()</span></code>;
+live states and GPU resources are not portable checkpoints.</p>
+<p>Input ownership is established during preparation. <code class="docutils literal notranslate"><span class="pre">prepare_array()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">prepare_projection()</span></code> accept <code class="docutils literal notranslate"><span class="pre">own=True</span></code> to guarantee storage independent of
+the supplied array. Upload, dtype conversion, packing and padding allocations
+are reused; axis views and compatible borrowed arrays are copied when needed.
+The solver host’s <code class="docutils literal notranslate"><span class="pre">_prepare_inputs()</span></code> returns owned projections and weights,
+and <code class="docutils literal notranslate"><span class="pre">_initial_volume()</span></code> returns an owned image. The continuation engine adopts
+these arrays directly. Weights are normalised in place only after preparation
+has established ownership. Default preparation for projection-only consumers
+continues to reuse suitable caller storage.</p>
+<p>Proximal dispatch in <code class="docutils literal notranslate"><span class="pre">_regularisers/proximal.py</span></code> receives an image,
+regularisation settings and an explicit device index. It does not receive a
+reconstructor. Public standalone regulariser functions remain in
+<code class="docutils literal notranslate"><span class="pre">regularisers.py</span></code>.</p>
+</section>
+<section id="cpu-safe-imports-and-gpu-execution">
+<h2>CPU-safe imports and GPU execution<a class="headerlink" href="#cpu-safe-imports-and-gpu-execution" title="Link to this heading">#</a></h2>
+<p>Geometry, options, scalar validation, analytical Fourier planning and the
+public state must work without attempting to import ASTRA, CuPy or CuPyX.
+The <code class="docutils literal notranslate"><span class="pre">tomobar</span></code>, <code class="docutils literal notranslate"><span class="pre">reconstruction</span></code>, <code class="docutils literal notranslate"><span class="pre">projectors</span></code> and <code class="docutils literal notranslate"><span class="pre">cuda_kernels</span></code> package
+initializers stay lightweight. Import numerical execution modules explicitly
+when their dependencies are needed. USFFT geometry adaptation and backend
+selection retain lazy numerical-resource construction.</p>
+<p>USFFT view plans own angles, phases and optional tiled-scatter metadata.
+<code class="docutils literal notranslate"><span class="pre">projectors/_usfft/scatter.py</span></code> builds a slice-independent bin ordering only
+on the first eligible backprojection for a view selection. Widths at least 256
+with radius-five/seven Gaussians use 32-by-32 shared-memory tiles and
+bounded 512-sample chunks; smaller grids and other radii keep global scatter.
+The bin ordering is reused when slice count changes. Closing or replacing the
+numerical backend releases every full/subset plan. Bin construction synchronises
+once to transfer bin counts; warm scatter allocates no array storage.
+Forward and transpose retain identical interpolation weights, periodic wrapping,
+phases, units and masks. CUDA atomic accumulation order may differ between runs.</p>
+<p>Backprojection’s final CUDA kernel scales and deconvolves only the real central
+crop into the caller’s output; it does not scale the full complex FFT slab.
+The low-level numerical backend accepts an explicit interpolation target,
+defaulting to <code class="docutils literal notranslate"><span class="pre">1e-4</span></code> (radius five). Explicit <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> selects radius seven.
+Both gather and scatter use the selected target with matching deconvolution.
+Public reconstruction/operator factories use this default target. Adjointness
+and approximation accuracy are distinct: validate both against independent
+references when changing the target, rather than relaxing transpose checks.</p>
+<p>Import CUDA utilities from their defining module:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">tomobar.cuda_kernels.loader</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">load_cuda_module</span><span class="p">,</span> <span class="n">get_cuda_kernel</span><span class="p">,</span> <span class="n">clear_cuda_cache</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The loader may import CuPy, but importing it must not query a device, compile a
+module or allocate CUDA storage. Loading and kernel lookup happen on demand.
+CUDA sources remain alongside <code class="docutils literal notranslate"><span class="pre">loader.py</span></code> so package resources and compiler
+diagnostics retain their existing locations. Explicit cache cleanup releases
+loader caches, rather than live arrays or unrelated CuPy caches.</p>
+</section>
+<section id="enforcing-the-architecture">
+<h2>Enforcing the architecture<a class="headerlink" href="#enforcing-the-architecture" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tests/core/test_architecture.py</span></code> checks dependency rules, including absolute,
+relative and from-package imports. A fresh Python process blocks GPU-library
+imports while loading metadata and building a Fourier plan; it also verifies
+that importing the public state does not load the execution engine.
+<code class="docutils literal notranslate"><span class="pre">tests/core/test_package_layout.py</span></code> checks canonical imports, removed paths and
+class metadata. <code class="docutils literal notranslate"><span class="pre">tests/core/test_cuda_cache.py</span></code> covers lazy CUDA loading,
+cache identity/invalidation and device isolation.</p>
+<p>Run the CPU architecture checks from the repository root:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pytest</span> <span class="n">tests</span><span class="o">/</span><span class="n">core</span><span class="o">/</span><span class="n">test_architecture</span><span class="o">.</span><span class="n">py</span> <span class="n">tests</span><span class="o">/</span><span class="n">core</span><span class="o">/</span><span class="n">test_package_layout</span><span class="o">.</span><span class="n">py</span> <span class="n">tests</span><span class="o">/</span><span class="n">core</span><span class="o">/</span><span class="n">test_cuda_cache</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">cpu</span><span class="o">-</span><span class="n">only</span>
+</pre></div>
+</div>
+<p>For changes to numerical code, run the relevant GPU reconstruction, solver and
+regulariser tests. The package test suite excludes opt-in performance/full cases
+unless requested explicitly. After package moves, build and install a wheel in
+a fresh location, then run <code class="docutils literal notranslate"><span class="pre">.github/scripts/check_wheel.py</span></code> outside the checkout.
+It checks the exact Python/CUDA resource layout and rejects stale build output.
+Build documentation with warnings treated as errors:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">sphinx</span> <span class="o">-</span><span class="n">W</span> <span class="o">--</span><span class="n">keep</span><span class="o">-</span><span class="n">going</span> <span class="o">-</span><span class="n">b</span> <span class="n">html</span> <span class="n">docs</span><span class="o">/</span><span class="n">source</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">tomobar</span><span class="o">-</span><span class="n">docs</span>
+</pre></div>
+</div>
+</section>
+<section id="code-quality-conventions">
+<h2>Code quality conventions<a class="headerlink" href="#code-quality-conventions" title="Link to this heading">#</a></h2>
+<p>Ruff is the primary Python linter and Black is the formatter. Both use
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and target Python 3.12. The initial Ruff rule set checks
+undefined names, unused imports, common Python errors, selected bug-prone
+patterns, unused suppression comments and package docstrings. It does not enforce import sorting or line
+length; Black handles layout.</p>
+<p>Docstrings use Google-style <code class="docutils literal notranslate"><span class="pre">Args:</span></code>, <code class="docutils literal notranslate"><span class="pre">Returns:</span></code> and <code class="docutils literal notranslate"><span class="pre">Notes:</span></code> sections.
+Constructor arguments belong in class docstrings, and standard magic methods
+follow their documented Python protocols without repeated boilerplate.
+Tests, demos and tooling do not require API docstrings. Tests may import GPU
+modules after <code class="docutils literal notranslate"><span class="pre">pytest.importorskip</span></code>; demos may import within example sections.
+Other exceptions stay local to the intentional pattern.</p>
+<p>Install the development tools and enable the commit hooks:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">e</span> <span class="s2">".[dev]"</span>
+<span class="n">pre</span><span class="o">-</span><span class="n">commit</span> <span class="n">install</span>
+</pre></div>
+</div>
+<p>For a CPU-only environment, install just the hook runner; the hooks create
+isolated environments without installing ToMoBAR or its GPU dependencies:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">pre</span><span class="o">-</span><span class="n">commit</span><span class="o">==</span><span class="mf">4.6.2</span>
+<span class="n">pre</span><span class="o">-</span><span class="n">commit</span> <span class="n">run</span> <span class="n">ruff</span><span class="o">-</span><span class="n">check</span> <span class="o">--</span><span class="nb">all</span><span class="o">-</span><span class="n">files</span>
+<span class="n">pre</span><span class="o">-</span><span class="n">commit</span> <span class="n">run</span> <span class="n">black</span> <span class="o">--</span><span class="nb">all</span><span class="o">-</span><span class="n">files</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">Code</span> <span class="pre">quality</span></code> GitHub Actions workflow runs these same two hooks on pull
+requests and pushes to master. It also validates the pre-commit configuration
+and runs the existing YAML and TOML syntax checks. Its stable check name is <code class="docutils literal notranslate"><span class="pre">Ruff</span> <span class="pre">and</span> <span class="pre">Black</span></code>;
+repository administrators can require it in branch protection or a ruleset.
+The workflow needs no CUDA device, package installation or repository secrets.</p>
+<p>For direct local checks and corrections:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">ruff</span> <span class="n">check</span> <span class="o">.</span>
+<span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">black</span> <span class="o">--</span><span class="n">check</span> <span class="o">.</span>
+<span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">ruff</span> <span class="n">check</span> <span class="o">--</span><span class="n">fix</span> <span class="o">.</span>
+<span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">black</span> <span class="o">.</span>
+</pre></div>
+</div>
+<p>Hook runs operate on version-controlled files; direct commands also inspect
+untracked Python files. Optional local <code class="docutils literal notranslate"><span class="pre">benchmarks/</span></code> scripts and generated
+<code class="docutils literal notranslate"><span class="pre">docs/build/</span></code> output are excluded. When updating tool versions, keep the pins
+in <code class="docutils literal notranslate"><span class="pre">[project.optional-dependencies].dev</span></code> and <code class="docutils literal notranslate"><span class="pre">.pre-commit-config.yaml</span></code> aligned
+with the required versions in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>. Notebook and documentation
+formatting hooks use the same Black version.</p>
+<p>Ruff owns the docstring policy, including the Google convention configured in
+<code class="docutils literal notranslate"><span class="pre">[tool.ruff.lint.pydocstyle]</span></code>. There is no separate pydocstyle or Prospector
+configuration or development dependency. Pyright covers the limited scope below;
+CodeQL supplies the separate security analysis.</p>
+<p>These checks complement the numerical and dependency-boundary tests; changing
+analyzer configuration does not replace running those tests.</p>
+</section>
+<section id="packaging-metadata-and-coverage">
+<h2>Packaging metadata and coverage<a class="headerlink" href="#packaging-metadata-and-coverage" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">[project].version</span></code> is the single Python package version source. Update it and
+the Conda recipe version before creating a release tag; source archives do not need Git to resolve their version.
+The license expression records both Apache 2.0 and GPLv3 as required licenses,
+and the LICENSE file is distributed with the package. Setuptools 77.0.3 or newer
+is required for this SPDX metadata format. Python classifiers and tool targets
+match the minimum supported Python version, 3.12.</p>
+<p>CUDA sources and headers belong to the <code class="docutils literal notranslate"><span class="pre">tomobar.cuda_kernels</span></code> package and are
+included explicitly in both wheels and source archives. Release CI builds both
+artifacts, checks their metadata with <code class="docutils literal notranslate"><span class="pre">twine</span> <span class="pre">check</span> <span class="pre">--strict</span></code> and checks the
+installed wheel’s version, Python requirement, license and complete Python/CUDA
+resource layout outside the source tree.</p>
+<p>Coverage data is written to the checkout’s ignored <code class="docutils literal notranslate"><span class="pre">.coverage</span></code> file. Installed
+<code class="docutils literal notranslate"><span class="pre">site-packages/tomobar</span></code> paths map to the source <code class="docutils literal notranslate"><span class="pre">tomobar</span></code> directory when
+combining data, rather than to a duplicate <code class="docutils literal notranslate"><span class="pre">tomobar/tomobar</span></code> path. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pytest</span> <span class="o">--</span><span class="n">cpu</span><span class="o">-</span><span class="n">only</span> <span class="o">--</span><span class="n">cov</span><span class="o">=</span><span class="n">tomobar</span> <span class="o">--</span><span class="n">cov</span><span class="o">-</span><span class="n">report</span><span class="o">=</span><span class="n">term</span><span class="o">-</span><span class="n">missing</span>
+</pre></div>
+</div>
+</section>
+<section id="static-typing">
+<h2>Static typing<a class="headerlink" href="#static-typing" title="Link to this heading">#</a></h2>
+<p>Pyright runs in basic mode against the CPU-safe modules and contract checks
+listed in <code class="docutils literal notranslate"><span class="pre">[tool.pyright].include</span></code>: validation, geometry, settings, solver
+protocols and work types, public solver state and <code class="docutils literal notranslate"><span class="pre">typings/solver_contracts.py</span></code>.
+Numerical execution modules, tests and demos are outside this scope.
+Imported code can supply type information without becoming an additional
+checked entry point.</p>
+<p>Run the same isolated check as CI:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pre</span><span class="o">-</span><span class="n">commit</span> <span class="n">run</span> <span class="n">pyright</span> <span class="o">--</span><span class="nb">all</span><span class="o">-</span><span class="n">files</span>
+</pre></div>
+</div>
+<p>The hook pins Pyright and the NumPy typing dependency and checks the entire
+configured scope, including when only one file changed. Its environment does
+not install ToMoBAR, CuPy or ASTRA and does not need a CUDA device. Pyright uses
+Node.js; its Python distribution finds an existing Node installation or installs
+its runtime on first use. With development dependencies installed in an active
+Python environment, <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pyright</span></code> also runs the check directly.</p>
+<p>The separate <code class="docutils literal notranslate"><span class="pre">Pyright</span></code> GitHub Actions job uses this hook. To require typing
+before merging, enable that check in repository branch protection or a ruleset.
+Keep Pyright’s version aligned in the development dependencies and hook.</p>
+<p><code class="docutils literal notranslate"><span class="pre">typings/cupy/__init__.pyi</span></code> supplies only the CuPy array identity and metadata
+used by solver-state annotations. It is a static declaration, outside the
+runtime package. It does not describe or validate CUDA arithmetic. Extend or
+replace it before bringing GPU execution code into scope; do not silence
+missing imports across the project.</p>
+<p>To expand coverage, add a small cohesive module to <code class="docutils literal notranslate"><span class="pre">include</span></code>, resolve its
+findings and run the hook in its CPU-only environment. Keep basic mode as the
+baseline and tighten individual modules once their annotations support it.
+No blanket diagnostic suppression is used, and unnecessary type-ignore comments
+are errors. Runtime input validation and numerical regression tests remain
+necessary alongside static checks.</p>
+</section>
+<section id="security-analysis">
+<h2>Security analysis<a class="headerlink" href="#security-analysis" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">.github/workflows/codeql.yml</span></code> configures CodeQL advanced setup for Python.
+It scans pull requests targeting master, pushes to master and a weekly schedule;
+maintainers can also trigger it manually. It uses GitHub’s default security query
+suite and uploads findings to the repository’s Security / Code scanning page.
+The workflow does not install ToMoBAR or its GPU dependencies. Its only write
+permission is <code class="docutils literal notranslate"><span class="pre">security-events:</span> <span class="pre">write</span></code> for publishing scan results.</p>
+<p>The stable job name is <code class="docutils literal notranslate"><span class="pre">CodeQL</span> <span class="pre">(Python)</span></code>. This check complements Ruff, Black,
+Pyright and numerical tests. It does not analyze CUDA kernels or establish
+projector adjointness, convergence or numerical accuracy.</p>
+<p>Repository configuration replaces Codacy with these checks. Finish the hosted
+migration after pushing the workflow:</p>
+<ol class="arabic simple">
+<li><p>Ensure CodeQL uses <strong>advanced setup</strong>, as supplied by this workflow. If default
+setup is already enabled, switch to advanced setup first; default setup blocks
+uploads from a custom workflow. See <a class="reference external" href="https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configuring-advanced-setup-for-code-scanning">GitHub’s advanced setup instructions</a>.</p></li>
+<li><p>Let <code class="docutils literal notranslate"><span class="pre">CodeQL</span> <span class="pre">(Python)</span></code> complete and confirm its results on Security / Code
+scanning. The weekly schedule starts once the workflow is on the default branch.</p></li>
+<li><p>In branch protection or repository rulesets, remove the old Codacy required
+checks and require <code class="docutils literal notranslate"><span class="pre">Ruff</span> <span class="pre">and</span> <span class="pre">Black</span></code>, <code class="docutils literal notranslate"><span class="pre">Pyright</span></code> and <code class="docutils literal notranslate"><span class="pre">CodeQL</span> <span class="pre">(Python)</span></code> as
+appropriate. Keep any unrelated test and build requirements.</p></li>
+<li><p>In GitHub Settings / Applications / Installed GitHub Apps, configure the
+Codacy installation and remove <strong>ToMoBAR</strong> from its repository access. Preserve
+access for other repositories that still use it. Disable any remaining Codacy
+analysis for this repository in the Codacy dashboard. See <a class="reference external" href="https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps">GitHub’s app access
+instructions</a>.</p></li>
+</ol>
+<p>Deleting a configuration file does not revoke a hosted integration’s access or
+remove its required status checks. These account settings require a signed-in
+repository administrator; they are not changed by committing this workflow.</p>
+</section>
+<section id="regulariser-tests">
+<h2>Regulariser tests<a class="headerlink" href="#regulariser-tests" title="Link to this heading">#</a></h2>
+<p>Numerical regulariser checks execute the real CUDA functions against independent
+NumPy/SciPy references in <code class="docutils literal notranslate"><span class="pre">tests/helpers</span></code>. Shared GPU execution fixtures live
+in <code class="docutils literal notranslate"><span class="pre">tests/regularisers/conftest.py</span></code>. They also exercise the production proximal
+dispatcher; intermediate-update checks observe actual CUDA launches.</p>
+<p>CPU CI retains settings, metadata, energy and solver-control checks. It does not
+emulate CUDA regulariser kernels. Focused host-compiled index arithmetic probes
+remain to check overflow beyond 32-bit sizes without allocating large volumes.</p>
+</section>
+<section id="solver-tests">
+<h2>Solver tests<a class="headerlink" href="#solver-tests" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">_solvers/interface.py</span></code> defines structural <code class="docutils literal notranslate"><span class="pre">SolverReconstructor</span></code> and
+<code class="docutils literal notranslate"><span class="pre">SolverOperator</span></code> protocols for the services consumed by the continuation
+engine and numerical updates. The contracts cover geometry versions, subsets,
+device selection, input preparation, norm estimation and projection
+operations with optional output buffers. They import no CUDA implementation;
+concrete hosts need no protocol inheritance or runtime checks.
+<code class="docutils literal notranslate"><span class="pre">typings/solver_contracts.py</span></code> checks that <code class="docutils literal notranslate"><span class="pre">IterativeReconstructor</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ProjectionOperator</span></code> satisfy these contracts as part of the configured
+Pyright checks.</p>
+<p>Method-specific option classes in <code class="docutils literal notranslate"><span class="pre">_solvers/options.py</span></code> validate solver
+settings for both one-shot and continuation calls. The continuation API does
+not inspect public method signatures at runtime. Tests compare public parameter
+names and defaults with the option classes to catch drift. Run iteration counts
+and output masks are validated separately from persistent solver settings;
+subset restrictions are enforced centrally before preparing input arrays.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tests/helpers/solver.py</span></code> supplies an explicit NumPy reconstructor harness.
+It calls <code class="docutils literal notranslate"><span class="pre">_solvers.state.initialise</span></code> and <code class="docutils literal notranslate"><span class="pre">run</span></code> directly, injecting a simple
+linear operator, gradient and proximal function. It does not extract production
+source, strip decorators or execute ASTs. Tests override proximal functions on
+the harness instance. Its method aliases are numerical test conveniences;
+public signature, device and output validation use actual reconstruction classes.</p>
+<p>CG regression tests retain independent fidelity weighting and sample the actual
+ASTRA/USFFT working-grid forward and backward operators. Their small dense
+normal equations check the production CG data step, including detector padding.
+ASTRA’s backward projector is sampled independently rather than assumed to equal
+the forward matrix transpose. No handwritten model of ASTRA kernels is retained.</p>
+</section>
+<section id="refactoring-release-checks">
+<h2>Refactoring release checks<a class="headerlink" href="#refactoring-release-checks" title="Link to this heading">#</a></h2>
+<p>Build documentation from a clean checkout with warnings treated as errors.
+The canonical <code class="docutils literal notranslate"><span class="pre">docs/source/api/*.rst</span></code> pages are source files, not disposable
+local build output; include them when committing new modules or moved imports.
+The Sphinx configuration reads the package version from <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and
+can build without a Git checkout or tags. Pull requests build an artifact with
+read-only repository access. Only validated master builds publish documentation.</p>
+<p>Keep Conda runtime requirements aligned with the Python package dependencies.
+Development tools come from the pinned <code class="docutils literal notranslate"><span class="pre">.[dev]</span></code> extra after creating the Conda
+environment. The upload script builds the explicit <code class="docutils literal notranslate"><span class="pre">conda-recipe</span></code> directory
+and uploads only artifacts from that invocation’s fresh output directory.
+Publishing remains a separate operation from local validation.</p>
+<p>Before a breaking release, follow <a class="reference internal" href="../howto/migration.html#ref-migration"><span class="std std-ref">Upgrade from an older version</span></a> and test downstream
+wrappers against the release candidate. Historical release notes remain a record
+of their original API, while Unreleased guidance must use the current paths.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="documentation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Build documentation without a GPU</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="examples.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Maintaining notebook examples</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-api-and-implementation-ownership">Public API and implementation ownership</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dependency-direction">Dependency direction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cpu-safe-imports-and-gpu-execution">CPU-safe imports and GPU execution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enforcing-the-architecture">Enforcing the architecture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-quality-conventions">Code quality conventions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#packaging-metadata-and-coverage">Packaging metadata and coverage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static-typing">Static typing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#security-analysis">Security analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regulariser-tests">Regulariser tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solver-tests">Solver tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#refactoring-release-checks">Refactoring release checks</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Daniil Kazantsev
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Diamond Light Source and Manchester University, UK.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 09, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

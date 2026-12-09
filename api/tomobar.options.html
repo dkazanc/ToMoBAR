@@ -1,0 +1,1081 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>tomobar.options &#8212; ToMoBAR documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/general.css?v=1e777575" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=0bb0ca62"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/tomobar.options';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/tomobar_icon_v3.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="tomobar.postprocessing" href="tomobar.postprocessing.html" />
+    <link rel="prev" title="tomobar.geometry" href="tomobar.geometry.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.4.0.1" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/tomobar_logo_v3_light.png" class="logo__image only-light" alt="ToMoBAR documentation - Home"/>
+    <img src="../_static/tomobar_logo_v3_dark.png" class="logo__image only-dark pst-js-only" alt="ToMoBAR documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/overview.html">What ToMoBAR does</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/installation.html">Installation Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/alternative_installation.html">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/troubleshooting.html">Installation troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/requirements.html">Requirements and optional tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/first_reconstruction.html">Your first reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../howto/migration.html">Upgrade from an older version</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Tutorial notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/geometry.html">Geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/geometry_visualisation.html">Visualise tomography and laminography geometry</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/synthetic_data.html">Synthetic data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_3d.html">Reconstruct a synthetic 3D sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_artifacts.html">Noise and artefact correction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/regularised_reconstruction.html">Regularised reconstruction with FISTA and ADMM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/synthetic_laminography.html">Reconstruct synthetic laminography projections</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutorials/experimental_data.html">Experimental data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/experimental_dendrites.html">Experimental dendrite tomography</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/data_geometry.html">Data and geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/prepare_projections.html">Prepare and normalise projections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_geometry.html">Configure acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/visualise_geometry.html">Visualise acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/detector_corrections.html">Correct detector shifts and centre of rotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/padding_cropping.html">Configure detector padding and output cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/experimental_data.html">Use experimental datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/reconstruction.html">Reconstruction and regularisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/direct_reconstruction.html">Reconstruct with FBP and Fourier inversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/iterative_reconstruction.html">Reconstruct with iterative methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/configure_solvers.html">Configure iterative solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/regularisation.html">Configure regularised reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/ordered_subsets.html">Configure ordered subsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/usfft_reconstruction.html">Reconstruct with the USFFT backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/gpu_execution.html">Select a GPU and release resources</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../howto/monitoring_alignment.html">Monitoring, continuation and alignment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/monitor_energy.html">Monitor reconstruction energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/continue_solver.html">Continue a solver in batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/update_geometry.html">Update geometry between reconstruction calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/align_projections.html">Align projections by reprojection</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../concepts/array_axes.html">Data and geometry conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/reconstruction_methods.html">Choosing reconstruction methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/backends.html">Choosing a backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/convergence.html">Understanding convergence</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../reference/api.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="tomobar.html">tomobar package</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="tomobar.cuda_kernels.html">tomobar.cuda_kernels package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.cuda_kernels.loader.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.cuda_kernels.loader</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="tomobar.projectors.html">tomobar.projectors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.projectors.fourier_geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.fourier_geometry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.projectors.interface.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.interface</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.projectors.operator.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.operator</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="tomobar.reconstruction.html">tomobar.reconstruction package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.direct.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.direct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.fourier_execution.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_execution</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.fourier_plan.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_plan</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.iterative.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.iterative</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.memory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.memory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.postprocess.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.postprocess</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tomobar.reconstruction.state.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.state</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.alignment.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.alignment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.energy.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.energy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.geometry</span></code></a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.options</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.postprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.postprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.preprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.preprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.regularisers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.regularisers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tomobar.visualisation.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.visualisation</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/geometry_conventions.html">Geometry and trajectory reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/projection_operators.html">Projection operator reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/solver_conventions.html">Solver scaling and stopping reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/usfft_conventions.html">USFFT numerical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bibliography.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developers/index.html">Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developers/installation.html">Developer installation and packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/documentation.html">Build documentation without a GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/architecture.html">Package architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/examples.html">Maintaining notebook examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/cuda_cache.html">CUDA module and kernel caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/execution.html">Execution, resources and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/numerical_methods.html">Numerical implementation notes</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/tomobar.options.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>tomobar.options</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.DataFidelity"><code class="docutils literal notranslate"><span class="pre">DataFidelity</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.DataFidelity.beta_swls"><code class="docutils literal notranslate"><span class="pre">DataFidelity.beta_swls</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.DataFidelity.method"><code class="docutils literal notranslate"><span class="pre">DataFidelity.method</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Diagnostics"><code class="docutils literal notranslate"><span class="pre">Diagnostics</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Diagnostics.convergence_interval"><code class="docutils literal notranslate"><span class="pre">Diagnostics.convergence_interval</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Diagnostics.energy_interval"><code class="docutils literal notranslate"><span class="pre">Diagnostics.energy_interval</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Diagnostics.residual_interval"><code class="docutils literal notranslate"><span class="pre">Diagnostics.residual_interval</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions"><code class="docutils literal notranslate"><span class="pre">FourierOptions</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.block_dim"><code class="docutils literal notranslate"><span class="pre">FourierOptions.block_dim</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.block_dim_center"><code class="docutils literal notranslate"><span class="pre">FourierOptions.block_dim_center</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.center_size"><code class="docutils literal notranslate"><span class="pre">FourierOptions.center_size</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.chunk_count"><code class="docutils literal notranslate"><span class="pre">FourierOptions.chunk_count</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.cutoff_freq"><code class="docutils literal notranslate"><span class="pre">FourierOptions.cutoff_freq</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.filter_proj_chunk_count"><code class="docutils literal notranslate"><span class="pre">FourierOptions.filter_proj_chunk_count</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.filter_type"><code class="docutils literal notranslate"><span class="pre">FourierOptions.filter_type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.filter_vol_chunk_count"><code class="docutils literal notranslate"><span class="pre">FourierOptions.filter_vol_chunk_count</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.legacy_scaling"><code class="docutils literal notranslate"><span class="pre">FourierOptions.legacy_scaling</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.min_mem_usage_filter"><code class="docutils literal notranslate"><span class="pre">FourierOptions.min_mem_usage_filter</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.min_mem_usage_ifft2"><code class="docutils literal notranslate"><span class="pre">FourierOptions.min_mem_usage_ifft2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.oversampling_level"><code class="docutils literal notranslate"><span class="pre">FourierOptions.oversampling_level</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.padding"><code class="docutils literal notranslate"><span class="pre">FourierOptions.padding</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.power_of_2_cropping"><code class="docutils literal notranslate"><span class="pre">FourierOptions.power_of_2_cropping</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.power_of_2_oversampling"><code class="docutils literal notranslate"><span class="pre">FourierOptions.power_of_2_oversampling</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.recon_mask_radius"><code class="docutils literal notranslate"><span class="pre">FourierOptions.recon_mask_radius</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation"><code class="docutils literal notranslate"><span class="pre">Regularisation</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.alpha0"><code class="docutils literal notranslate"><span class="pre">Regularisation.alpha0</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.alpha1"><code class="docutils literal notranslate"><span class="pre">Regularisation.alpha1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.half_precision"><code class="docutils literal notranslate"><span class="pre">Regularisation.half_precision</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.iterations"><code class="docutils literal notranslate"><span class="pre">Regularisation.iterations</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.lipschitz_constant"><code class="docutils literal notranslate"><span class="pre">Regularisation.lipschitz_constant</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.method"><code class="docutils literal notranslate"><span class="pre">Regularisation.method</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.penalty_type"><code class="docutils literal notranslate"><span class="pre">Regularisation.penalty_type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.sigma"><code class="docutils literal notranslate"><span class="pre">Regularisation.sigma</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.strength"><code class="docutils literal notranslate"><span class="pre">Regularisation.strength</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.time_step"><code class="docutils literal notranslate"><span class="pre">Regularisation.time_step</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.tv_type"><code class="docutils literal notranslate"><span class="pre">Regularisation.tv_type</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-tomobar.options">
+<span id="tomobar-options"></span><h1><a class="reference internal" href="#module-tomobar.options" title="tomobar.options"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.options</span></code></a><a class="headerlink" href="#module-tomobar.options" title="Link to this heading">#</a></h1>
+<p>Immutable, validated options shared by reconstruction methods.</p>
+<p>Use <a class="reference internal" href="#tomobar.options.DataFidelity" title="tomobar.options.DataFidelity"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFidelity</span></code></a> for the FISTA/ADMM data term,
+<a class="reference internal" href="#tomobar.options.Regularisation" title="tomobar.options.Regularisation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regularisation</span></code></a> for the image penalty, <a class="reference internal" href="#tomobar.options.Diagnostics" title="tomobar.options.Diagnostics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Diagnostics</span></code></a> for sampling
+intervals, and <a class="reference internal" href="#tomobar.options.FourierOptions" title="tomobar.options.FourierOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">FourierOptions</span></code></a> for direct Fourier inversion. These
+objects configure different parts of reconstruction; similarly named fields
+such as regulariser and solver Lipschitz constants are not interchangeable.</p>
+<p>Constructing options requires neither CUDA nor a projector. Instances are frozen;
+use <code class="docutils literal notranslate"><span class="pre">dataclasses.replace(options,</span> <span class="pre">field=value)</span></code> to make a modified copy.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="tomobar.options.DataFidelity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tomobar.options.</span></span><span class="sig-name descname"><span class="pre">DataFidelity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'LS'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'PWLS'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'SWLS'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'LS'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_swls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tomobar/options.html#DataFidelity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.options.DataFidelity" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Data-term settings for FISTA and ADMM.</p>
+<p>These settings do not select the data model for Landweber, SIRT, CGLS or
+OSEM. Measurement weights are passed to the solver as <code class="docutils literal notranslate"><span class="pre">weights=...</span></code>,
+rather than stored in this object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>method</strong> (<em>str</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;LS&quot;</span></code> (default) uses unweighted least squares.
+<code class="docutils literal notranslate"><span class="pre">&quot;PWLS&quot;</span></code> uses weighted least squares. <code class="docutils literal notranslate"><span class="pre">&quot;SWLS&quot;</span></code> also models
+stripe-like detector errors shared across views. PWLS and SWLS
+require weights; LS does not accept them.</p></li>
+<li><p><strong>beta_swls</strong> (<em>float</em>) – SWLS only. Nonnegative stripe-variable penalty,
+default 0.1. Larger values penalise the stripe correction more
+strongly, bringing the data term closer to PWLS; smaller values
+allow a larger stripe correction. Zero removes this penalty.
+Validated but unused for LS and PWLS.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Weights approximate inverse variances of the supplied line integrals;
+photon counts are a common approximation. They must match projection
+shape and axis order, be finite and nonnegative, and contain a positive
+value. Zero weights exclude measurements. The solver divides weights
+by their maximum without changing the supplied array, so regularisation
+strength applies to the normalised data objective.</p>
+<p>See <a class="reference internal" href="tomobar.energy.html#tomobar.energy.data_energy" title="tomobar.energy.data_energy"><code class="xref py py-func docutils literal notranslate"><span class="pre">data_energy()</span></code></a> for the objective
+definitions and <a class="reference internal" href="../howto/regularisation.html"><span class="doc">Configure regularised reconstruction</span></a> for a reconstruction example.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.DataFidelity.beta_swls">
+<span class="sig-name descname"><span class="pre">beta_swls</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.1</span></span><a class="headerlink" href="#tomobar.options.DataFidelity.beta_swls" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.DataFidelity.method">
+<span class="sig-name descname"><span class="pre">method</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'LS'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'PWLS'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'SWLS'</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'LS'</span></span><a class="headerlink" href="#tomobar.options.DataFidelity.method" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tomobar.options.Diagnostics">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tomobar.options.</span></span><span class="sig-name descname"><span class="pre">Diagnostics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">energy_interval</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residual_interval</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convergence_interval</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tomobar/options.html#Diagnostics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.options.Diagnostics" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Sampling schedules for iterative reconstruction diagnostics.</p>
+<p>All intervals count completed outer iterations, including all subsets, and
+continue across successive <code class="docutils literal notranslate"><span class="pre">run()</span></code> calls. They do not change solver step
+sizes or the number of iterations requested.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>energy_interval</strong> (<em>int</em>) – Positive interval between energy evaluations,
+default 1. Applies to all iterative methods when return_energy=True;
+otherwise it has no effect. The initial image and each geometry
+restart are always sampled. Larger intervals reduce the extra
+forward-projection work used for energy monitoring.</p></li>
+<li><p><strong>residual_interval</strong> (<em>int</em><em> or </em><em>None</em>) – ADMM only. Positive interval between
+residual-history samples and verbose reports, default 1. None
+disables both, without disabling convergence checks.</p></li>
+<li><p><strong>convergence_interval</strong> (<em>int</em>) – ADMM only. Positive interval between
+stopping checks when absolute_tolerance and relative_tolerance are
+supplied, default 1. Larger values can delay detecting convergence.
+It is independent of residual_interval and has no stopping effect
+when tolerances are omitted.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Record energy every ten iterations while checking ADMM convergence
+every iteration, without retaining residual history:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">diagnostics</span> <span class="o">=</span> <span class="n">Diagnostics</span><span class="p">(</span><span class="n">energy_interval</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">residual_interval</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Diagnostics.convergence_interval">
+<span class="sig-name descname"><span class="pre">convergence_interval</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#tomobar.options.Diagnostics.convergence_interval" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Diagnostics.energy_interval">
+<span class="sig-name descname"><span class="pre">energy_interval</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#tomobar.options.Diagnostics.energy_interval" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Diagnostics.residual_interval">
+<span class="sig-name descname"><span class="pre">residual_interval</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#tomobar.options.Diagnostics.residual_interval" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tomobar.options.</span></span><span class="sig-name descname"><span class="pre">FourierOptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filter_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'shepp'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff_freq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">32768</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_dim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(16,</span> <span class="pre">16)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_dim_center</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(32,</span> <span class="pre">4)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chunk_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_vol_chunk_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_proj_chunk_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">oversampling_level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power_of_2_oversampling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power_of_2_cropping</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_mem_usage_filter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_mem_usage_ifft2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recon_mask_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">legacy_scaling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tomobar/options.html#FourierOptions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.options.FourierOptions" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Settings for <a class="reference internal" href="tomobar.reconstruction.direct.html#tomobar.reconstruction.direct.DirectReconstructor.FOURIER_INV" title="tomobar.reconstruction.direct.DirectReconstructor.FOURIER_INV"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FOURIER_INV()</span></code></a>.</p>
+<p>These options apply to direct Fourier inversion, not FBP or the iterative
+<code class="docutils literal notranslate"><span class="pre">backend=&quot;usfft&quot;</span></code> projector. Defaults are suitable for a first run;
+chunk and kernel settings primarily control execution and memory use.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filter_type</strong> (<em>str</em>) – Frequency filter: <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ramp&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;shepp&quot;</span></code> (default), <code class="docutils literal notranslate"><span class="pre">&quot;cosine&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cosine2&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hamming&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;hann&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;parzen&quot;</span></code>. Windowed filters modify the ramp
+response; <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> omits it.</p></li>
+<li><p><strong>cutoff_freq</strong> (<em>float</em>) – Positive filter-response multiplier, default 1.0.
+In this Fourier implementation it scales the response amplitude;
+it is not the FBP SINC shape parameter or a Nyquist cutoff fraction.</p></li>
+<li><p><strong>center_size</strong> (<em>int</em>) – Nonnegative upper bound on the central interpolation-grid
+width, default 32768. Capped at twice the working detector width.
+Effective sizes below 192, including zero, select the gather-only
+path. Larger central regions require more lookup storage.</p></li>
+<li><p><strong>block_dim</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – CUDA block dimensions for the gather path,
+default (16, 16). Both dimensions must be positive, with at most
+1024 threads per block. Tune only when profiling kernel execution.</p></li>
+<li><p><strong>block_dim_center</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – CUDA block dimensions for the
+central interpolation path, default (32, 4). Same constraints as block_dim;
+unused when the central interpolation path is disabled.</p></li>
+<li><p><strong>chunk_count</strong> (<em>int</em>) – Positive upper bound on inverse-FFT slice chunks,
+default 4. Used only when min_mem_usage_ifft2=False. More chunks
+generally reduce temporary memory at the cost of smaller batches.</p></li>
+<li><p><strong>filter_vol_chunk_count</strong> (<em>int</em>) – Positive upper bound on detector-row
+chunks during filtering, default 4. Used only when
+min_mem_usage_filter=False.</p></li>
+<li><p><strong>filter_proj_chunk_count</strong> (<em>int</em>) – Positive upper bound on view chunks
+during filtering, default 4. Applies in either filter-memory mode.</p></li>
+<li><p><strong>oversampling_level</strong> (<em>int</em>) – Integer FFT-width multiplier of at least 3,
+default 4. Used only when power_of_2_oversampling=False; the FFT
+width is also large enough for the requested detector padding.</p></li>
+<li><p><strong>power_of_2_oversampling</strong> (<em>bool</em>) – Default True chooses a power-of-two
+filtering FFT width covering at least three times the even detector
+width and any requested padding, instead of oversampling_level.</p></li>
+<li><p><strong>power_of_2_cropping</strong> (<em>bool</em>) – Default False. True rounds the working
+detector width up to the next power of two when it is already
+within 10 percent of that size. The final volume shape is unchanged.</p></li>
+<li><p><strong>min_mem_usage_filter</strong> (<em>bool</em>) – Default True filters one detector row at
+a time, ignoring filter_vol_chunk_count. False uses row batches.</p></li>
+<li><p><strong>min_mem_usage_ifft2</strong> (<em>bool</em>) – Default True transforms one packed slice
+at a time, ignoring chunk_count. Each packed slice holds two real
+detector rows. False uses larger inverse-FFT batches.</p></li>
+<li><p><strong>padding</strong> (<em>int</em>) – Additional nonnegative pixels per detector side,
+default 0. Added to the reconstructor’s detector_padding for this
+Fourier calculation; it does not change the acquired input shape.</p></li>
+<li><p><strong>recon_mask_radius</strong> (<em>float</em><em> or </em><em>None</em>) – Positive output circular-mask
+parameter, default None for no mask. A value of 1.0 selects the
+inscribed circle; smaller values mask more of each slice.</p></li>
+<li><p><strong>legacy_scaling</strong> (<em>bool</em>) – Default False uses quantitative normalisation
+and centred odd-width cropping. True restores the former amplitude
+(8/pi times the quantitative scale) and odd-width crop convention.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Chunk counts are upper bounds: actual batch counts depend on array
+dimensions. Unused options are still validated. Use
+<a class="reference internal" href="tomobar.reconstruction.direct.html#tomobar.reconstruction.direct.DirectReconstructor.plan_fourier" title="tomobar.reconstruction.direct.DirectReconstructor.plan_fourier"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plan_fourier()</span></code></a>
+to inspect dimensions and workspace sizes without allocating GPU arrays.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.block_dim">
+<span class="sig-name descname"><span class="pre">block_dim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(16,</span> <span class="pre">16)</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.block_dim" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.block_dim_center">
+<span class="sig-name descname"><span class="pre">block_dim_center</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(32,</span> <span class="pre">4)</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.block_dim_center" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.center_size">
+<span class="sig-name descname"><span class="pre">center_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32768</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.center_size" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.chunk_count">
+<span class="sig-name descname"><span class="pre">chunk_count</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.chunk_count" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.cutoff_freq">
+<span class="sig-name descname"><span class="pre">cutoff_freq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.cutoff_freq" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.filter_proj_chunk_count">
+<span class="sig-name descname"><span class="pre">filter_proj_chunk_count</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.filter_proj_chunk_count" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.filter_type">
+<span class="sig-name descname"><span class="pre">filter_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'shepp'</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.filter_type" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.filter_vol_chunk_count">
+<span class="sig-name descname"><span class="pre">filter_vol_chunk_count</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.filter_vol_chunk_count" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.legacy_scaling">
+<span class="sig-name descname"><span class="pre">legacy_scaling</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.legacy_scaling" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.min_mem_usage_filter">
+<span class="sig-name descname"><span class="pre">min_mem_usage_filter</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.min_mem_usage_filter" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.min_mem_usage_ifft2">
+<span class="sig-name descname"><span class="pre">min_mem_usage_ifft2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.min_mem_usage_ifft2" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.oversampling_level">
+<span class="sig-name descname"><span class="pre">oversampling_level</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.oversampling_level" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.padding">
+<span class="sig-name descname"><span class="pre">padding</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.padding" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.power_of_2_cropping">
+<span class="sig-name descname"><span class="pre">power_of_2_cropping</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.power_of_2_cropping" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.power_of_2_oversampling">
+<span class="sig-name descname"><span class="pre">power_of_2_oversampling</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.power_of_2_oversampling" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.FourierOptions.recon_mask_radius">
+<span class="sig-name descname"><span class="pre">recon_mask_radius</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#tomobar.options.FourierOptions.recon_mask_radius" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tomobar.options.Regularisation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tomobar.options.</span></span><span class="sig-name descname"><span class="pre">Regularisation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'ROF_TV'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'PD_TV'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'SB_TV'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'FGP_TV'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'TGV'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'NDF'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'PD_TV'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">150</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_step</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.005</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lipschitz_constant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">12.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tv_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">penalty_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tomobar/options.html#Regularisation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tomobar.options.Regularisation" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Image-penalty settings for FISTA, ADMM and OSEM.</p>
+<p>Pass this object as <code class="docutils literal notranslate"><span class="pre">regularisation=...</span></code> to a solver, or pass None to
+disable regularisation. Only the fields applicable to <code class="docutils literal notranslate"><span class="pre">method</span></code> affect
+execution. All supplied fields are validated, including unused ones.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>method</strong> (<em>str</em>) – Regulariser: <code class="docutils literal notranslate"><span class="pre">&quot;ROF_TV&quot;</span></code> (Rudin–Osher–Fatemi TV),
+<code class="docutils literal notranslate"><span class="pre">&quot;PD_TV&quot;</span></code> (primal-dual TV, default), <code class="docutils literal notranslate"><span class="pre">&quot;SB_TV&quot;</span></code> (split-Bregman
+TV), <code class="docutils literal notranslate"><span class="pre">&quot;FGP_TV&quot;</span></code> (fast-gradient projection TV), <code class="docutils literal notranslate"><span class="pre">&quot;TGV&quot;</span></code>
+(second-order total generalised variation), or <code class="docutils literal notranslate"><span class="pre">&quot;NDF&quot;</span></code>
+(nonlinear diffusion).</p></li>
+<li><p><strong>strength</strong> (<em>float</em>) – Overall nonnegative penalty weight, default 0.001.
+Applies to every method; larger weights favour stronger
+regularisation. Zero skips the penalty update. FISTA and ADMM
+rescale this weight internally for their proximal steps; the
+supplied settings object is unchanged. Must fit in float32.</p></li>
+<li><p><strong>iterations</strong> (<em>int</em>) – Positive number of inner regulariser iterations per
+application, default 150. Applies to every method. This is separate
+from the reconstruction solver’s outer iterations: increasing it
+allows more inner updates and adds work per reconstruction step.
+Finite inner iterations do not guarantee convergence.</p></li>
+<li><p><strong>time_step</strong> (<em>float</em>) – ROF_TV and NDF only. Positive explicit time step,
+default 0.005. Smaller steps may need more inner iterations.
+ROF_TV uses the supplied value; NDF caps it internally for stability.</p></li>
+<li><p><strong>lipschitz_constant</strong> (<em>float</em>) – PD_TV and TGV only. Positive squared-operator
+bound used to choose inner primal-dual steps, default 12.0. The
+implementation raises it to at least 4*ndim for PD_TV or 8*ndim+2
+for TGV. This is not the reconstruction solver’s Lipschitz constant
+and is not an estimate of the projection operator norm.</p></li>
+<li><p><strong>tv_type</strong> (<em>int</em>) – PD_TV, SB_TV and FGP_TV only: 0 selects isotropic TV
+(default), 1 selects anisotropic TV. ROF_TV is isotropic; TGV also
+supports only isotropic regularisation and requires tv_type=0.
+Unused for NDF.</p></li>
+<li><p><strong>half_precision</strong> (<em>bool</em>) – Default False. True stores selected auxiliary
+or dual arrays in float16 to reduce memory use; reconstructed images
+remain float32. Available for all TV methods and TGV, but not NDF.
+Lower precision can limit the accuracy of the inner solve.</p></li>
+<li><p><strong>alpha1</strong> (<em>float</em>) – TGV only. Positive weight of the first-order coupling
+term <code class="docutils literal notranslate"><span class="pre">||Du</span> <span class="pre">-</span> <span class="pre">v||</span></code>, default 1.0. Here u is the image and v is TGV’s
+auxiliary vector field. It controls how closely v follows the
+image gradient. Validated but unused by every other method.</p></li>
+<li><p><strong>alpha0</strong> (<em>float</em>) – TGV only. Positive weight of the second-order term
+<code class="docutils literal notranslate"><span class="pre">||Ev||</span></code>, default 2.0, where E is the symmetrised gradient of v.
+It penalises variation in the auxiliary field, allowing smooth
+intensity ramps rather than favouring only piecewise-constant
+regions. Validated but unused by every other method.</p></li>
+<li><p><strong>sigma</strong> (<em>float</em>) – NDF only. Nonnegative edge threshold parameter,
+default 0.01; the effective threshold is sigma/sqrt(2), in image
+intensity-difference units. Zero selects linear diffusion,
+regardless of penalty_type. Positive values control which local
+differences are treated as edges. Unused by TV and TGV methods.</p></li>
+<li><p><strong>penalty_type</strong> (<em>int</em>) – NDF only. Edge-stopping penalty: 1 Huber (default),
+2 Perona–Malik, 3 Tukey biweight, 4 truncated quadratic, or
+5 truncated Huber. Types 2–5 are nonconvex. Validated but unused
+by TV and TGV methods.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Method-specific fields are summarised below. Every method also uses
+strength and iterations; half_precision is available except for NDF.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id7">
+<caption><span class="caption-number">Table 1 </span><span class="caption-text">Parameters used by each regulariser</span><a class="headerlink" href="#id7" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 55.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Additional fields</p></th>
+<th class="head"><p>Published background</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ROF_TV</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">time_step</span></code></p></td>
+<td><p><a class="reference internal" href="../reference/bibliography.html#rof1992" id="id1"><span>[ROF1992]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>PD_TV</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tv_type</span></code>, <code class="docutils literal notranslate"><span class="pre">lipschitz_constant</span></code></p></td>
+<td><p><a class="reference internal" href="../reference/bibliography.html#cp2011" id="id2"><span>[CP2011]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>SB_TV</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tv_type</span></code></p></td>
+<td><p><a class="reference internal" href="../reference/bibliography.html#go2009" id="id3"><span>[GO2009]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>FGP_TV</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tv_type</span></code></p></td>
+<td><p><a class="reference internal" href="../reference/bibliography.html#fgp2009" id="id4"><span>[FGP2009]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>TGV</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">alpha1</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha0</span></code>, <code class="docutils literal notranslate"><span class="pre">lipschitz_constant</span></code>; <code class="docutils literal notranslate"><span class="pre">tv_type</span></code> must be 0</p></td>
+<td><p><a class="reference internal" href="../reference/bibliography.html#tgv2010" id="id5"><span>[TGV2010]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>NDF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">time_step</span></code>, <code class="docutils literal notranslate"><span class="pre">sigma</span></code>, <code class="docutils literal notranslate"><span class="pre">penalty_type</span></code>; <code class="docutils literal notranslate"><span class="pre">half_precision</span></code> must be False</p></td>
+<td><p>Perona–Malik diffusion <a class="reference internal" href="../reference/bibliography.html#pm1990" id="id6"><span>[PM1990]</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For TGV the penalty is <code class="docutils literal notranslate"><span class="pre">strength</span> <span class="pre">*</span> <span class="pre">(alpha1*||Du-v||</span> <span class="pre">+</span> <span class="pre">alpha0*||Ev||)</span></code>,
+minimised over v. The alpha weights balance its first- and second-order
+terms; strength scales both together. TGV weights must fit in the normal
+positive float32 range. TGV currently requires return_energy=False,
+because image-only TGV energy evaluation is not supported.</p>
+<p>The regulariser runs on the reconstructor’s selected device. A solver’s
+nonnegativity option controls the image constraint separately. See
+<a class="reference internal" href="../reference/solver_conventions.html"><span class="doc">Solver scaling and stopping reference</span></a> for outer-solver scaling,
+or <a class="reference internal" href="tomobar.regularisers.html#module-tomobar.regularisers" title="tomobar.regularisers"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.regularisers</span></code></a> for standalone denoising functions.</p>
+<p class="rubric">Examples</p>
+<p>Configure TGV-specific weights explicitly:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">tgv</span> <span class="o">=</span> <span class="n">Regularisation</span><span class="p">(</span>
+    <span class="n">method</span><span class="o">=</span><span class="s2">"TGV"</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">alpha1</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">alpha0</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">150</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The same alpha fields have no effect on a PD-TV solve. Configure its
+norm and inner step bound instead:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span> <span class="o">=</span> <span class="n">Regularisation</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"PD_TV"</span><span class="p">,</span> <span class="n">tv_type</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">lipschitz_constant</span><span class="o">=</span><span class="mf">12.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Regularisation.alpha0">
+<span class="sig-name descname"><span class="pre">alpha0</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2.0</span></span><a class="headerlink" href="#tomobar.options.Regularisation.alpha0" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Regularisation.alpha1">
+<span class="sig-name descname"><span class="pre">alpha1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></span><a class="headerlink" href="#tomobar.options.Regularisation.alpha1" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Regularisation.half_precision">
+<span class="sig-name descname"><span class="pre">half_precision</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#tomobar.options.Regularisation.half_precision" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Regularisation.iterations">
+<span class="sig-name descname"><span class="pre">iterations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">150</span></span><a class="headerlink" href="#tomobar.options.Regularisation.iterations" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Regularisation.lipschitz_constant">
+<span class="sig-name descname"><span class="pre">lipschitz_constant</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12.0</span></span><a class="headerlink" href="#tomobar.options.Regularisation.lipschitz_constant" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Regularisation.method">
+<span class="sig-name descname"><span class="pre">method</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'ROF_TV'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'PD_TV'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'SB_TV'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'FGP_TV'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'TGV'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'NDF'</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PD_TV'</span></span><a class="headerlink" href="#tomobar.options.Regularisation.method" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Regularisation.penalty_type">
+<span class="sig-name descname"><span class="pre">penalty_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#tomobar.options.Regularisation.penalty_type" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Regularisation.sigma">
+<span class="sig-name descname"><span class="pre">sigma</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.01</span></span><a class="headerlink" href="#tomobar.options.Regularisation.sigma" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Regularisation.strength">
+<span class="sig-name descname"><span class="pre">strength</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.001</span></span><a class="headerlink" href="#tomobar.options.Regularisation.strength" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Regularisation.time_step">
+<span class="sig-name descname"><span class="pre">time_step</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.005</span></span><a class="headerlink" href="#tomobar.options.Regularisation.time_step" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tomobar.options.Regularisation.tv_type">
+<span class="sig-name descname"><span class="pre">tv_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#tomobar.options.Regularisation.tv_type" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tomobar.geometry.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.geometry</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tomobar.postprocessing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.postprocessing</span></code></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.DataFidelity"><code class="docutils literal notranslate"><span class="pre">DataFidelity</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.DataFidelity.beta_swls"><code class="docutils literal notranslate"><span class="pre">DataFidelity.beta_swls</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.DataFidelity.method"><code class="docutils literal notranslate"><span class="pre">DataFidelity.method</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Diagnostics"><code class="docutils literal notranslate"><span class="pre">Diagnostics</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Diagnostics.convergence_interval"><code class="docutils literal notranslate"><span class="pre">Diagnostics.convergence_interval</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Diagnostics.energy_interval"><code class="docutils literal notranslate"><span class="pre">Diagnostics.energy_interval</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Diagnostics.residual_interval"><code class="docutils literal notranslate"><span class="pre">Diagnostics.residual_interval</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions"><code class="docutils literal notranslate"><span class="pre">FourierOptions</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.block_dim"><code class="docutils literal notranslate"><span class="pre">FourierOptions.block_dim</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.block_dim_center"><code class="docutils literal notranslate"><span class="pre">FourierOptions.block_dim_center</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.center_size"><code class="docutils literal notranslate"><span class="pre">FourierOptions.center_size</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.chunk_count"><code class="docutils literal notranslate"><span class="pre">FourierOptions.chunk_count</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.cutoff_freq"><code class="docutils literal notranslate"><span class="pre">FourierOptions.cutoff_freq</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.filter_proj_chunk_count"><code class="docutils literal notranslate"><span class="pre">FourierOptions.filter_proj_chunk_count</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.filter_type"><code class="docutils literal notranslate"><span class="pre">FourierOptions.filter_type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.filter_vol_chunk_count"><code class="docutils literal notranslate"><span class="pre">FourierOptions.filter_vol_chunk_count</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.legacy_scaling"><code class="docutils literal notranslate"><span class="pre">FourierOptions.legacy_scaling</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.min_mem_usage_filter"><code class="docutils literal notranslate"><span class="pre">FourierOptions.min_mem_usage_filter</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.min_mem_usage_ifft2"><code class="docutils literal notranslate"><span class="pre">FourierOptions.min_mem_usage_ifft2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.oversampling_level"><code class="docutils literal notranslate"><span class="pre">FourierOptions.oversampling_level</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.padding"><code class="docutils literal notranslate"><span class="pre">FourierOptions.padding</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.power_of_2_cropping"><code class="docutils literal notranslate"><span class="pre">FourierOptions.power_of_2_cropping</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.power_of_2_oversampling"><code class="docutils literal notranslate"><span class="pre">FourierOptions.power_of_2_oversampling</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.FourierOptions.recon_mask_radius"><code class="docutils literal notranslate"><span class="pre">FourierOptions.recon_mask_radius</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation"><code class="docutils literal notranslate"><span class="pre">Regularisation</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.alpha0"><code class="docutils literal notranslate"><span class="pre">Regularisation.alpha0</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.alpha1"><code class="docutils literal notranslate"><span class="pre">Regularisation.alpha1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.half_precision"><code class="docutils literal notranslate"><span class="pre">Regularisation.half_precision</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.iterations"><code class="docutils literal notranslate"><span class="pre">Regularisation.iterations</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.lipschitz_constant"><code class="docutils literal notranslate"><span class="pre">Regularisation.lipschitz_constant</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.method"><code class="docutils literal notranslate"><span class="pre">Regularisation.method</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.penalty_type"><code class="docutils literal notranslate"><span class="pre">Regularisation.penalty_type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.sigma"><code class="docutils literal notranslate"><span class="pre">Regularisation.sigma</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.strength"><code class="docutils literal notranslate"><span class="pre">Regularisation.strength</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.time_step"><code class="docutils literal notranslate"><span class="pre">Regularisation.time_step</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tomobar.options.Regularisation.tv_type"><code class="docutils literal notranslate"><span class="pre">Regularisation.tv_type</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Daniil Kazantsev
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Diamond Light Source and Manchester University, UK.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 09, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

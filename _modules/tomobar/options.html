@@ -1,0 +1,978 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tomobar.options &#8212; ToMoBAR documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/general.css?v=1e777575" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=0bb0ca62"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/tomobar/options';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/tomobar_icon_v3.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.4.0.1" />
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/tomobar_logo_v3_light.png" class="logo__image only-light" alt="ToMoBAR documentation - Home"/>
+    <img src="../../_static/tomobar_logo_v3_dark.png" class="logo__image only-dark pst-js-only" alt="ToMoBAR documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/overview.html">What ToMoBAR does</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../getting_started/installation.html">Installation Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started/alternative_installation.html">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started/troubleshooting.html">Installation troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/requirements.html">Requirements and optional tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/first_reconstruction.html">Your first reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../howto/migration.html">Upgrade from an older version</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorials/index.html">Tutorial notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../tutorials/geometry.html">Geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/geometry_visualisation.html">Visualise tomography and laminography geometry</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../tutorials/synthetic_data.html">Synthetic data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/synthetic_3d.html">Reconstruct a synthetic 3D sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/synthetic_artifacts.html">Noise and artefact correction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/regularised_reconstruction.html">Regularised reconstruction with FISTA and ADMM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/synthetic_laminography.html">Reconstruct synthetic laminography projections</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../tutorials/experimental_data.html">Experimental data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/experimental_dendrites.html">Experimental dendrite tomography</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../howto/data_geometry.html">Data and geometry</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/prepare_projections.html">Prepare and normalise projections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/configure_geometry.html">Configure acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/visualise_geometry.html">Visualise acquisition geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/detector_corrections.html">Correct detector shifts and centre of rotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/padding_cropping.html">Configure detector padding and output cropping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/experimental_data.html">Use experimental datasets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../howto/reconstruction.html">Reconstruction and regularisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/direct_reconstruction.html">Reconstruct with FBP and Fourier inversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/iterative_reconstruction.html">Reconstruct with iterative methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/configure_solvers.html">Configure iterative solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/regularisation.html">Configure regularised reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/ordered_subsets.html">Configure ordered subsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/usfft_reconstruction.html">Reconstruct with the USFFT backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/gpu_execution.html">Select a GPU and release resources</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../howto/monitoring_alignment.html">Monitoring, continuation and alignment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/monitor_energy.html">Monitor reconstruction energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/continue_solver.html">Continue a solver in batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/update_geometry.html">Update geometry between reconstruction calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/align_projections.html">Align projections by reprojection</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../concepts/array_axes.html">Data and geometry conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../concepts/reconstruction_methods.html">Choosing reconstruction methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../concepts/backends.html">Choosing a backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../concepts/convergence.html">Understanding convergence</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../reference/api.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/tomobar.html">tomobar package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/tomobar.cuda_kernels.html">tomobar.cuda_kernels package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/tomobar.cuda_kernels.loader.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.cuda_kernels.loader</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/tomobar.projectors.html">tomobar.projectors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/tomobar.projectors.fourier_geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.fourier_geometry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/tomobar.projectors.interface.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.interface</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/tomobar.projectors.operator.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.projectors.operator</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/tomobar.reconstruction.html">tomobar.reconstruction package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/tomobar.reconstruction.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/tomobar.reconstruction.direct.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.direct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/tomobar.reconstruction.fourier_execution.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_execution</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/tomobar.reconstruction.fourier_plan.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.fourier_plan</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/tomobar.reconstruction.iterative.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.iterative</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/tomobar.reconstruction.memory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.memory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/tomobar.reconstruction.postprocess.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.postprocess</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/tomobar.reconstruction.state.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.reconstruction.state</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/tomobar.alignment.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.alignment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/tomobar.energy.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.energy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/tomobar.geometry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.geometry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/tomobar.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.options</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/tomobar.postprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.postprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/tomobar.preprocessing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.preprocessing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/tomobar.regularisers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.regularisers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/tomobar.visualisation.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tomobar.visualisation</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/geometry_conventions.html">Geometry and trajectory reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/projection_operators.html">Projection operator reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/solver_conventions.html">Solver scaling and stopping reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/usfft_conventions.html">USFFT numerical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/bibliography.html">References</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../developers/index.html">Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developers/installation.html">Developer installation and packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developers/documentation.html">Build documentation without a GPU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developers/architecture.html">Package architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developers/examples.html">Maintaining notebook examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developers/cuda_cache.html">CUDA module and kernel caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developers/execution.html">Execution, resources and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developers/numerical_methods.html">Numerical implementation notes</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for tomobar.options</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Immutable, validated options shared by reconstruction methods.</span>
+
+<span class="sd">Use :class:`DataFidelity` for the FISTA/ADMM data term,</span>
+<span class="sd">:class:`Regularisation` for the image penalty, :class:`Diagnostics` for sampling</span>
+<span class="sd">intervals, and :class:`FourierOptions` for direct Fourier inversion. These</span>
+<span class="sd">objects configure different parts of reconstruction; similarly named fields</span>
+<span class="sd">such as regulariser and solver Lipschitz constants are not interchangeable.</span>
+
+<span class="sd">Constructing options requires neither CUDA nor a projector. Instances are frozen;</span>
+<span class="sd">use ``dataclasses.replace(options, field=value)`` to make a modified copy.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">fields</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Literal</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">tomobar._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">_positive_integer</span><span class="p">,</span> <span class="n">_real</span><span class="p">,</span> <span class="n">_boolean</span>
+
+
+<div class="viewcode-block" id="FourierOptions">
+<a class="viewcode-back" href="../../api/tomobar.options.html#tomobar.options.FourierOptions">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FourierOptions</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Settings for :meth:`~tomobar.reconstruction.direct.DirectReconstructor.FOURIER_INV`.</span>
+
+<span class="sd">    These options apply to direct Fourier inversion, not FBP or the iterative</span>
+<span class="sd">    ``backend="usfft"`` projector. Defaults are suitable for a first run;</span>
+<span class="sd">    chunk and kernel settings primarily control execution and memory use.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        filter_type (str): Frequency filter: ``"none"``, ``"ramp"``,</span>
+<span class="sd">            ``"shepp"`` (default), ``"cosine"``, ``"cosine2"``, ``"hamming"``,</span>
+<span class="sd">            ``"hann"`` or ``"parzen"``. Windowed filters modify the ramp</span>
+<span class="sd">            response; ``"none"`` omits it.</span>
+<span class="sd">        cutoff_freq (float): Positive filter-response multiplier, default 1.0.</span>
+<span class="sd">            In this Fourier implementation it scales the response amplitude;</span>
+<span class="sd">            it is not the FBP SINC shape parameter or a Nyquist cutoff fraction.</span>
+<span class="sd">        center_size (int): Nonnegative upper bound on the central interpolation-grid</span>
+<span class="sd">            width, default 32768. Capped at twice the working detector width.</span>
+<span class="sd">            Effective sizes below 192, including zero, select the gather-only</span>
+<span class="sd">            path. Larger central regions require more lookup storage.</span>
+<span class="sd">        block_dim (tuple[int, int]): CUDA block dimensions for the gather path,</span>
+<span class="sd">            default (16, 16). Both dimensions must be positive, with at most</span>
+<span class="sd">            1024 threads per block. Tune only when profiling kernel execution.</span>
+<span class="sd">        block_dim_center (tuple[int, int]): CUDA block dimensions for the</span>
+<span class="sd">            central interpolation path, default (32, 4). Same constraints as block_dim;</span>
+<span class="sd">            unused when the central interpolation path is disabled.</span>
+<span class="sd">        chunk_count (int): Positive upper bound on inverse-FFT slice chunks,</span>
+<span class="sd">            default 4. Used only when min_mem_usage_ifft2=False. More chunks</span>
+<span class="sd">            generally reduce temporary memory at the cost of smaller batches.</span>
+<span class="sd">        filter_vol_chunk_count (int): Positive upper bound on detector-row</span>
+<span class="sd">            chunks during filtering, default 4. Used only when</span>
+<span class="sd">            min_mem_usage_filter=False.</span>
+<span class="sd">        filter_proj_chunk_count (int): Positive upper bound on view chunks</span>
+<span class="sd">            during filtering, default 4. Applies in either filter-memory mode.</span>
+<span class="sd">        oversampling_level (int): Integer FFT-width multiplier of at least 3,</span>
+<span class="sd">            default 4. Used only when power_of_2_oversampling=False; the FFT</span>
+<span class="sd">            width is also large enough for the requested detector padding.</span>
+<span class="sd">        power_of_2_oversampling (bool): Default True chooses a power-of-two</span>
+<span class="sd">            filtering FFT width covering at least three times the even detector</span>
+<span class="sd">            width and any requested padding, instead of oversampling_level.</span>
+<span class="sd">        power_of_2_cropping (bool): Default False. True rounds the working</span>
+<span class="sd">            detector width up to the next power of two when it is already</span>
+<span class="sd">            within 10 percent of that size. The final volume shape is unchanged.</span>
+<span class="sd">        min_mem_usage_filter (bool): Default True filters one detector row at</span>
+<span class="sd">            a time, ignoring filter_vol_chunk_count. False uses row batches.</span>
+<span class="sd">        min_mem_usage_ifft2 (bool): Default True transforms one packed slice</span>
+<span class="sd">            at a time, ignoring chunk_count. Each packed slice holds two real</span>
+<span class="sd">            detector rows. False uses larger inverse-FFT batches.</span>
+<span class="sd">        padding (int): Additional nonnegative pixels per detector side,</span>
+<span class="sd">            default 0. Added to the reconstructor's detector_padding for this</span>
+<span class="sd">            Fourier calculation; it does not change the acquired input shape.</span>
+<span class="sd">        recon_mask_radius (float or None): Positive output circular-mask</span>
+<span class="sd">            parameter, default None for no mask. A value of 1.0 selects the</span>
+<span class="sd">            inscribed circle; smaller values mask more of each slice.</span>
+<span class="sd">        legacy_scaling (bool): Default False uses quantitative normalisation</span>
+<span class="sd">            and centred odd-width cropping. True restores the former amplitude</span>
+<span class="sd">            (8/pi times the quantitative scale) and odd-width crop convention.</span>
+
+<span class="sd">    Notes:</span>
+<span class="sd">        Chunk counts are upper bounds: actual batch counts depend on array</span>
+<span class="sd">        dimensions. Unused options are still validated. Use</span>
+<span class="sd">        :meth:`~tomobar.reconstruction.direct.DirectReconstructor.plan_fourier`</span>
+<span class="sd">        to inspect dimensions and workspace sizes without allocating GPU arrays.</span>
+<span class="sd">    """</span>
+
+    <span class="n">filter_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"shepp"</span>
+    <span class="n">cutoff_freq</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">center_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">32768</span>
+    <span class="n">block_dim</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+    <span class="n">block_dim_center</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">chunk_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">filter_vol_chunk_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">filter_proj_chunk_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">oversampling_level</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">power_of_2_oversampling</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">power_of_2_cropping</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">min_mem_usage_filter</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">min_mem_usage_ifft2</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">padding</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">recon_mask_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">legacy_scaling</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="s2">"none"</span><span class="p">,</span>
+            <span class="s2">"ramp"</span><span class="p">,</span>
+            <span class="s2">"shepp"</span><span class="p">,</span>
+            <span class="s2">"cosine"</span><span class="p">,</span>
+            <span class="s2">"cosine2"</span><span class="p">,</span>
+            <span class="s2">"hamming"</span><span class="p">,</span>
+            <span class="s2">"hann"</span><span class="p">,</span>
+            <span class="s2">"parzen"</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"unknown Fourier filter_type"</span><span class="p">)</span>
+        <span class="n">_real</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cutoff_freq</span><span class="p">,</span> <span class="s2">"cutoff_freq"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"center_size"</span><span class="p">,</span> <span class="s2">"padding"</span><span class="p">):</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span>
+                <span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be a nonnegative integer"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be nonnegative"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="s2">"chunk_count"</span><span class="p">,</span>
+            <span class="s2">"filter_vol_chunk_count"</span><span class="p">,</span>
+            <span class="s2">"filter_proj_chunk_count"</span><span class="p">,</span>
+            <span class="s2">"oversampling_level"</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="n">_positive_integer</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">oversampling_level</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"oversampling_level must be at least 3"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="s2">"legacy_scaling"</span><span class="p">,</span>
+            <span class="s2">"power_of_2_oversampling"</span><span class="p">,</span>
+            <span class="s2">"power_of_2_cropping"</span><span class="p">,</span>
+            <span class="s2">"min_mem_usage_filter"</span><span class="p">,</span>
+            <span class="s2">"min_mem_usage_ifft2"</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="n">_boolean</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"block_dim"</span><span class="p">,</span> <span class="s2">"block_dim_center"</span><span class="p">):</span>
+            <span class="n">block</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must contain two dimensions"</span><span class="p">)</span>
+            <span class="n">block</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">_positive_integer</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">block</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">block</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">block</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1024</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must use at most 1024 threads"</span><span class="p">)</span>
+            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">block</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">recon_mask_radius</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_real</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">recon_mask_radius</span><span class="p">,</span> <span class="s2">"recon_mask_radius"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Diagnostics">
+<a class="viewcode-back" href="../../api/tomobar.options.html#tomobar.options.Diagnostics">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Diagnostics</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sampling schedules for iterative reconstruction diagnostics.</span>
+
+<span class="sd">    All intervals count completed outer iterations, including all subsets, and</span>
+<span class="sd">    continue across successive ``run()`` calls. They do not change solver step</span>
+<span class="sd">    sizes or the number of iterations requested.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        energy_interval (int): Positive interval between energy evaluations,</span>
+<span class="sd">            default 1. Applies to all iterative methods when return_energy=True;</span>
+<span class="sd">            otherwise it has no effect. The initial image and each geometry</span>
+<span class="sd">            restart are always sampled. Larger intervals reduce the extra</span>
+<span class="sd">            forward-projection work used for energy monitoring.</span>
+<span class="sd">        residual_interval (int or None): ADMM only. Positive interval between</span>
+<span class="sd">            residual-history samples and verbose reports, default 1. None</span>
+<span class="sd">            disables both, without disabling convergence checks.</span>
+<span class="sd">        convergence_interval (int): ADMM only. Positive interval between</span>
+<span class="sd">            stopping checks when absolute_tolerance and relative_tolerance are</span>
+<span class="sd">            supplied, default 1. Larger values can delay detecting convergence.</span>
+<span class="sd">            It is independent of residual_interval and has no stopping effect</span>
+<span class="sd">            when tolerances are omitted.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        Record energy every ten iterations while checking ADMM convergence</span>
+<span class="sd">        every iteration, without retaining residual history::</span>
+
+<span class="sd">            diagnostics = Diagnostics(energy_interval=10, residual_interval=None)</span>
+<span class="sd">    """</span>
+
+    <span class="n">energy_interval</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">residual_interval</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">convergence_interval</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_positive_integer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">energy_interval</span><span class="p">,</span> <span class="s2">"energy_interval"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">residual_interval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_positive_integer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">residual_interval</span><span class="p">,</span> <span class="s2">"residual_interval"</span><span class="p">)</span>
+        <span class="n">_positive_integer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">convergence_interval</span><span class="p">,</span> <span class="s2">"convergence_interval"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="DataFidelity">
+<a class="viewcode-back" href="../../api/tomobar.options.html#tomobar.options.DataFidelity">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DataFidelity</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Data-term settings for FISTA and ADMM.</span>
+
+<span class="sd">    These settings do not select the data model for Landweber, SIRT, CGLS or</span>
+<span class="sd">    OSEM. Measurement weights are passed to the solver as ``weights=...``,</span>
+<span class="sd">    rather than stored in this object.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        method (str): ``"LS"`` (default) uses unweighted least squares.</span>
+<span class="sd">            ``"PWLS"`` uses weighted least squares. ``"SWLS"`` also models</span>
+<span class="sd">            stripe-like detector errors shared across views. PWLS and SWLS</span>
+<span class="sd">            require weights; LS does not accept them.</span>
+<span class="sd">        beta_swls (float): SWLS only. Nonnegative stripe-variable penalty,</span>
+<span class="sd">            default 0.1. Larger values penalise the stripe correction more</span>
+<span class="sd">            strongly, bringing the data term closer to PWLS; smaller values</span>
+<span class="sd">            allow a larger stripe correction. Zero removes this penalty.</span>
+<span class="sd">            Validated but unused for LS and PWLS.</span>
+
+<span class="sd">    Notes:</span>
+<span class="sd">        Weights approximate inverse variances of the supplied line integrals;</span>
+<span class="sd">        photon counts are a common approximation. They must match projection</span>
+<span class="sd">        shape and axis order, be finite and nonnegative, and contain a positive</span>
+<span class="sd">        value. Zero weights exclude measurements. The solver divides weights</span>
+<span class="sd">        by their maximum without changing the supplied array, so regularisation</span>
+<span class="sd">        strength applies to the normalised data objective.</span>
+
+<span class="sd">        See :func:`~tomobar.energy.data_energy` for the objective</span>
+<span class="sd">        definitions and :doc:`/howto/regularisation` for a reconstruction example.</span>
+<span class="sd">    """</span>
+
+    <span class="n">method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"LS"</span><span class="p">,</span> <span class="s2">"PWLS"</span><span class="p">,</span> <span class="s2">"SWLS"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"LS"</span>
+    <span class="n">beta_swls</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"LS"</span><span class="p">,</span> <span class="s2">"PWLS"</span><span class="p">,</span> <span class="s2">"SWLS"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"fidelity method must be LS, PWLS or SWLS"</span><span class="p">)</span>
+        <span class="n">_real</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">beta_swls</span><span class="p">,</span> <span class="s2">"beta_swls"</span><span class="p">,</span> <span class="n">allow_zero</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_RegulariserSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validated execution settings, built only by Regularisation._settings.</span>
+
+<span class="sd">    Keep solver scaling on the public Regularisation object. Resolve these</span>
+<span class="sd">    settings afterwards so the execution layer sees the scaled strength and</span>
+<span class="sd">    only parameters used by its selected method.</span>
+<span class="sd">    """</span>
+
+    <span class="n">strength</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">iterations</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">half_precision</span><span class="p">:</span> <span class="nb">bool</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_ROFSettings</span><span class="p">(</span><span class="n">_RegulariserSettings</span><span class="p">):</span>
+    <span class="n">method</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Literal</span><span class="p">[</span><span class="s2">"ROF_TV"</span><span class="p">]]</span> <span class="o">=</span> <span class="s2">"ROF_TV"</span>
+    <span class="n">time_step</span><span class="p">:</span> <span class="nb">float</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_PDSettings</span><span class="p">(</span><span class="n">_RegulariserSettings</span><span class="p">):</span>
+    <span class="n">method</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Literal</span><span class="p">[</span><span class="s2">"PD_TV"</span><span class="p">]]</span> <span class="o">=</span> <span class="s2">"PD_TV"</span>
+    <span class="n">tv_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">lipschitz_constant</span><span class="p">:</span> <span class="nb">float</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_SBSettings</span><span class="p">(</span><span class="n">_RegulariserSettings</span><span class="p">):</span>
+    <span class="n">method</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Literal</span><span class="p">[</span><span class="s2">"SB_TV"</span><span class="p">]]</span> <span class="o">=</span> <span class="s2">"SB_TV"</span>
+    <span class="n">tv_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_FGPSettings</span><span class="p">(</span><span class="n">_RegulariserSettings</span><span class="p">):</span>
+    <span class="n">method</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Literal</span><span class="p">[</span><span class="s2">"FGP_TV"</span><span class="p">]]</span> <span class="o">=</span> <span class="s2">"FGP_TV"</span>
+    <span class="n">tv_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_TGVSettings</span><span class="p">(</span><span class="n">_RegulariserSettings</span><span class="p">):</span>
+    <span class="n">method</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Literal</span><span class="p">[</span><span class="s2">"TGV"</span><span class="p">]]</span> <span class="o">=</span> <span class="s2">"TGV"</span>
+    <span class="n">alpha1</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">alpha0</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">lipschitz_constant</span><span class="p">:</span> <span class="nb">float</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_NDFSettings</span><span class="p">(</span><span class="n">_RegulariserSettings</span><span class="p">):</span>
+    <span class="n">method</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Literal</span><span class="p">[</span><span class="s2">"NDF"</span><span class="p">]]</span> <span class="o">=</span> <span class="s2">"NDF"</span>
+    <span class="n">time_step</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">penalty_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+
+
+<span class="n">_SETTINGS_TYPES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">settings</span><span class="o">.</span><span class="n">method</span><span class="p">:</span> <span class="n">settings</span>
+    <span class="k">for</span> <span class="n">settings</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="n">_ROFSettings</span><span class="p">,</span>
+        <span class="n">_PDSettings</span><span class="p">,</span>
+        <span class="n">_SBSettings</span><span class="p">,</span>
+        <span class="n">_FGPSettings</span><span class="p">,</span>
+        <span class="n">_TGVSettings</span><span class="p">,</span>
+        <span class="n">_NDFSettings</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="Regularisation">
+<a class="viewcode-back" href="../../api/tomobar.options.html#tomobar.options.Regularisation">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Regularisation</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Image-penalty settings for FISTA, ADMM and OSEM.</span>
+
+<span class="sd">    Pass this object as ``regularisation=...`` to a solver, or pass None to</span>
+<span class="sd">    disable regularisation. Only the fields applicable to ``method`` affect</span>
+<span class="sd">    execution. All supplied fields are validated, including unused ones.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        method (str): Regulariser: ``"ROF_TV"`` (Rudin--Osher--Fatemi TV),</span>
+<span class="sd">            ``"PD_TV"`` (primal-dual TV, default), ``"SB_TV"`` (split-Bregman</span>
+<span class="sd">            TV), ``"FGP_TV"`` (fast-gradient projection TV), ``"TGV"``</span>
+<span class="sd">            (second-order total generalised variation), or ``"NDF"``</span>
+<span class="sd">            (nonlinear diffusion).</span>
+<span class="sd">        strength (float): Overall nonnegative penalty weight, default 0.001.</span>
+<span class="sd">            Applies to every method; larger weights favour stronger</span>
+<span class="sd">            regularisation. Zero skips the penalty update. FISTA and ADMM</span>
+<span class="sd">            rescale this weight internally for their proximal steps; the</span>
+<span class="sd">            supplied settings object is unchanged. Must fit in float32.</span>
+<span class="sd">        iterations (int): Positive number of inner regulariser iterations per</span>
+<span class="sd">            application, default 150. Applies to every method. This is separate</span>
+<span class="sd">            from the reconstruction solver's outer iterations: increasing it</span>
+<span class="sd">            allows more inner updates and adds work per reconstruction step.</span>
+<span class="sd">            Finite inner iterations do not guarantee convergence.</span>
+<span class="sd">        time_step (float): ROF_TV and NDF only. Positive explicit time step,</span>
+<span class="sd">            default 0.005. Smaller steps may need more inner iterations.</span>
+<span class="sd">            ROF_TV uses the supplied value; NDF caps it internally for stability.</span>
+<span class="sd">        lipschitz_constant (float): PD_TV and TGV only. Positive squared-operator</span>
+<span class="sd">            bound used to choose inner primal-dual steps, default 12.0. The</span>
+<span class="sd">            implementation raises it to at least 4*ndim for PD_TV or 8*ndim+2</span>
+<span class="sd">            for TGV. This is not the reconstruction solver's Lipschitz constant</span>
+<span class="sd">            and is not an estimate of the projection operator norm.</span>
+<span class="sd">        tv_type (int): PD_TV, SB_TV and FGP_TV only: 0 selects isotropic TV</span>
+<span class="sd">            (default), 1 selects anisotropic TV. ROF_TV is isotropic; TGV also</span>
+<span class="sd">            supports only isotropic regularisation and requires tv_type=0.</span>
+<span class="sd">            Unused for NDF.</span>
+<span class="sd">        half_precision (bool): Default False. True stores selected auxiliary</span>
+<span class="sd">            or dual arrays in float16 to reduce memory use; reconstructed images</span>
+<span class="sd">            remain float32. Available for all TV methods and TGV, but not NDF.</span>
+<span class="sd">            Lower precision can limit the accuracy of the inner solve.</span>
+<span class="sd">        alpha1 (float): TGV only. Positive weight of the first-order coupling</span>
+<span class="sd">            term ``||Du - v||``, default 1.0. Here u is the image and v is TGV's</span>
+<span class="sd">            auxiliary vector field. It controls how closely v follows the</span>
+<span class="sd">            image gradient. Validated but unused by every other method.</span>
+<span class="sd">        alpha0 (float): TGV only. Positive weight of the second-order term</span>
+<span class="sd">            ``||Ev||``, default 2.0, where E is the symmetrised gradient of v.</span>
+<span class="sd">            It penalises variation in the auxiliary field, allowing smooth</span>
+<span class="sd">            intensity ramps rather than favouring only piecewise-constant</span>
+<span class="sd">            regions. Validated but unused by every other method.</span>
+<span class="sd">        sigma (float): NDF only. Nonnegative edge threshold parameter,</span>
+<span class="sd">            default 0.01; the effective threshold is sigma/sqrt(2), in image</span>
+<span class="sd">            intensity-difference units. Zero selects linear diffusion,</span>
+<span class="sd">            regardless of penalty_type. Positive values control which local</span>
+<span class="sd">            differences are treated as edges. Unused by TV and TGV methods.</span>
+<span class="sd">        penalty_type (int): NDF only. Edge-stopping penalty: 1 Huber (default),</span>
+<span class="sd">            2 Perona--Malik, 3 Tukey biweight, 4 truncated quadratic, or</span>
+<span class="sd">            5 truncated Huber. Types 2--5 are nonconvex. Validated but unused</span>
+<span class="sd">            by TV and TGV methods.</span>
+
+<span class="sd">    Notes:</span>
+<span class="sd">        Method-specific fields are summarised below. Every method also uses</span>
+<span class="sd">        strength and iterations; half_precision is available except for NDF.</span>
+
+<span class="sd">        .. list-table:: Parameters used by each regulariser</span>
+<span class="sd">           :header-rows: 1</span>
+<span class="sd">           :widths: 20 55 25</span>
+
+<span class="sd">           * - Method</span>
+<span class="sd">             - Additional fields</span>
+<span class="sd">             - Published background</span>
+<span class="sd">           * - ROF_TV</span>
+<span class="sd">             - ``time_step``</span>
+<span class="sd">             - [ROF1992]_</span>
+<span class="sd">           * - PD_TV</span>
+<span class="sd">             - ``tv_type``, ``lipschitz_constant``</span>
+<span class="sd">             - [CP2011]_</span>
+<span class="sd">           * - SB_TV</span>
+<span class="sd">             - ``tv_type``</span>
+<span class="sd">             - [GO2009]_</span>
+<span class="sd">           * - FGP_TV</span>
+<span class="sd">             - ``tv_type``</span>
+<span class="sd">             - [FGP2009]_</span>
+<span class="sd">           * - TGV</span>
+<span class="sd">             - ``alpha1``, ``alpha0``, ``lipschitz_constant``; ``tv_type`` must be 0</span>
+<span class="sd">             - [TGV2010]_</span>
+<span class="sd">           * - NDF</span>
+<span class="sd">             - ``time_step``, ``sigma``, ``penalty_type``; ``half_precision`` must be False</span>
+<span class="sd">             - Perona--Malik diffusion [PM1990]_</span>
+
+<span class="sd">        For TGV the penalty is ``strength * (alpha1*||Du-v|| + alpha0*||Ev||)``,</span>
+<span class="sd">        minimised over v. The alpha weights balance its first- and second-order</span>
+<span class="sd">        terms; strength scales both together. TGV weights must fit in the normal</span>
+<span class="sd">        positive float32 range. TGV currently requires return_energy=False,</span>
+<span class="sd">        because image-only TGV energy evaluation is not supported.</span>
+
+<span class="sd">        The regulariser runs on the reconstructor's selected device. A solver's</span>
+<span class="sd">        nonnegativity option controls the image constraint separately. See</span>
+<span class="sd">        :doc:`/reference/solver_conventions` for outer-solver scaling,</span>
+<span class="sd">        or :mod:`tomobar.regularisers` for standalone denoising functions.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        Configure TGV-specific weights explicitly::</span>
+
+<span class="sd">            tgv = Regularisation(</span>
+<span class="sd">                method="TGV", strength=0.001, alpha1=1.0, alpha0=2.0, iterations=150</span>
+<span class="sd">            )</span>
+
+<span class="sd">        The same alpha fields have no effect on a PD-TV solve. Configure its</span>
+<span class="sd">        norm and inner step bound instead::</span>
+
+<span class="sd">            tv = Regularisation(method="PD_TV", tv_type=0, lipschitz_constant=12.0)</span>
+<span class="sd">    """</span>
+
+    <span class="n">method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"ROF_TV"</span><span class="p">,</span> <span class="s2">"PD_TV"</span><span class="p">,</span> <span class="s2">"SB_TV"</span><span class="p">,</span> <span class="s2">"FGP_TV"</span><span class="p">,</span> <span class="s2">"TGV"</span><span class="p">,</span> <span class="s2">"NDF"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"PD_TV"</span>
+    <span class="n">strength</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.001</span>
+    <span class="n">iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">150</span>
+    <span class="n">time_step</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.005</span>
+    <span class="n">lipschitz_constant</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">12.0</span>
+    <span class="n">tv_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">half_precision</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">alpha1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">alpha0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span>
+    <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span>
+    <span class="n">penalty_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ROF_TV"</span><span class="p">,</span> <span class="s2">"PD_TV"</span><span class="p">,</span> <span class="s2">"SB_TV"</span><span class="p">,</span> <span class="s2">"FGP_TV"</span><span class="p">,</span> <span class="s2">"TGV"</span><span class="p">,</span> <span class="s2">"NDF"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"regularisation method must be ROF_TV, PD_TV, SB_TV, FGP_TV, TGV or NDF"</span>
+            <span class="p">)</span>
+        <span class="n">_real</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">strength</span><span class="p">,</span> <span class="s2">"strength"</span><span class="p">,</span> <span class="n">allow_zero</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">strength</span> <span class="o">&gt;</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"regularisation strength must fit in float32"</span><span class="p">)</span>
+        <span class="n">_positive_integer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">iterations</span><span class="p">,</span> <span class="s2">"regularisation iterations"</span><span class="p">)</span>
+        <span class="n">_real</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">time_step</span><span class="p">,</span> <span class="s2">"time_step"</span><span class="p">)</span>
+        <span class="n">_real</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lipschitz_constant</span><span class="p">,</span> <span class="s2">"regularisation lipschitz_constant"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tv_type</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">))</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tv_type</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span>
+            <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">tv_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"tv_type must be 0 or 1"</span><span class="p">)</span>
+        <span class="n">_boolean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">half_precision</span><span class="p">,</span> <span class="s2">"half_precision"</span><span class="p">)</span>
+        <span class="n">_real</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha1</span><span class="p">,</span> <span class="s2">"alpha1"</span><span class="p">)</span>
+        <span class="n">_real</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha0</span><span class="p">,</span> <span class="s2">"alpha0"</span><span class="p">)</span>
+        <span class="n">_real</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sigma</span><span class="p">,</span> <span class="s2">"sigma"</span><span class="p">,</span> <span class="n">allow_zero</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">penalty_type</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">))</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">penalty_type</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span>
+            <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">penalty_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"penalty_type must be an integer from 1 to 5"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"NDF"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">half_precision</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"NDF supports float32 only; set half_precision=False"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"TGV"</span> <span class="ow">and</span> <span class="p">(</span>
+            <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="o">.</span><span class="n">tiny</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"TGV alpha weights must fit in normal float32 range"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"TGV"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">tv_type</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"TGV supports isotropic tv_type=0 only"</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_settings</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="p">(</span>
+        <span class="n">_ROFSettings</span>
+        <span class="o">|</span> <span class="n">_PDSettings</span>
+        <span class="o">|</span> <span class="n">_SBSettings</span>
+        <span class="o">|</span> <span class="n">_FGPSettings</span>
+        <span class="o">|</span> <span class="n">_TGVSettings</span>
+        <span class="o">|</span> <span class="n">_NDFSettings</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Resolve validated public options into the selected method's settings.</span>
+
+<span class="sd">        Resolve on use rather than caching: dataclasses.replace() is used by</span>
+<span class="sd">        solvers to scale strength without changing the original objective.</span>
+<span class="sd">        """</span>
+        <span class="n">settings_type</span> <span class="o">=</span> <span class="n">_SETTINGS_TYPES</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">method</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">settings_type</span><span class="p">(</span>
+            <span class="o">**</span><span class="p">{</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="n">settings_type</span><span class="p">)}</span>
+        <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_standalone_regularisation</span><span class="p">(</span>
+    <span class="n">method</span><span class="p">,</span> <span class="n">strength</span><span class="p">,</span> <span class="n">iterations</span><span class="p">,</span> <span class="n">half_precision</span><span class="p">,</span> <span class="n">nonneg</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Regularisation</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Use the public settings contract for standalone regulariser calls.</span>
+
+<span class="sd">    Legacy ``nonneg`` arguments accept integer 0/1 and Python booleans.</span>
+<span class="sd">    ROF's boolean-only ``nonnegativity`` is checked by its public wrapper.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Integral</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">nonneg</span><span class="p">,</span> <span class="p">(</span><span class="n">Integral</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">))</span> <span class="ow">or</span> <span class="n">nonneg</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"nonneg must be 0 or 1"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Regularisation</span><span class="p">(</span>
+        <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+        <span class="n">strength</span><span class="o">=</span><span class="n">strength</span><span class="p">,</span>
+        <span class="n">iterations</span><span class="o">=</span><span class="n">iterations</span><span class="p">,</span>
+        <span class="n">half_precision</span><span class="o">=</span><span class="n">half_precision</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">parameters</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Daniil Kazantsev
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Diamond Light Source and Manchester University, UK.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 09, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
